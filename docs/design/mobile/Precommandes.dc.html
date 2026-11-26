@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Précommandes — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+.m{width:390px;height:844px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.m-top{padding:54px 20px 12px;display:flex;flex-direction:column;gap:12px;background:var(--bg);flex:none}
+.m-scroll{flex:1;overflow-y:auto;padding:4px 16px 128px;display:flex;flex-direction:column;gap:12px}
+.m-scroll>*{flex-shrink:0}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 8px 26px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500;background:transparent;border:0;cursor:pointer;position:relative;padding:0}
+.tab .ic{width:48px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on .ic{background:var(--nav-on-bg);color:var(--nav-on-icon)}
+.tab .cnt{position:absolute;top:0;left:54%;min-width:18px;height:18px;border-radius:999px;background:var(--signal);color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.fab{position:absolute;right:16px;bottom:100px;width:56px;height:56px;border-radius:18px;border:0;background:var(--acid);color:#111111;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:11}
+.catch{position:absolute;inset:0;z-index:29;background:transparent;border:0;cursor:default}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -12px 40px rgba(17,17,17,.16);padding:8px 20px 34px;animation:sheetIn 220ms cubic-bezier(.2,.8,.2,1) both;max-height:92%;display:flex;flex-direction:column;gap:14px}
+.sheet-body{overflow-y:auto;display:flex;flex-direction:column;gap:16px;margin:0 -20px;padding:0 20px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 0;flex:none}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+.actbar{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:8px;z-index:10}
+.sitem{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none}
+.sitem:last-child{border-bottom:0}
+.sitem.danger{color:var(--danger)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}
+.chips .pill{flex:none;height:36px}
+.mtoast{position:absolute;left:16px;right:16px;bottom:104px;z-index:40}
+.mtoast .toast{height:52px}
+.mtoast.over-bar{bottom:108px}
+.fade-in{animation:fade 180ms ease-out both}
+.rise{animation:rise 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.rise{animation:fade 150ms ease-out both}}
+.mhead{display:flex;align-items:center;gap:8px}
+.mback{width:44px;height:44px;margin-left:-10px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink);text-decoration:none;background:transparent;border:0;cursor:pointer}
+.mback:hover{background:var(--sunken)}
+.mcardb{display:flex;flex-direction:column;gap:8px;width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;text-decoration:none}
+.mcardb:active{transform:scale(.99)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.tabs button{flex:none;height:40px;padding:0 12px;border:0;background:transparent;color:var(--ink-2);font-weight:500;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.tabs .on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.tabs .n{font-size:11px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--sunken);display:inline-flex;align-items:center;justify-content:center}
+.fill{height:8px;border-radius:999px;background:var(--sunken);overflow:hidden;display:flex}
+.fill span{display:block;height:100%}
+.choice{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit}
+.choice.on{border-color:var(--ink);background:var(--acid-tint)}
+.choice[disabled]{opacity:.45;cursor:not-allowed}
+.stp-b{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--surface)}
+.stp-b button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:18px;font-family:inherit}
+.stp-b span{min-width:40px;text-align:center;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-size:13px;font-weight:500}
+.chip button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--ink-3);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.sec-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none;font-family:inherit}
+.sec-row:last-child{border-bottom:0}
+.ic-b{width:36px;height:36px;border-radius:10px;background:var(--sunken);display:flex;align-items:center;justify-content:center;flex:none}
+.qz{display:flex;flex-direction:column;gap:6px;padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.qz.full{background:var(--acid-tint);border-color:var(--olive)}
+.wsteps{display:flex;gap:4px}
+.wsteps span{flex:1;height:4px;border-radius:2px;background:var(--line-2)}
+.wsteps span.on{background:var(--ink)}
+.szpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:4px}
+.szpick button{height:40px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:12px;cursor:pointer;font-family:inherit;padding:0}
+.szpick button.half{font-weight:500;color:var(--ink-3)}
+.szpick button.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+</style>
+</helmet>
+<div class="{{themeClass}}">
+<div class="m">
+<sc-if value="{{v.list}}" hint-placeholder-val="{{true}}">
+<div class="m-top" style="padding-bottom:0">
+<div class="mhead"><a class="mback" href="Plus.dc.html" aria-label="Retour au menu Plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a><div style="display:flex;flex-direction:column"><span class="ov" style="font-size:10px">Quotas par pointure</span><h1 class="disp" style="margin:0;font-size:22px;line-height:28px">Précommandes</h1></div></div>
+<div class="tabs" role="tablist"><sc-for list="{{listTabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" class="{{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}<span class="n">{{t.n}}</span></button></sc-for></div>
+</div>
+<div class="m-scroll" style="padding-top:14px">
+<sc-if value="{{arrPending}}" hint-placeholder-val="{{true}}"><button type="button" class="mcardb" onClick="{{openArrival}}" style="flex-direction:row;align-items:center;gap:12px;background:var(--signal-tint);border-color:var(--signal)"><span class="ic-b" style="background:var(--surface)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7.5 9-4.5 9 4.5v9L12 21l-9-4.5z"></path><path d="m3 7.5 9 4.5 9-4.5M12 12v9"></path></svg></span><span style="flex:1;display:flex;flex-direction:column"><strong style="font-weight:600;font-size:14px">Arrivage à pointer</strong><span class="muted" style="font-size:12px">Jordan 4 Retro · 12 paires reçues le 20 nov.</span></span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></sc-if>
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="2">
+<button type="button" class="mcardb" onClick="{{c.open}}">
+<span style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;width:100%"><span style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600;font-size:15px">{{c.name}}</strong><span class="faint" style="font-size:12px">{{c.dates}}</span></span><span class="{{c.badge}}" style="height:22px;font-size:11px"><span class="dot"></span>{{c.status}}</span></span>
+<span class="fill" style="width:100%"><span style="width:{{c.paidW}};background:var(--acid);border-right:1px solid var(--olive)"></span><span style="width:{{c.resW}};background:var(--signal)"></span></span>
+<span style="display:flex;justify-content:space-between;font-size:12px;width:100%" class="muted"><span>{{c.paid}} payées · {{c.res}} réservées</span><span>{{c.quota}} quota</span></span>
+<sc-if value="{{c.hint}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;font-weight:600;color:var(--signal-ink)">{{c.hint}}</span></sc-if>
+</button>
+</sc-for>
+<sc-if value="{{listEmpty}}" hint-placeholder-val="{{false}}"><div class="card muted" style="padding:32px;text-align:center">Aucune campagne ici.</div></sc-if>
+</div>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}"><button type="button" class="fab" onClick="{{startCreate}}" aria-label="Nouvelle campagne"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M12 5v14M5 12h14"></path></svg></button></sc-if>
+</sc-if>
+
+<sc-if value="{{v.camp}}" hint-placeholder-val="{{false}}">
+<div class="m-top" style="padding-bottom:0;background:var(--surface);border-bottom:1px solid var(--line)">
+<div class="mhead"><button type="button" class="mback" onClick="{{toList}}" aria-label="Toutes les campagnes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><div style="flex:1;display:flex;flex-direction:column;min-width:0"><span class="ov" style="font-size:10px">{{c.dates}}</span><h1 style="margin:0;font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.name}}</h1></div><span class="{{c.badge}}" style="height:22px;font-size:11px"><span class="dot"></span>{{c.status}}</span></div>
+<div class="tabs" role="tablist" style="border-bottom:0"><sc-for list="{{campTabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" class="{{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+</div>
+<div class="m-scroll" style="padding-top:14px;padding-bottom:{{campPad}}">
+<sc-if value="{{tab.suivi}}" hint-placeholder-val="{{true}}">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div class="card" style="padding:12px"><span class="ov" style="font-size:9px">Payées</span><div class="disp" style="font-size:22px">{{c.paid}}</div></div><div class="card" style="padding:12px"><span class="ov" style="font-size:9px">Réservées</span><div class="disp" style="font-size:22px;color:var(--signal-ink)">{{c.res}}</div></div><div class="card" style="padding:12px"><span class="ov" style="font-size:9px">Restantes</span><div class="disp" style="font-size:22px">{{c.left}}</div></div></div>
+<sc-if value="{{c.running}}" hint-placeholder-val="{{true}}"><span class="timer timer-urgent" style="align-self:flex-start;height:28px">Fin dans {{c.endsIn}}</span></sc-if>
+<sc-for list="{{c.products}}" as="p" hint-placeholder-count="2">
+<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;flex-direction:column"><strong style="font-weight:600">{{p.name}}</strong><span class="faint" style="font-size:12px">Prix spécial {{p.price}} · {{p.paid}}/{{p.quota}} payées</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px"><sc-for list="{{p.sizes}}" as="z" hint-placeholder-count="5"><div class="{{z.cls}}"><span style="display:flex;justify-content:space-between;font-size:12px"><strong style="font-weight:600">EU {{z.k}}</strong><span class="faint">{{z.leftLbl}}</span></span><span class="fill" style="height:6px"><span style="width:{{z.paidW}};background:var(--acid);border-right:1px solid var(--olive)"></span><span style="width:{{z.resW}};background:var(--signal)"></span></span><span class="faint" style="font-size:11px">{{z.paid}} p. · {{z.res}} r. / {{z.quota}}</span></div></sc-for></div>
+</section>
+</sc-for>
+</sc-if>
+<sc-if value="{{tab.arrivage}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{arr.none}}" hint-placeholder-val="{{false}}"><div class="card muted" style="padding:32px 16px;text-align:center">Pas encore d’arrivage. Le pointage s’ouvre quand la commande fournisseur est passée.</div></sc-if>
+<sc-if value="{{arr.some}}" hint-placeholder-val="{{true}}">
+<span class="muted" style="font-size:13px">Comptez les paires reçues, pointure par pointure.</span>
+<sc-for list="{{arr.lines}}" as="l" hint-placeholder-count="5"><div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column"><strong style="font-weight:600">{{l.label}}</strong><span class="faint" style="font-size:12px">{{l.expected}} payée(s) attendue(s)</span></span><span class="stp-b"><button type="button" onClick="{{l.minus}}" aria-label="Une de moins" disabled="{{arr.done}}">−</button><span>{{l.got}}</span><button type="button" onClick="{{l.plus}}" aria-label="Une de plus" disabled="{{arr.done}}">+</button></span></div><span style="display:flex;gap:8px;align-items:center;font-size:12px"><span class="{{l.gapCls}}" style="height:20px;font-size:11px">{{l.gap}}</span><span class="muted">{{l.effect}}</span></span></div></sc-for>
+<sc-if value="{{arr.hasMissing}}" hint-placeholder-val="{{false}}"><div style="padding:12px 14px;border-radius:12px;background:var(--danger-tint);font-size:13px">{{arr.missingText}}</div></sc-if>
+</sc-if>
+</sc-if>
+<sc-if value="{{tab.achat}}" hint-placeholder-val="{{false}}">
+<span class="muted" style="font-size:13px">Uniquement les paires payées. Les réservations non payées ne sont jamais commandées.</span>
+<sc-for list="{{buy}}" as="b" hint-placeholder-count="2"><section class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between"><strong style="font-weight:600">{{b.name}}</strong><strong class="disp" style="font-size:16px">{{b.total}}</strong></div><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{b.cells}}" as="cc" hint-placeholder-count="5"><span class="badge st-livreur" style="height:28px">EU {{cc.k}} · <strong style="font-weight:700">{{cc.v}}</strong></span></sc-for></div></section></sc-for>
+<sc-if value="{{c.running}}" hint-placeholder-val="{{true}}"><div style="padding:12px 14px;border-radius:12px;background:var(--signal-tint);font-size:13px">Campagne en cours : exportez après la fin et le délai de grâce de 12 h.</div></sc-if>
+<button type="button" class="btn btn-secondary btn-lg" onClick="{{exportBuy}}">Exporter la liste ({{c.paid}} paires)</button>
+</sc-if>
+<sc-if value="{{tab.annonce}}" hint-placeholder-val="{{false}}">
+<textarea class="input" aria-label="Texte de l’annonce" value="{{annText}}" onChange="{{onAnn}}" style="height:auto;min-height:200px;padding:14px;line-height:22px;font-size:15px"></textarea>
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--sunken)"><span style="flex:1;font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{c.link}}</span><button type="button" class="btn btn-ghost btn-sm" onClick="{{copyLink}}" style="height:40px">Copier le lien</button></div>
+</sc-if>
+</div>
+<sc-if value="{{showCampBar}}" hint-placeholder-val="{{false}}"><div class="actbar"><button type="button" class="{{campBar.cls}}" style="flex:1" onClick="{{campBar.do}}" disabled="{{campBar.disabled}}">{{campBar.label}}</button></div></sc-if>
+</sc-if>
+
+<sc-if value="{{v.create}}" hint-placeholder-val="{{false}}">
+<div class="m-top" style="padding-bottom:12px;background:var(--surface);border-bottom:1px solid var(--line)">
+<div class="mhead"><button type="button" class="mback" onClick="{{toList}}" aria-label="Annuler la création"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><div style="display:flex;flex-direction:column"><span class="ov" style="font-size:10px">Nouvelle campagne · {{wz.n}} / 5</span><h1 style="margin:0;font-weight:600;font-size:18px">{{wz.title}}</h1></div></div>
+<div class="wsteps" aria-hidden="true"><sc-for list="{{wz.bars}}" as="b" hint-placeholder-count="5"><span class="{{b}}"></span></sc-for></div>
+</div>
+<div class="m-scroll" style="padding-top:16px;gap:14px">
+<sc-if value="{{wz.s1}}" hint-placeholder-val="{{true}}">
+<div><label class="lbl" for="w-name">Nom de la campagne</label><input id="w-name" class="input" value="{{draft.name}}" onChange="{{onName}}" placeholder="Ex. Drop New Balance 1906R" style="height:48px;font-size:16px"></div>
+<span class="lbl" style="margin:0">Modèles et prix spécial</span>
+<sc-for list="{{wz.models}}" as="m" hint-placeholder-count="1"><div class="card rise" style="padding:12px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:flex-start;gap:8px"><span style="flex:1;display:flex;flex-direction:column;min-width:0"><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><strong style="font-weight:600;font-size:14px">{{m.name}}</strong><sc-if value="{{m.isNew}}" hint-placeholder-val="{{false}}"><span class="badge st-livreur" style="height:20px;font-size:10px">Nouveau</span></sc-if></span><span class="faint" style="font-size:12px">{{m.sub}}</span></span><button type="button" class="btn btn-ghost btn-icon" onClick="{{m.remove}}" aria-label="Retirer {{m.name}}" style="width:44px;height:44px;margin:-8px -8px 0 0"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div><input class="input" aria-label="Prix spécial {{m.name}}" placeholder="Prix spécial (FCFA)" inputMode="numeric" value="{{m.price}}" onChange="{{m.onPrice}}" style="height:44px;font-size:16px"></div></sc-for>
+<sc-if value="{{wz.noModel}}" hint-placeholder-val="{{false}}"><div class="muted" style="padding:16px;border:1.5px dashed var(--line-2);border-radius:12px;text-align:center;font-size:13px">Aucun modèle pour l’instant.</div></sc-if>
+<div style="display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:var(--sunken);border:1px solid var(--line)">
+<div style="position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:12px;top:14px;color:var(--ink-3)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="input" aria-label="Ajouter un modèle du catalogue" placeholder="Ajouter du catalogue…" value="{{wz.q}}" onChange="{{wz.onQ}}" style="height:48px;font-size:16px;padding-left:40px"></div>
+<sc-for list="{{wz.results}}" as="r" hint-placeholder-count="4"><button type="button" class="choice" onClick="{{r.add}}" style="min-height:52px"><span style="flex:1;display:flex;flex-direction:column"><strong style="font-weight:600;font-size:13px">{{r.name}}</strong><span class="faint" style="font-size:12px">{{r.sub}}</span></span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></sc-for>
+<sc-if value="{{wz.nmClosed}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-secondary btn-lg" onClick="{{wz.openNm}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau modèle</button><span class="faint" style="font-size:12px;text-align:center">Pour un modèle pas encore au catalogue.</span></sc-if>
+<sc-if value="{{wz.nmOpen}}" hint-placeholder-val="{{false}}"><div class="rise" style="display:flex;flex-direction:column;gap:8px;padding-top:4px">
+<strong style="font-weight:600;font-size:14px">Nouveau modèle</strong>
+<input class="input" aria-label="Nom du modèle" placeholder="Nom du modèle" value="{{wz.nm.name}}" onChange="{{wz.onNmName}}" style="height:48px;font-size:16px">
+<select class="input" aria-label="Marque" value="{{wz.nm.brand}}" onChange="{{wz.onNmBrand}}" style="height:48px"><sc-for list="{{wz.brands}}" as="b" hint-placeholder-count="5"><option value="{{b}}">{{b}}</option></sc-for></select>
+<input class="input" aria-label="Prix d’achat prévu" placeholder="Prix d’achat prévu (FCFA)" inputMode="numeric" value="{{wz.nm.buy}}" onChange="{{wz.onNmBuy}}" style="height:48px;font-size:16px">
+<button type="button" class="btn btn-secondary" onClick="{{wz.nmPhoto}}" style="height:44px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Prendre une photo · {{wz.nm.photoLbl}}</button>
+<span class="faint" style="font-size:12px">Fiche créée « Masqué », sans stock, visible seulement dans la campagne.</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn btn-ghost" onClick="{{wz.closeNm}}" style="height:44px">Annuler</button><button type="button" class="btn btn-primary" onClick="{{wz.addNm}}" disabled="{{wz.nm.invalid}}" style="height:44px">Ajouter</button></div>
+</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{wz.s2}}" hint-placeholder-val="{{false}}">
+<span class="muted" style="font-size:13px">Frais prévus par paire (ajoutés au prix d’achat).</span>
+<sc-for list="{{wz.fees}}" as="f" hint-placeholder-count="3"><div style="display:grid;grid-template-columns:1fr 112px;gap:8px"><input class="input" aria-label="Libellé" value="{{f.label}}" onChange="{{f.onLabel}}" style="height:44px"><input class="input" aria-label="Montant" inputMode="numeric" value="{{f.amount}}" onChange="{{f.onAmount}}" style="height:44px;text-align:right"></div></sc-for>
+<div class="card" style="padding:12px 14px;background:var(--surface-2)"><sc-for list="{{wz.margins}}" as="mg" hint-placeholder-count="1"><div class="kv" style="font-size:13px"><span>{{mg.name}}</span><strong style="font-weight:600">marge {{mg.margin}}</strong></div></sc-for></div>
+</sc-if>
+<sc-if value="{{wz.s3}}" hint-placeholder-val="{{false}}">
+<div><label class="lbl" for="w-s">Début</label><input id="w-s" class="input" type="datetime-local" value="{{draft.start}}" onChange="{{onStart}}" style="height:48px"></div>
+<div><label class="lbl" for="w-e">Fin</label><input id="w-e" class="input" type="datetime-local" value="{{draft.end}}" onChange="{{onEnd}}" style="height:48px"></div>
+<div style="padding:12px 14px;border-radius:12px;background:var(--sunken);font-size:13px">Après la fin : plus de nouvelle réservation ; celles en cours expirent au plus tard 12 h après.</div>
+</sc-if>
+<sc-if value="{{wz.s4}}" hint-placeholder-val="{{false}}">
+<sc-for list="{{wz.quotas}}" as="qp" hint-placeholder-count="1"><div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between"><strong style="font-weight:600">{{qp.name}}</strong><span class="faint" style="font-size:12px">{{qp.nSel}} pointures · {{qp.total}} paires</span></div><span class="faint" style="font-size:12px">Cochez les pointures proposées, puis le quota de chacune.</span><div class="szpick" role="group" aria-label="Pointures proposées"><sc-for list="{{qp.chips}}" as="z" hint-placeholder-count="29"><button type="button" class="{{z.cls}}" onClick="{{z.toggle}}" aria-pressed="{{z.on}}">{{z.lbl}}</button></sc-for></div><sc-if value="{{qp.hasSel}}" hint-placeholder-val="{{true}}"><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><sc-for list="{{qp.cells}}" as="qc" hint-placeholder-count="5"><label style="display:flex;flex-direction:column;gap:4px"><span class="faint" style="font-size:11px;text-align:center">EU {{qc.k}}</span><input class="input" value="{{qc.v}}" onChange="{{qc.on}}" placeholder="—" inputMode="numeric" aria-label="Quota EU {{qc.k}}" style="height:44px;padding:0;text-align:center;font-weight:600;font-size:16px"></label></sc-for></div></sc-if></div></sc-for>
+</sc-if>
+<sc-if value="{{wz.s5}}" hint-placeholder-val="{{false}}">
+<label class="card" style="padding:14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" checked="{{draft.promo}}" onChange="{{togglePromo}}" style="width:20px;height:20px;margin-top:2px"><span style="display:flex;flex-direction:column"><strong style="font-weight:600">Autoriser les codes promo</strong><span class="faint" style="font-size:12px">Exception : non cumulables par défaut.</span></span></label>
+<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:4px;background:var(--surface-2)"><div class="kv" style="font-size:13px"><span>Nom</span><strong style="font-weight:600">{{wz.recapName}}</strong></div><div class="kv" style="font-size:13px"><span>Modèles</span><strong style="font-weight:600;text-align:right">{{wz.recapModels}}</strong></div><div class="kv" style="font-size:13px"><span>Quota</span><strong style="font-weight:600">{{wz.recapQuota}} paires</strong></div><div class="kv" style="font-size:13px"><span>Codes promo</span><strong style="font-weight:600">{{wz.recapPromo}}</strong></div></div>
+</sc-if>
+<sc-if value="{{wz.err}}" hint-placeholder-val="{{false}}"><span class="err-t" style="font-size:13px">{{wz.err}}</span></sc-if>
+</div>
+<div class="actbar"><button type="button" class="btn btn-secondary btn-lg" onClick="{{wzBack}}" disabled="{{wz.first}}" style="width:96px">Retour</button><button type="button" class="btn btn-primary btn-lg" style="flex:1" onClick="{{wzNext}}" disabled="{{wz.cant}}">{{wz.nextLabel}}</button></div>
+</sc-if>
+
+<sc-if value="{{v.list}}" hint-placeholder-val="{{true}}">
+<nav class="tabbar" aria-label="Navigation principale">
+<a class="tab" href="Dashboard.dc.html"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></span>Accueil</a>
+<a class="tab" href="Commandes.dc.html"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>Commandes<span class="cnt">4</span></a>
+<a class="tab" href="Stock.dc.html"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16.5 9 5 9-5"></path></svg></span>Stock</a>
+<a class="tab on" href="Plus.dc.html" aria-current="page"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Plus</a>
+</nav>
+</sc-if>
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}"><div class="mtoast" role="status" aria-live="polite"><div class="toast"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--toast-accent)"><path d="m5 12.5 4.5 4.5L19 7"></path></svg><span style="flex:1;font-size:13px">{{toast.text}}</span><sc-if value="{{toast.canUndo}}" hint-placeholder-val="{{false}}"><button type="button" class="undo" onClick="{{undo}}">Annuler</button></sc-if></div></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["Administrateur","Chargé du flow"],"default":"Administrateur","section":"Prototype"},"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier","section":"Prototype"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  mshell(active) {
+    const role = this.props.role || 'Administrateur', isAdmin = role === 'Administrateur', isFlow = role === 'Chargé du flow', isCompta = role === 'Comptabilité';
+    const theme = (this.state && this.state.theme) || (this.props.theme === 'Encre' ? 'ink' : 'paper');
+    const t = { ops: !isCompta, fin: isCompta };
+    [['home', 'home'], ['orders', 'orders'], ['stock', 'stock'], ['rep', 'rep'], ['saisie', 'saisie'], ['plus', 'plus']].forEach(([k]) => { t[k + 'Cls'] = 'tab' + (k === active ? ' on' : ''); t[k + 'Cur'] = k === active ? 'page' : null; });
+    const users = { 'Administrateur': ['WO', 'Wesley O.'], 'Chargé du flow': ['RA', 'Ruth Akpo'], 'Comptabilité': ['CH', 'Carine Houénou'] };
+    return { role, isAdmin, isFlow, isCompta, themeClass: 'root t-' + theme, themeName: theme, toggleTheme: () => this.setState({ theme: theme === 'ink' ? 'paper' : 'ink' }), tabs: t, user: { initials: users[role][0], name: users[role][1], role } };
+  }
+  fmt(n) { const neg = n < 0; return (neg ? '− ' : '') + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0'); }
+  F(n) { return this.fmt(n) + '\u00A0FCFA'; }
+  num(v) { return parseInt(String(v == null ? '' : v).replace(/\D/g, ''), 10) || 0; }
+  note(text, undo) { clearTimeout(this._nt); this.setState({ toast: { text, undo: undo || null } }); this._nt = setTimeout(() => this.setState({ toast: null }), 6000); }
+  toastVals(key) { const s = this.state; return { toast: { show: !!s.toast, text: s.toast ? s.toast.text : '', canUndo: !!(s.toast && s.toast.undo) }, undo: () => { const u = s.toast && s.toast.undo; if (!u) return; clearTimeout(this._nt); this.setState({ [key]: u, toast: null }); } }; }
+
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, view: 'list', listTab: 'run', cid: 'c3', tab: 'arrivage', toast: null, ann: null, got: { '42': 3, '43': 3, '41': 4 }, arrDone: false, wz: 1,
+      mq: '', nm: null, draft: { name: '', models: [{ id: 'nb1906', name: 'New Balance 1906R Silver', brand: 'New Balance', buy: 54000, price: '85000', isNew: true, photos: 3 }], fees: [['Transport fournisseur', '1500'], ['Acheminement au Bénin', '2500'], ['Frais de boutique', '1000']], start: '2026-12-01T10:00', end: '2026-12-15T23:59', quotas: { nb1906: { 40: '3', 41: '4', 42: '5', 43: '4', 44: '2' } }, promo: false },
+      camps: [
+        { id: 'c1', name: 'Drop Samba OG · décembre', state: 'run', dates: '16 → 30 nov.', endsSec: 9 * 86400 + 9 * 3600, promo: false, link: 'mybasketzone.com/precommande/samba-dec', subs: 0, products: [
+          { name: 'Adidas Samba OG', price: 70000, q: { 38: 4, 39: 5, 40: 6, 41: 5, 42: 4 }, paid: { 38: 2, 39: 3, 40: 3, 41: 2, 42: 1 }, res: { 40: 1 } },
+          { name: 'Adidas Gazelle Indoor Blue', price: 72000, q: { 39: 3, 40: 4, 41: 4, 42: 3 }, paid: { 40: 2, 41: 1 }, res: { 41: 1 } }] },
+        { id: 'c2', name: 'New Balance 1906R · janvier', state: 'soon', dates: '1er → 15 déc.', promo: true, link: 'mybasketzone.com/precommande/nb-1906r', subs: 37, products: [{ name: 'New Balance 1906R Silver', price: 85000, q: { 40: 3, 41: 4, 42: 5, 43: 4, 44: 2 }, paid: {}, res: {} }] },
+        { id: 'c3', name: 'Jordan 4 Retro · novembre', state: 'done', dates: '1er → 10 nov.', promo: false, link: 'mybasketzone.com/precommande/j4-nov', subs: 0, arrival: true, products: [{ name: 'Air Jordan 4 Retro Military Black', price: 120000, q: { 40: 2, 41: 3, 42: 4, 43: 3, 44: 2 }, paid: { 40: 2, 41: 3, 42: 4, 43: 2, 44: 1 }, res: {} }] }
+      ] };
+  }
+  componentWillUnmount() { clearTimeout(this._nt); }
+  renderVals() {
+    const ALLSZ = []; for (let v = 36; v <= 50; v += 0.5) ALLSZ.push(String(v)); const SK = (o) => Object.keys(o || {}).sort((a, b) => parseFloat(a) - parseFloat(b)); const FZ = (k) => String(k).replace('.', ',');
+    const s = this.state, sh = this.mshell('plus'), isAdmin = sh.isAdmin;
+    const sum = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0), pw = (a, b) => (b ? Math.round(a / b * 100) : 0) + '%';
+    const ST = { run: ['En cours', 'badge st-payee'], soon: ['À venir', 'badge st-livreur'], done: ['Terminée', 'badge st-interrompue'] };
+    const tot = (c) => { let q = 0, p = 0, r = 0; c.products.forEach(x => { q += sum(x.q); p += sum(x.paid); r += sum(x.res); }); return { q, p, r }; };
+    const cards = s.camps.filter(c => c.state === s.listTab).map(c => { const t = tot(c); return { name: c.name, dates: c.dates, status: ST[c.state][0], badge: ST[c.state][1], paid: t.p, res: t.r, quota: t.q, paidW: pw(t.p, t.q), resW: pw(t.r, t.q), hint: c.arrival ? (s.arrDone ? 'Arrivage pointé' : 'Arrivage reçu : à pointer') : (c.state === 'soon' ? 'Annonce prête à copier' : ''), open: () => this.setState({ view: 'camp', cid: c.id, tab: c.arrival ? 'arrivage' : (c.state === 'soon' && isAdmin ? 'annonce' : 'suivi'), ann: null }) }; });
+    const c = s.camps.find(x => x.id === s.cid), t = tot(c);
+    const cv = { name: c.name, dates: c.dates, status: ST[c.state][0], badge: ST[c.state][1], running: c.state === 'run', endsIn: Math.floor(c.endsSec / 86400 || 0) + ' j ' + Math.floor(((c.endsSec || 0) % 86400) / 3600) + ' h', link: c.link, subs: c.subs, paid: t.p, res: t.r, left: t.q - t.p - t.r,
+      products: c.products.map(p => ({ name: p.name, price: this.F(p.price), paid: sum(p.paid), quota: sum(p.q), sizes: SK(p.q).map(k => { const q = p.q[k], pp = p.paid[k] || 0, rr = p.res[k] || 0, lf = q - pp - rr; return { k: FZ(k), quota: q, paid: pp, res: rr, leftLbl: lf > 0 ? lf + ' rest.' : 'Complet', paidW: pw(pp, q), resW: pw(rr, q), cls: lf <= 0 ? 'qz full' : 'qz' }; }) })) };
+    const tabsDef = isAdmin ? [['suivi', 'Suivi'], ['arrivage', 'Arrivage'], ['achat', 'Achat'], ['annonce', 'Annonce']] : [['suivi', 'Suivi'], ['arrivage', 'Arrivage']];
+    let arr = { none: !c.arrival, some: !!c.arrival, lines: [] };
+    if (c.arrival) {
+      const p = c.products[0];
+      const lines = SK(p.paid).map(k => { const ex = p.paid[k], got = s.got[k] !== undefined ? s.got[k] : ex, g = got - ex; return { label: 'EU ' + FZ(k), expected: ex, got, g, gap: g === 0 ? 'OK' : (g > 0 ? '+' + g + ' surplus' : g + ' manquante'), gapCls: g === 0 ? 'badge st-payee' : (g > 0 ? 'badge st-livreur' : 'badge st-annulee'), effect: g === 0 ? 'Commandes → Arrivée en boutique' : (g > 0 ? 'Surplus remis en vente' : 'Client à contacter'), minus: () => this.setState({ got: { ...s.got, [k]: Math.max(0, got - 1) } }), plus: () => this.setState({ got: { ...s.got, [k]: got + 1 } }) }; });
+      const missing = lines.filter(l => l.g < 0).reduce((a, l) => a - l.g, 0);
+      arr = { none: false, some: true, lines, done: s.arrDone, hasMissing: missing > 0, missingText: missing + ' paire manquante (EU 42, MBZ-5127) : à régler avec le client sur WhatsApp, puis échange ou annulation depuis la commande.' };
+    }
+    const allK = Array.from(new Set(c.products.flatMap(p => Object.keys(p.q)))).sort((a, b) => parseFloat(a) - parseFloat(b));
+    const buy = c.products.map(p => ({ name: p.name, total: sum(p.paid), cells: allK.filter(k => p.q[k] !== undefined).map(k => ({ k, v: p.paid[k] || 0 })) }));
+    const defAnn = c.state === 'soon' ? 'La précommande ' + c.products.map(p => p.name).join(', ') + ' ouvre le 1er décembre !\nPrix spécial : ' + this.F(c.products[0].price) + '.\nPointures limitées.\nRéservez : ' + c.link : 'Dernière ligne droite pour « ' + c.name + ' ».\n' + (t.q - t.p - t.r) + ' paires encore disponibles.\nRéservez : ' + c.link;
+    let campBar = { label: '', cls: 'btn btn-primary btn-lg', disabled: false, do: null };
+    if (s.tab === 'arrivage' && c.arrival) campBar = { label: s.arrDone ? 'Arrivage validé' : 'Valider l’arrivage', cls: 'btn btn-primary btn-lg', disabled: s.arrDone, do: () => { this.setState({ arrDone: true }); this.note('Arrivage validé · commandes « Arrivée en boutique »'); } };
+    if (s.tab === 'annonce') campBar = { label: 'Copier l’annonce', cls: 'btn btn-primary btn-lg', disabled: false, do: () => { try { navigator.clipboard && navigator.clipboard.writeText(s.ann !== null ? s.ann : defAnn); } catch (e) {} this.note('Annonce copiée · collez-la dans vos statuts'); } };
+    const showCampBar = (s.tab === 'arrivage' && !!c.arrival) || s.tab === 'annonce';
+    // wizard
+    const CAT = [['dunk', 'Nike Dunk Low Panda', 'Nike', 38000], ['campus', 'Adidas Campus 00s Grey', 'Adidas', 41000], ['nb550', 'New Balance 550 White Green', 'New Balance', 44500], ['samba', 'Adidas Samba OG', 'Adidas', 42500], ['af1', 'Nike Air Force 1 ’07', 'Nike', 36000], ['jordan', 'Air Jordan 1 Low', 'Jordan', 53500], ['chuck', 'Converse Chuck 70 Hi', 'Converse', 25000], ['nb9060', 'New Balance 9060 Sea Salt', 'New Balance', 58000], ['speedcat', 'Puma Speedcat OG Red', 'Puma', 38000], ['gel1130', 'Asics Gel-1130 Silver', 'Asics', 40000]];
+    const MP = {}; s.draft.models.forEach(m => { MP[m.id] = m; });
+    const dr = s.draft, picked = dr.models.map(m => [m.id, m.name, '']), feeSum = dr.fees.reduce((a, f) => a + this.num(f[1]), 0);
+
+    const setDr = (pt) => this.setState({ draft: { ...dr, ...pt } });
+    const qTot = picked.reduce((a, [id]) => a + Object.values(dr.quotas[id] || {}).reduce((x, y) => x + this.num(y), 0), 0);
+    const errs = { 1: !dr.name.trim() ? 'Donnez un nom à la campagne.' : (!picked.length ? 'Ajoutez au moins un modèle.' : (picked.some(([id]) => !this.num(MP[id].price)) ? 'Indiquez le prix spécial de chaque modèle.' : '')), 2: '', 3: dr.end <= dr.start ? 'La fin doit être après le début.' : '', 4: picked.some(([id]) => !Object.values(dr.quotas[id] || {}).some(v => this.num(v) > 0)) ? 'Au moins une pointure avec un quota par modèle.' : (picked.some(([id]) => Object.values(dr.quotas[id] || {}).some(v => !this.num(v))) ? 'Quota manquant sur une pointure cochée.' : ''), 5: '' };
+    const wz = { n: s.wz, title: ['Produits et prix', 'Frais prévus', 'Dates', 'Quotas', 'Options'][s.wz - 1], bars: [1, 2, 3, 4, 5].map(i => i <= s.wz ? 'on' : ''), s1: s.wz === 1, s2: s.wz === 2, s3: s.wz === 3, s4: s.wz === 4, s5: s.wz === 5,
+      models: dr.models.map(m => ({ name: m.name, isNew: !!m.isNew, sub: (m.isNew ? 'Nouveau modèle · ' + (m.photos || 0) + ' photo(s) · achat prévu ' : 'Catalogue · achat ') + this.F(m.buy), price: m.price, onPrice: (e) => setDr({ models: dr.models.map(x => x.id === m.id ? { ...x, price: e.target.value } : x) }), remove: () => setDr({ models: dr.models.filter(x => x.id !== m.id) }) })),
+      noModel: dr.models.length === 0,
+      q: s.mq || '', onQ: (e) => this.setState({ mq: e.target.value }),
+      results: CAT.filter(c => !MP[c[0]]).filter(c => { const q = (s.mq || '').toLowerCase(); return !!q && (c[1] + c[2]).toLowerCase().includes(q); }).slice(0, 4).map(c => ({ name: c[1], sub: c[2] + ' · achat ' + this.F(c[3]), add: () => { setDr({ models: dr.models.concat([{ id: c[0], name: c[1], brand: c[2], buy: c[3], price: '', isNew: false }]) }); this.setState({ mq: '' }); } })),
+      nmOpen: !!s.nm, nmClosed: !s.nm, openNm: () => this.setState({ nm: { name: '', brand: 'Nike', buy: '', photos: 0 } }), closeNm: () => this.setState({ nm: null }),
+      nm: s.nm ? { name: s.nm.name, brand: s.nm.brand, buy: s.nm.buy, photos: s.nm.photos, photoLbl: s.nm.photos ? s.nm.photos + ' photo(s)' : 'Aucune photo', invalid: !s.nm.name.trim() || !this.num(s.nm.buy) } : { name: '', brand: '', buy: '', photos: 0, photoLbl: '', invalid: true },
+      onNmName: (e) => this.setState({ nm: { ...(s.nm || { name: '', brand: 'Nike', buy: '', photos: 0 }), name: e.target.value } }), onNmBrand: (e) => this.setState({ nm: { ...(s.nm || { name: '', brand: 'Nike', buy: '', photos: 0 }), brand: e.target.value } }), onNmBuy: (e) => this.setState({ nm: { ...(s.nm || { name: '', brand: 'Nike', buy: '', photos: 0 }), buy: e.target.value } }), nmPhoto: () => this.setState({ nm: { ...(s.nm || { name: '', brand: 'Nike', buy: '', photos: 0 }), photos: Math.min(6, ((s.nm || {}).photos || 0) + 1) } }),
+      addNm: () => { const n = s.nm; if (!n || !n.name.trim() || !this.num(n.buy)) return; setDr({ models: dr.models.concat([{ id: 'new' + Date.now(), name: n.name.trim(), brand: n.brand, buy: this.num(n.buy), price: '', isNew: true, photos: n.photos }]) }); this.setState({ nm: null }); },
+      brands: ['Nike', 'Adidas', 'New Balance', 'Jordan', 'Converse', 'Puma', 'Asics', 'Autre'],
+      fees: dr.fees.map((f, i) => ({ label: f[0], amount: f[1], onLabel: (e) => { const fs = dr.fees.slice(); fs[i] = [e.target.value, f[1]]; setDr({ fees: fs }); }, onAmount: (e) => { const fs = dr.fees.slice(); fs[i] = [f[0], e.target.value]; setDr({ fees: fs }); } })),
+      margins: picked.map(([id, name]) => ({ name, margin: this.F(this.num(MP[id].price) - MP[id].buy - feeSum) })),
+      quotas: picked.map(([id, name]) => { const q = dr.quotas[id] || {}; return { name, total: Object.values(q).reduce((a, b) => a + this.num(b), 0), nSel: SK(q).length, hasSel: SK(q).length > 0, chips: ALLSZ.map(k => { const on = q[k] !== undefined; return { lbl: FZ(k), on, cls: (on ? 'on' : '') + (k.indexOf('.') > 0 ? ' half' : ''), toggle: () => { const nq = { ...q }; if (on) delete nq[k]; else nq[k] = ''; setDr({ quotas: { ...dr.quotas, [id]: nq } }); } }; }), cells: SK(q).map(k => ({ k: FZ(k), v: q[k] || '', on: (e) => { const nq = { ...q }; nq[k] = e.target.value.replace(/\D/g, ''); setDr({ quotas: { ...dr.quotas, [id]: nq } }); } })) }; }),
+      recapName: dr.name || '—', recapModels: picked.map(m => m[1]).join(', ') || '—', recapQuota: qTot, recapPromo: dr.promo ? 'Autorisés' : 'Non autorisés',
+      err: errs[s.wz], cant: !!errs[s.wz], first: s.wz === 1, nextLabel: s.wz === 5 ? 'Créer la campagne' : 'Continuer' };
+    return Object.assign({}, sh, this.toastVals('camps'), {
+      v: { list: s.view === 'list', camp: s.view === 'camp', create: s.view === 'create' },
+      listTabs: [['run', 'En cours'], ['soon', 'À venir'], ['done', 'Terminées']].map(([id, label]) => ({ label, n: s.camps.filter(x => x.state === id).length, on: s.listTab === id, cls: s.listTab === id ? 'on' : '', pick: () => this.setState({ listTab: id }) })),
+      cards, listEmpty: cards.length === 0, c: cv, arrPending: !s.arrDone, openArrival: () => this.setState({ view: 'camp', cid: 'c3', tab: 'arrivage' }),
+      campTabs: tabsDef.map(([id, label]) => ({ label, on: s.tab === id, cls: s.tab === id ? 'on' : '', pick: () => this.setState({ tab: id }) })),
+      tab: { suivi: s.tab === 'suivi', arrivage: s.tab === 'arrivage', achat: s.tab === 'achat', annonce: s.tab === 'annonce' },
+      arr, buy, campBar, showCampBar, campPad: showCampBar ? '120px' : '40px',
+      exportBuy: () => this.note('Liste d’achat exportée'), copyLink: () => this.note('Lien copié'), exportSubs: () => this.note(c.subs + ' numéros exportés'),
+      annText: s.ann !== null ? s.ann : defAnn, onAnn: (e) => this.setState({ ann: e.target.value }),
+      toList: () => this.setState({ view: 'list' }), startCreate: () => this.setState({ view: 'create', wz: 1 }),
+      draft: { name: dr.name, start: dr.start, end: dr.end, promo: dr.promo }, onName: (e) => setDr({ name: e.target.value }), onStart: (e) => setDr({ start: e.target.value }), onEnd: (e) => setDr({ end: e.target.value }), togglePromo: () => setDr({ promo: !dr.promo }),
+      wz, wzBack: () => this.setState({ wz: Math.max(1, s.wz - 1) }),
+      wzNext: () => { if (errs[s.wz]) return; if (s.wz < 5) { this.setState({ wz: s.wz + 1 }); return; } const nc = { id: 'c' + (s.camps.length + 1), name: dr.name, state: 'soon', dates: dr.start.slice(8, 10) + '/' + dr.start.slice(5, 7) + ' → ' + dr.end.slice(8, 10) + '/' + dr.end.slice(5, 7), promo: dr.promo, link: 'mybasketzone.com/precommande/nouvelle', subs: 0, products: picked.map(([id, name]) => { const q = {}; Object.keys(dr.quotas[id] || {}).forEach(k => { if (this.num(dr.quotas[id][k])) q[k] = this.num(dr.quotas[id][k]); }); return { name, price: this.num(MP[id].price), q, paid: {}, res: {} }; }) }; this.setState({ camps: s.camps.concat([nc]), view: 'camp', cid: nc.id, tab: 'annonce', listTab: 'soon', ann: null }); this.note('Campagne créée'); }
+    });
+  }
+}
+
+</script>
+</body>
+</html>

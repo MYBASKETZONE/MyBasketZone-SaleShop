@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Commandes — liste et détail mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+.m{width:390px;height:844px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.m-top{padding:54px 20px 12px;display:flex;flex-direction:column;gap:12px;background:var(--bg);flex:none}
+.m-scroll{flex:1;overflow-y:auto;padding:4px 16px 128px;display:flex;flex-direction:column;gap:12px}
+.m-scroll>*{flex-shrink:0}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 8px 26px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500;background:transparent;border:0;cursor:pointer;position:relative;padding:0}
+.tab .ic{width:48px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on .ic{background:var(--nav-on-bg);color:var(--nav-on-icon)}
+.tab .cnt{position:absolute;top:0;left:54%;min-width:18px;height:18px;border-radius:999px;background:var(--signal);color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.fab{position:absolute;right:16px;bottom:100px;width:56px;height:56px;border-radius:18px;border:0;background:var(--acid);color:#111111;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:11}
+.catch{position:absolute;inset:0;z-index:29;background:transparent;border:0;cursor:default}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -12px 40px rgba(17,17,17,.16);padding:8px 20px 34px;animation:sheetIn 220ms cubic-bezier(.2,.8,.2,1) both;max-height:92%;display:flex;flex-direction:column;gap:14px}
+.sheet-body{overflow-y:auto;display:flex;flex-direction:column;gap:16px;margin:0 -20px;padding:0 20px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 0;flex:none}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+.actbar{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:8px;z-index:10}
+.sitem{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none}
+.sitem:last-child{border-bottom:0}
+.sitem.danger{color:var(--danger)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}
+.chips .pill{flex:none;height:36px}
+.mtoast{position:absolute;left:16px;right:16px;bottom:104px;z-index:40}
+.mtoast .toast{height:52px}
+.mtoast.over-bar{bottom:108px}
+.fade-in{animation:fade 180ms ease-out both}
+.rise{animation:rise 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.rise{animation:fade 150ms ease-out both}}
+.swipe{position:relative;border-radius:16px;overflow:hidden;flex:none}
+.swipe-acts{position:absolute;top:0;right:0;bottom:0;display:flex}
+.swipe-acts button{width:88px;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:600;font-size:12px;cursor:pointer}
+.mcard{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;touch-action:pan-y;user-select:none}
+.mcard.anim{transition:transform 220ms cubic-bezier(.2,.8,.2,1)}
+.ph{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#6B675F;flex:none;border:1px solid var(--line)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px}
+.mstep{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1;min-width:0;text-align:center}
+.size{height:44px;min-width:56px;padding:0 10px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.size small{font-weight:500;font-size:10px;color:var(--ink-3)}
+.size.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.size.on small{color:inherit}
+.size[disabled]{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.choice{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.choice.on{border-color:var(--ink);background:var(--acid-tint)}
+.efab{position:absolute;right:16px;bottom:100px;height:52px;padding:0 18px 0 14px;border-radius:18px;border:0;background:var(--acid);color:#111111;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;cursor:pointer;z-index:11}
+input[type=range]{accent-color:var(--ink);width:100%}
+</style>
+</helmet>
+<div class="{{themeClass}}">
+<div class="m">
+
+<!-- ======================= LISTE ======================= -->
+<sc-if value="{{isList}}" hint-placeholder-val="{{true}}">
+<div class="m-top" style="padding-bottom:8px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:2px"><span class="ov" style="font-size:10px">{{headCount}}</span><h1 class="disp" style="margin:0;font-size:22px;line-height:28px">Commandes</h1></div></div>
+<div style="position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:12px;top:14px;color:var(--ink-3)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="input" aria-label="Rechercher une commande" placeholder="Référence, nom ou numéro" value="{{q}}" onChange="{{onQ}}" style="height:48px;font-size:16px;padding-left:40px"></div>
+<div class="chips"><sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button type="button" class="{{f.cls}}" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}}<span class="n">{{f.n}}</span></button></sc-for></div>
+</div>
+<div class="m-scroll" style="padding-top:4px">
+<span class="faint" style="font-size:12px;display:flex;gap:6px;align-items:center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Balayez une commande en attente vers la gauche pour agir</span>
+<sc-for list="{{list}}" as="r" hint-placeholder-count="5">
+<div class="swipe">
+<sc-if value="{{r.swipeable}}" hint-placeholder-val="{{true}}">
+<div class="swipe-acts" aria-hidden="{{r.actsHidden}}" style="visibility:{{r.actsVis}}">
+<button type="button" onClick="{{r.verify}}" style="background:var(--acid);color:#111111" tabIndex="{{r.tab}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>{{r.verifyLbl}}</button>
+<button type="button" onClick="{{r.release}}" style="background:var(--signal);color:#111111" tabIndex="{{r.tab}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.5-2"></path></svg>Libérer</button>
+</div>
+</sc-if>
+<button type="button" class="{{r.cardCls}}" style="transform:translateX({{r.dx}}px)" onPointerDown="{{r.down}}" onPointerMove="{{r.move}}" onPointerUp="{{r.up}}" onPointerCancel="{{r.up}}" onClick="{{r.open}}">
+<span style="display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%"><span style="display:flex;gap:8px;align-items:center"><strong style="font-weight:600;font-size:15px">{{r.ref}}</strong><sc-if value="{{r.pre}}" hint-placeholder-val="{{false}}"><span class="badge st-livreur" style="height:20px;font-size:11px;padding:0 8px">Précommande</span></sc-if></span><sc-if value="{{r.hasTimer}}" hint-placeholder-val="{{false}}"><span class="{{r.timerCls}}">{{r.left}}</span></sc-if><sc-if value="{{r.late}}" hint-placeholder-val="{{false}}"><span class="badge st-attente" style="background:transparent;border-color:var(--signal);height:22px">Livreur · 4 j</span></sc-if></span>
+<span style="display:flex;justify-content:space-between;gap:8px;width:100%"><span class="muted">{{r.name}}</span><strong style="font-weight:600">{{r.total}}</strong></span>
+<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span class="{{r.badge}}" style="height:22px;font-size:11px"><span class="dot"></span>{{r.status}}</span><sc-if value="{{r.verified}}" hint-placeholder-val="{{false}}"><span style="display:inline-flex;gap:4px;align-items:center;font-size:12px;font-weight:600;color:var(--olive)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Vérifié</span></sc-if><sc-if value="{{r.toVerify}}" hint-placeholder-val="{{false}}"><span class="faint" style="font-size:12px">Contact à vérifier</span></sc-if></span>
+</button>
+</div>
+</sc-for>
+<sc-if value="{{listEmpty}}" hint-placeholder-val="{{false}}"><div class="card" style="padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true" style="color:var(--line-2)"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg><strong style="font-weight:600">Aucune commande ne correspond</strong><button type="button" class="btn btn-secondary btn-sm" onClick="{{resetFilters}}">Effacer les filtres</button></div></sc-if>
+</div>
+<sc-if value="{{hasUrgent}}" hint-placeholder-val="{{true}}"><button type="button" class="efab" onClick="{{openUrgent}}" aria-label="Ouvrir la commande la plus urgente, {{urgent.ref}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{urgent.ref}} · {{urgent.left}}</button></sc-if>
+<nav class="tabbar" aria-label="Navigation principale">
+<a class="tab" href="Dashboard.dc.html"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></span>Accueil</a>
+<a class="tab on" href="Commandes.dc.html" aria-current="page"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>Commandes<span class="cnt">{{pendingN}}</span></a>
+<a class="tab" href="Stock.dc.html"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16.5 9 5 9-5"></path></svg></span>Stock</a>
+<a class="tab" href="Plus.dc.html"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Plus</a>
+</nav>
+</sc-if>
+
+<!-- ======================= DÉTAIL ======================= -->
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{false}}">
+<div class="m-top {{flashCls}}" style="background:var(--surface);padding-bottom:12px;border-bottom:1px solid var(--line);gap:10px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<button type="button" class="btn btn-ghost btn-icon" onClick="{{back}}" aria-label="Retour à la liste" style="width:44px;height:44px;margin-left:-10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<h1 class="disp" style="margin:0;font-size:20px;line-height:26px;flex:1">{{o.ref}}</h1>
+<sc-if value="{{o.hasActions}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-secondary btn-icon" onClick="{{openActions}}" aria-label="Toutes les actions" style="width:44px;height:44px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></button></sc-if>
+</div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="{{o.badge}}"><span class="dot"></span>{{o.statusLabel}}</span><sc-if value="{{o.showVerified}}" hint-placeholder-val="{{false}}"><span class="badge badge-verif"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Contact vérifié</span></sc-if><sc-if value="{{o.hasTimer}}" hint-placeholder-val="{{false}}"><span class="{{o.timerCls}}" style="margin-left:auto"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{o.left}} · {{o.expAt}}</span></sc-if></div>
+</div>
+
+<div class="m-scroll" style="padding-top:14px;padding-bottom:{{scrollPad}}">
+<!-- Frise compacte -->
+<ol style="list-style:none;margin:0;padding:0;display:flex" aria-label="Progression">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<li class="mstep"><span style="display:flex;align-items:center;width:100%"><span style="flex:1;height:2px;background:{{st.lineL}}"></span><span class="{{st.dotCls}}" style="width:24px;height:24px;font-size:11px"><sc-if value="{{st.done}}" hint-placeholder-val="{{true}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7"></path></svg></sc-if><sc-if value="{{st.bad}}" hint-placeholder-val="{{false}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;stroke-width:3"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if><sc-if value="{{st.num}}" hint-placeholder-val="{{false}}">{{st.n}}</sc-if></span><span style="flex:1;height:2px;background:{{st.lineR}}"></span></span><span style="font-size:11px;line-height:14px;font-weight:600;color:{{st.color}}">{{st.label}}</span></li>
+</sc-for>
+</ol>
+
+<sc-if value="{{o.closedNote}}" hint-placeholder-val="{{false}}"><div style="padding:12px 14px;border-radius:12px;background:var(--sunken);border:1px dashed var(--line-2);font-size:13px" class="muted">{{o.closedNote}}</div></sc-if>
+<sc-if value="{{o.lateBanner}}" hint-placeholder-val="{{false}}"><div style="padding:12px 14px;border-radius:12px;background:var(--signal-tint);font-size:13px"><strong style="font-weight:600">Remise au livreur il y a 4 jours.</strong> Copiez la relance : le client peut confirmer la réception depuis son lien.</div></sc-if>
+
+<!-- Confirmation -->
+<sc-if value="{{cf.open}}" hint-placeholder-val="{{false}}">
+<div class="rise" role="alertdialog" aria-label="{{cf.title}}" style="padding:14px;border-radius:14px;background:var(--sunken);border:1px solid var(--line-2);display:flex;flex-direction:column;gap:10px">
+<strong style="font-weight:600">{{cf.title}}</strong><span class="muted" style="font-size:13px">{{cf.detail}}</span>
+<sc-if value="{{cf.warn}}" hint-placeholder-val="{{false}}"><span style="font-size:13px;color:var(--signal-ink);font-weight:500">{{cf.warn}}</span></sc-if>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn btn-secondary" onClick="{{cf.no}}" style="height:44px">Retour</button><button type="button" class="{{cf.btnCls}}" onClick="{{cf.yes}}" style="height:44px">{{cf.yesLabel}}</button></div>
+</div>
+</sc-if>
+
+<!-- Client -->
+<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="ov" style="font-size:10px">Client</span><span class="faint" style="font-size:12px">{{o.zone}}</span></div>
+<strong style="font-weight:600;font-size:16px">{{o.name}}</strong>
+<sc-if value="{{phoneView}}" hint-placeholder-val="{{true}}"><div style="display:flex;align-items:center;justify-content:space-between;padding:6px 6px 6px 12px;border-radius:12px;background:var(--sunken)"><span style="font-weight:500">{{o.phone}}</span><button type="button" class="btn btn-ghost btn-sm" onClick="{{editPhone}}" style="height:36px">Corriger</button></div><sc-if value="{{o.phoneNote}}" hint-placeholder-val="{{false}}"><span class="faint" style="font-size:12px">{{o.phoneNote}}</span></sc-if></sc-if>
+<sc-if value="{{phoneEdit}}" hint-placeholder-val="{{false}}"><div class="rise" style="display:flex;flex-direction:column;gap:8px"><label class="lbl" for="m-phone" style="margin:0">Numéro depuis lequel le client a écrit</label><input id="m-phone" class="input" inputMode="tel" value="{{phoneDraft}}" onChange="{{onPhone}}" style="height:48px;font-size:16px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn btn-secondary" onClick="{{cancelPhone}}">Annuler</button><button type="button" class="btn btn-primary" onClick="{{savePhone}}">Enregistrer</button></div></div></sc-if>
+<sc-if value="{{a.verify}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-acid btn-lg" onClick="{{markVerified}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Message reçu · contact vérifié</button></sc-if>
+</div>
+
+<!-- Articles -->
+<div class="card" style="padding:6px 14px">
+<sc-for list="{{o.items}}" as="it" hint-placeholder-count="2">
+<div class="{{it.rowCls}}" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)">
+<span class="ph" style="background:{{it.tone}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px"><path d="M3 15c0-2 .5-6 1.5-8l3 1 2.5 3 5 1.5c2.5.7 5 1.8 6 3.5v2H4a1 1 0 0 1-1-1z"></path><path d="M3 17.5h19"></path></svg></span>
+<span style="flex:1;display:flex;flex-direction:column;min-width:0"><strong style="font-weight:600;font-size:14px;text-decoration:{{it.strike}}">{{it.name}}</strong><span class="faint" style="font-size:12px">{{it.size}} · {{it.price}}</span><sc-if value="{{it.promo}}" hint-placeholder-val="{{false}}"><span style="font-size:12px;color:var(--olive);font-weight:600">{{it.promo}}</span></sc-if><sc-if value="{{it.note}}" hint-placeholder-val="{{false}}"><span class="faint" style="font-size:12px">{{it.note}}</span></sc-if></span>
+<sc-if value="{{it.canRelease}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-ghost btn-icon" onClick="{{it.release}}" aria-label="Libérer {{it.name}} {{it.size}}" style="width:44px;height:44px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.5-2"></path></svg></button></sc-if>
+</div>
+</sc-for>
+<div style="padding:10px 0 8px">
+<div class="kv"><span class="muted">Sous-total</span><span>{{o.subtotal}}</span></div>
+<div class="kv"><span class="muted">{{o.discountLbl}}</span><span style="color:var(--olive);font-weight:600">{{o.discount}}</span></div>
+<div class="kv" style="padding-top:6px;border-top:1px solid var(--line);margin-top:6px"><strong style="font-weight:600">Total à payer</strong><span class="disp" style="font-size:20px;line-height:28px">{{o.total}}</span></div>
+</div>
+</div>
+
+<!-- Message -->
+<sc-if value="{{a.copy}}" hint-placeholder-val="{{true}}">
+<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px"><span class="ov" style="font-size:10px">{{a.copyTitle}}</span><div style="font-size:13px;line-height:19px;white-space:pre-line;color:var(--ink-2)">{{msg}}</div></div>
+</sc-if>
+
+<!-- Historique -->
+<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px">
+<span class="ov" style="font-size:10px">Historique</span>
+<sc-for list="{{o.history}}" as="h" hint-placeholder-count="3"><div style="display:flex;gap:10px"><span class="{{h.dot}}"></span><span style="display:flex;flex-direction:column"><span style="font-size:13px;line-height:18px">{{h.text}}</span><span class="faint" style="font-size:12px">{{h.t}} · {{h.who}}</span></span></div></sc-for>
+</div>
+</div>
+
+<!-- Barre d'actions collée -->
+<sc-if value="{{o.hasActions}}" hint-placeholder-val="{{true}}">
+<div class="actbar">
+<sc-if value="{{a.copy}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-secondary btn-lg btn-icon" onClick="{{copyMsg}}" aria-label="{{a.copyLabel}}" style="width:48px;flex:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></button></sc-if>
+<sc-if value="{{a.primary}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-primary btn-lg" style="flex:1" onClick="{{a.primaryDo}}">{{a.primaryLabel}}</button></sc-if>
+<sc-if value="{{a.noPrimary}}" hint-placeholder-val="{{false}}"><button type="button" class="btn btn-secondary btn-lg" style="flex:1" onClick="{{openActions}}">Échange ou annulation…</button></sc-if>
+</div>
+</sc-if>
+</sc-if>
+
+<!-- ======================= FEUILLE D'ACTIONS ======================= -->
+<sc-if value="{{sheet.actions}}" hint-placeholder-val="{{false}}">
+<button type="button" class="catch" aria-label="Fermer" onClick="{{closeSheet}}"></button>
+<div class="sheet" role="dialog" aria-label="Actions sur {{o.ref}}">
+<span class="grab"></span>
+<span class="ov" style="font-size:10px">{{o.ref}} · {{o.statusLabel}}</span>
+<div class="sheet-body" style="gap:0">
+<sc-if value="{{a.verify}}" hint-placeholder-val="{{false}}"><button type="button" class="sitem" onClick="{{markVerified}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Marquer contact vérifié</button></sc-if>
+<button type="button" class="sitem" onClick="{{editPhone}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"></path></svg>Corriger le numéro</button>
+<sc-if value="{{a.copy}}" hint-placeholder-val="{{true}}"><button type="button" class="sitem" onClick="{{copyMsg}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>{{a.copyLabel}}</button></sc-if>
+<sc-if value="{{a.exchange}}" hint-placeholder-val="{{false}}"><button type="button" class="sitem" onClick="{{openExchange}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg>Échange…</button></sc-if>
+<sc-if value="{{a.cancel}}" hint-placeholder-val="{{false}}"><button type="button" class="sitem danger" onClick="{{openCancel}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>Annuler et rembourser…</button></sc-if>
+<sc-if value="{{a.interrupt}}" hint-placeholder-val="{{false}}"><button type="button" class="sitem danger" onClick="{{askInterrupt}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m5.6 5.6 12.8 12.8"></path></svg>Interrompre la commande</button></sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ======================= FEUILLE : ANNULATION ======================= -->
+<sc-if value="{{sheet.cancel}}" hint-placeholder-val="{{false}}">
+<button type="button" class="catch" aria-label="Fermer" onClick="{{closeSheet}}"></button>
+<div class="sheet" role="dialog" aria-label="Annuler et rembourser">
+<span class="grab"></span>
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column"><span class="ov" style="font-size:10px">{{o.ref}} · payée {{o.total}}</span><h2 style="margin:0;font-weight:600;font-size:19px">Annuler et rembourser</h2></div><button type="button" class="btn btn-ghost btn-icon" onClick="{{closeSheet}}" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="sheet-body">
+<div class="seg" role="group" aria-label="Motif" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))"><sc-for list="{{cx.motifs}}" as="m" hint-placeholder-count="3"><button type="button" class="{{m.cls}}" onClick="{{m.pick}}" style="height:40px;padding:0 6px;font-size:12px">{{m.label}}</button></sc-for></div>
+<div><label class="lbl" for="m-ref">Montant remboursé</label><div style="position:relative"><input id="m-ref" class="{{cx.inputCls}}" inputMode="numeric" value="{{cx.amountStr}}" onChange="{{cx.onAmount}}" style="height:48px;font-size:18px;font-weight:600;padding-right:60px"><span class="faint" style="position:absolute;right:14px;top:15px;font-size:13px">FCFA</span></div><input type="range" min="0" max="{{cx.max}}" step="500" value="{{cx.amount}}" onChange="{{cx.onAmount}}" aria-label="Montant remboursé, curseur" style="margin-top:10px"><span class="{{cx.hintCls}}">{{cx.hint}}</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="lbl" style="margin:0">Paires récupérées ?</span><sc-for list="{{cx.items}}" as="ci" hint-placeholder-count="2"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><span style="font-size:13px;min-width:0"><strong style="font-weight:600">{{ci.name}}</strong> · {{ci.size}}</span><div class="seg" role="group" aria-label="Récupérée"><button type="button" class="{{ci.yesCls}}" onClick="{{ci.yes}}" style="height:36px">Oui</button><button type="button" class="{{ci.noCls}}" onClick="{{ci.no}}" style="height:36px">Non</button></div></div></sc-for></div>
+<div style="padding:14px;border-radius:14px;background:var(--sunken);display:flex;flex-direction:column;gap:6px">
+<span class="ov" style="font-size:10px">Impact, en direct</span>
+<div class="kv"><span style="font-size:13px">Chiffre d’affaires</span><strong style="font-weight:600;color:var(--danger)">{{cx.impCA}}</strong></div>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}"><div class="kv"><span style="font-size:13px">Bénéfice</span><strong style="font-weight:600;color:{{cx.impBenColor}}">{{cx.impBen}}</strong></div><div class="kv"><span class="muted" style="font-size:13px">Bénéfice de la commande</span><span style="font-size:13px">{{cx.benBefore}} → <strong style="font-weight:600">{{cx.benAfter}}</strong></span></div></sc-if>
+<sc-for list="{{cx.moves}}" as="mv" hint-placeholder-count="1"><span style="font-size:12px" class="muted">{{mv.tag}} · {{mv.text}}</span></sc-for>
+<span class="faint" style="font-size:11px">Daté du 21 nov. Les rapports déjà envoyés ne changent pas.</span>
+</div>
+</div>
+<button type="button" class="btn btn-danger btn-lg" onClick="{{cx.confirm}}" disabled="{{cx.invalid}}">{{cx.cta}}</button>
+</div>
+</sc-if>
+
+<!-- ======================= FEUILLE : ÉCHANGE ======================= -->
+<sc-if value="{{sheet.exchange}}" hint-placeholder-val="{{false}}">
+<button type="button" class="catch" aria-label="Fermer" onClick="{{closeSheet}}"></button>
+<div class="sheet" role="dialog" aria-label="Échange">
+<span class="grab"></span>
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column"><span class="ov" style="font-size:10px">Rendue : {{ex.fromName}} · {{ex.fromSize}}</span><h2 style="margin:0;font-weight:600;font-size:19px">Échange</h2></div><button type="button" class="btn btn-ghost btn-icon" onClick="{{closeSheet}}" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="sheet-body">
+<div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{ex.products}}" as="pr" hint-placeholder-count="4"><button type="button" class="{{pr.cls}}" onClick="{{pr.pick}}" aria-pressed="{{pr.on}}"><span style="flex:1;display:flex;flex-direction:column"><strong style="font-weight:600;font-size:13px">{{pr.name}}</strong><span class="faint" style="font-size:12px">{{pr.sub}}</span></span><strong style="font-weight:600;font-size:13px">{{pr.price}}</strong></button></sc-for></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ex.sizes}}" as="sz" hint-placeholder-count="6"><button type="button" class="{{sz.cls}}" onClick="{{sz.pick}}" disabled="{{sz.disabled}}" aria-label="{{sz.aria}}">{{sz.label}}<small>{{sz.avail}}</small></button></sc-for></div>
+<div style="padding:14px;border-radius:14px;background:var(--sunken);display:flex;flex-direction:column;gap:6px">
+<div class="kv"><strong style="font-weight:600">{{ex.diffLabel}}</strong><span class="disp" style="font-size:20px">{{ex.diff}}</span></div>
+<span class="muted" style="font-size:12px">+1 {{ex.fromName}} · {{ex.fromSize}} → stock</span>
+<span class="muted" style="font-size:12px">−1 {{ex.toLine}}</span>
+</div>
+</div>
+<button type="button" class="btn btn-primary btn-lg" onClick="{{ex.confirm}}" disabled="{{ex.invalid}}">Enregistrer l’échange</button>
+</div>
+</sc-if>
+
+<!-- Toast -->
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}"><div class="mtoast" role="status" aria-live="polite"><div class="toast"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--toast-accent)"><path d="m5 12.5 4.5 4.5L19 7"></path></svg><span style="flex:1;font-size:13px">{{toast.text}}</span><sc-if value="{{toast.canUndo}}" hint-placeholder-val="{{false}}"><button type="button" class="undo" onClick="{{undo}}">Annuler</button></sc-if></div></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["Administrateur","Chargé du flow"],"default":"Administrateur","section":"Prototype"},"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier","section":"Prototype"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const it = (id, prod, name, size, price, cost, tone) => ({ id, prod, name, size, price, cost, tone, released: false, note: '' });
+    const h = (t, who, text, kind) => ({ t, who, text, kind: kind || '' });
+    this.state = {
+      t: 0, theme: null, screen: 'list', q: '', filter: 'all', sel: '4821', offsets: { '4821': -176 }, confirm: null, sheet: null,
+      phoneEdit: false, phoneDraft: '', toast: null, flash: 0, cx: null, ex: null,
+      orders: [
+        { id: '4821', ref: 'MBZ-4821', name: 'Fifamè Dossou', first: 'Fifamè', phone: '+229 01 97 12 45 80', zone: 'Fidjrossè, Cotonou', status: 'attente', verified: false, pre: false, created: 'Validée aujourd’hui à 09:14', expSec: 24138, expAt: '21:14', times: { attente: 'Auj. 09:14' }, items: [it('a', 'dunk', 'Nike Dunk Low Panda', 'EU 42', 65000, 42500, '#E7E4DC'), it('b', 'campus', 'Adidas Campus 00s Grey', 'EU 41', 68000, 45500, '#D9DCDD')], promo: { code: 'NOEL10', item: 'b', amount: 6800, label: '− 10 %' }, adjust: 0, refund: 0, recovered: [], token: 'k7Qx2m', history: [h('09:14', 'Système', 'Code NOEL10 réservé sur Adidas Campus 00s · − 6 800 FCFA'), h('09:14', 'Fifamè Dossou · client', 'Commande validée sur le site · 2 paires réservées 12 h', 'sig')] },
+        { id: '7305', ref: 'MBZ-7305', name: 'Rodrigue Houngbédji', first: 'Rodrigue', phone: '+229 01 66 30 21 14', zone: 'Abomey-Calavi', status: 'attente', verified: true, pre: false, created: 'Validée aujourd’hui à 03:10', expSec: 2298, expAt: '15:10', times: { attente: 'Auj. 03:10' }, items: [it('a', 'jordan', 'Air Jordan 1 Low', 'EU 44', 85000, 58000, '#E9DCD6')], promo: null, adjust: 0, refund: 0, recovered: [], token: 'Pz81wd', history: [h('08:05', 'Ruth A.', 'Contact vérifié · message WhatsApp reçu', 'acid'), h('03:10', 'Rodrigue Houngbédji · client', 'Commande validée sur le site · 1 paire réservée 12 h', 'sig')] },
+        { id: '8810', ref: 'MBZ-8810', name: 'Sèna Ahouansou', first: 'Sèna', phone: '+229 01 90 55 18 63', zone: 'Akpakpa, Cotonou', status: 'attente', verified: false, pre: false, created: 'Validée aujourd’hui à 11:37', expSec: 32700, expAt: '23:37', times: { attente: 'Auj. 11:37' }, items: [it('a', 'af1', 'Nike Air Force 1 ’07', 'EU 41', 60000, 40500, '#ECEAE4')], promo: null, adjust: 0, refund: 0, recovered: [], token: 'Hc3nVa', history: [h('11:37', 'Sèna Ahouansou · client', 'Commande validée sur le site · 1 paire réservée 12 h', 'sig')] },
+        { id: '1457', ref: 'MBZ-1457', name: 'Kévin Adjovi', first: 'Kévin', phone: '+229 01 58 44 90 26', zone: 'Godomey', status: 'attente', verified: true, pre: true, created: 'Validée aujourd’hui à 14:28', expSec: 43000, expAt: '02:28 (dim.)', times: { attente: 'Auj. 14:28' }, items: [it('a', 'samba', 'Adidas Samba OG', 'EU 40', 70000, 47000, '#DDD9D2')], promo: null, adjust: 0, refund: 0, recovered: [], token: 'Lq09Te', history: [h('14:30', 'Ruth A.', 'Contact vérifié · message WhatsApp reçu', 'acid'), h('14:28', 'Kévin Adjovi · client', 'Précommande validée · conditions acceptées', 'sig')] },
+        { id: '2196', ref: 'MBZ-2196', name: 'Aïcha Bello', first: 'Aïcha', phone: '+229 01 94 08 77 31', zone: 'Cadjèhoun, Cotonou', status: 'payee', verified: true, pre: false, created: 'Validée aujourd’hui à 10:20', expSec: 0, expAt: '', times: { attente: 'Auj. 10:20', payee: 'Auj. 14:21' }, items: [it('a', 'nb550', 'New Balance 550 White Green', 'EU 39', 72000, 49000, '#E3E8DD')], promo: null, adjust: 0, refund: 0, recovered: [], token: 'Wm4sRb', history: [h('14:21', 'Ruth A.', 'Paiement validé · 72 000 FCFA', 'acid'), h('10:31', 'Ruth A.', 'Contact vérifié · message WhatsApp reçu', 'acid'), h('10:20', 'Aïcha Bello · client', 'Commande validée sur le site', 'sig')] },
+        { id: '9042', ref: 'MBZ-9042', name: 'Mariam Soulé', first: 'Mariam', phone: '+229 01 61 27 03 95', zone: 'Porto-Novo', status: 'fournisseur', verified: true, pre: true, created: 'Validée le mar. 17 nov. à 19:02', expSec: 0, expAt: '', times: { attente: 'Mar. 19:02', payee: 'Mar. 20:15', fournisseur: 'Jeu. 10:00' }, items: [it('a', 'samba', 'Adidas Samba OG', 'EU 38', 70000, 47000, '#DDD9D2')], promo: null, adjust: 0, refund: 0, recovered: [], token: 'Bv7yKs', history: [h('Jeu. 10:00', 'Wesley O.', 'Commandée chez le fournisseur · liste d’achat du drop', ''), h('Mar. 20:15', 'Ruth A.', 'Paiement validé · 70 000 FCFA', 'acid'), h('Mar. 19:02', 'Mariam Soulé · client', 'Précommande validée · conditions acceptées', 'sig')] },
+        { id: '5580', ref: 'MBZ-5580', name: 'Bénédicte Agossou', first: 'Bénédicte', phone: '+229 01 47 81 66 20', zone: 'Haie Vive, Cotonou', status: 'livreur', verified: true, pre: false, created: 'Validée le ven. 20 nov. à 17:45', expSec: 0, expAt: '', late: false, times: { attente: 'Ven. 17:45', payee: 'Ven. 19:02', livreur: 'Auj. 12:40' }, items: [it('a', 'chuck', 'Converse Chuck 70 Hi', 'EU 40', 45000, 29500, '#E2DED6')], promo: null, adjust: 0, refund: 0, recovered: [], token: 'Ty6uQc', history: [h('12:40', 'Ruth A.', 'Remise au livreur', ''), h('Ven. 19:02', 'Ruth A.', 'Paiement validé · 45 000 FCFA', 'acid'), h('Ven. 17:45', 'Bénédicte Agossou · client', 'Commande validée sur le site', 'sig')] },
+        { id: '6638', ref: 'MBZ-6638', name: 'Ulrich Kpadé', first: 'Ulrich', phone: '+229 01 52 19 63 02', zone: 'Akpakpa, Cotonou', status: 'livreur', verified: true, pre: false, late: true, created: 'Validée le lun. 16 nov. à 21:10', expSec: 0, expAt: '', times: { attente: 'Lun. 21:10', payee: 'Mar. 09:30', livreur: 'Mar. 15:00' }, items: [it('a', 'af1', 'Nike Air Force 1 ’07', 'EU 43', 60000, 40500, '#ECEAE4')], promo: null, adjust: 0, refund: 0, recovered: [], token: 'Ns2pLf', history: [h('Mar. 15:00', 'Ruth A.', 'Remise au livreur', ''), h('Mar. 09:30', 'Ruth A.', 'Paiement validé · 60 000 FCFA', 'acid'), h('Lun. 21:10', 'Ulrich Kpadé · client', 'Commande validée sur le site', 'sig')] },
+        { id: '2977', ref: 'MBZ-2977', name: 'Nadège Zinsou', first: 'Nadège', phone: '+229 01 69 40 12 57', zone: 'Ouidah', status: 'livree', verified: true, pre: false, created: 'Validée le dim. 15 nov. à 13:22', expSec: 0, expAt: '', times: { attente: 'Dim. 13:22', payee: 'Dim. 15:40', livreur: 'Lun. 10:15', livree: 'Jeu. 18:02' }, items: [it('a', 'dunk', 'Nike Dunk Low Panda', 'EU 39', 65000, 42500, '#E7E4DC')], promo: null, adjust: 0, refund: 0, recovered: [], token: 'Jx5aMe', history: [h('Jeu. 18:02', 'Nadège Zinsou · client', 'Réception confirmée depuis le lien de suivi · avis ouvert', 'acid'), h('Lun. 10:15', 'Ruth A.', 'Remise au livreur', ''), h('Dim. 15:40', 'Ruth A.', 'Paiement validé · 65 000 FCFA', 'acid')] },
+        { id: '3317', ref: 'MBZ-3317', name: 'Gildas Tossou', first: 'Gildas', phone: '+229 01 61 •• •• 07', zone: 'Calavi', status: 'interrompue', verified: false, pre: false, created: 'Validée le ven. 20 nov. à 21:20', expSec: 0, expAt: '', times: { attente: 'Ven. 21:20', interrompue: 'Auj. 09:20' }, items: [it('a', 'dunk', 'Nike Dunk Low Panda', 'EU 43', 65000, 42500, '#E7E4DC')], promo: null, adjust: 0, refund: 0, recovered: [], token: 'Qa8rZo', closedWhy: 'Réservation expirée à 09:20 sans paiement. La paire est retournée en stock. 2e réservation expirée pour ce numéro : bloqué automatiquement.', history: [h('09:20', 'Système', 'Numéro bloqué automatiquement · 2 réservations expirées', 'sig'), h('09:20', 'Système', 'Réservation expirée · paire remise en stock', ''), h('Ven. 21:20', 'Gildas Tossou · client', 'Commande validée sur le site', 'sig')] }
+      ]
+    };
+  }
+  componentDidMount() { this._tick = setInterval(() => this.setState({ t: this.state.t + 1 }), 1000); }
+  componentWillUnmount() { clearInterval(this._tick); clearTimeout(this._tt); }
+  fmt(n) { const neg = n < 0; return (neg ? '− ' : '') + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  F(n) { return this.fmt(n) + ' FCFA'; }
+  catalog() {
+    return [
+      { id: 'dunk', name: 'Nike Dunk Low Panda', price: 65000, cost: 42500, tone: '#E7E4DC', sizes: { 39: 2, 40: 4, 41: 6, 42: 5, 43: 3, 44: 1 } },
+      { id: 'nb550', name: 'New Balance 550', price: 72000, cost: 49000, tone: '#E3E8DD', sizes: { 39: 2, 40: 3, 41: 7, 42: 6, 43: 4 } },
+      { id: 'campus', name: 'Adidas Campus 00s', price: 68000, cost: 45500, tone: '#D9DCDD', sizes: { 38: 1, 39: 3, 40: 3, 41: 4, 42: 0, 43: 2 } },
+      { id: 'chuck', name: 'Converse Chuck 70 Hi', price: 45000, cost: 29500, tone: '#E2DED6', sizes: { 40: 0, 41: 2, 42: 3, 43: 2 } }
+    ];
+  }
+  role() { return this.props.role || 'Chargé du flow'; }
+  me() { return this.role() === 'Administrateur' ? 'Wesley O.' : 'Ruth A.'; }
+  now() { const m = 14 * 60 + 32 + Math.floor(this.state.t / 60); return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }
+  calc(o) {
+    const act = o.items.filter(i => !i.released);
+    const subtotal = act.reduce((a, i) => a + i.price, 0);
+    const promoOn = o.promo && act.some(i => i.id === o.promo.item);
+    const discount = promoOn ? o.promo.amount : 0;
+    const total = subtotal - discount, costSum = act.reduce((a, i) => a + i.cost, 0);
+    return { act, subtotal, discount, promoOn, total, costSum };
+  }
+  eff(o) { return (o.status === 'attente' && o.expSec - this.state.t <= 0) ? 'interrompue' : o.status; }
+  left(sec) { if (sec <= 0) return 'Expirée'; const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60; return h >= 1 ? h + ' h ' + String(m).padStart(2, '0') : String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0'); }
+  showToast(text, undo) { clearTimeout(this._tt); this.setState({ toast: { text, undo: undo || null } }); this._tt = setTimeout(() => this.setState({ toast: null }), 6000); }
+  upd(id, fn, text, undoable) {
+    const s = this.state; const idx = s.orders.findIndex(o => o.id === id); const prev = s.orders[idx];
+    const next = fn(JSON.parse(JSON.stringify(prev))); const orders = s.orders.slice(); orders[idx] = next;
+    this.setState({ orders, confirm: null, sheet: null, phoneEdit: false, flash: s.flash + 1, offsets: { ...s.offsets, [id]: 0 } });
+    if (text) this.showToast(text, undoable === false ? null : { id, snap: prev });
+  }
+  hist(o, text, kind) { o.history.unshift({ t: this.now(), who: this.me(), text, kind: kind || '' }); }
+  verify(id) { this.upd(id, x => { x.verified = true; this.hist(x, 'Contact vérifié · message WhatsApp reçu', 'acid'); return x; }, 'Contact vérifié · ' + this.state.orders.find(o => o.id === id).ref); }
+  releaseAll(id) { const ref = this.state.orders.find(o => o.id === id).ref; this.upd(id, x => { x.items.forEach(i => i.released = true); x.status = 'interrompue'; x.times.interrompue = 'Auj. ' + this.now(); x.closedWhy = 'Réservation libérée par l’équipe avant paiement. Paires remises en stock' + (x.promo ? ', code ' + x.promo.code + ' rendu.' : '.'); this.hist(x, 'Réservation libérée · paires remises en stock', 'sig'); return x; }, 'Réservation libérée · ' + ref); }
+  renderVals() {
+    const s = this.state, isAdmin = this.role() === 'Administrateur';
+    const theme = s.theme || (this.props.theme === 'Encre' ? 'ink' : 'paper');
+    const L = { attente: 'En attente de paiement', payee: 'Payée', fournisseur: 'Commandée fournisseur', arrivee: 'Arrivée en boutique', livreur: 'Remise au livreur', livree: 'Livrée', interrompue: 'Interrompue', annulee: 'Annulée', echange: 'Échange' };
+    const SL = { attente: 'En attente', payee: 'Payée', fournisseur: 'Fournisseur', arrivee: 'Arrivée', livreur: 'Livreur', livree: 'Livrée', interrompue: 'Interrompue', annulee: 'Annulée', echange: 'Échange' };
+    const B = { attente: 'badge st-attente', payee: 'badge st-payee', fournisseur: 'badge st-fournisseur', arrivee: 'badge st-arrivee', livreur: 'badge st-livreur', livree: 'badge st-livree', interrompue: 'badge st-interrompue', annulee: 'badge st-annulee', echange: 'badge st-echange' };
+    // ---- Liste
+    const matches = (o, f) => { const st = this.eff(o); if (f === 'all') return true; if (f === 'attente') return st === 'attente'; if (f === 'verif') return st === 'attente' && !o.verified; if (f === 'payee') return ['payee', 'fournisseur', 'arrivee', 'echange'].includes(st); if (f === 'late') return st === 'livreur' && o.late; if (f === 'closed') return ['interrompue', 'annulee', 'livree'].includes(st); return true; };
+    const counts = {}; ['all', 'attente', 'verif', 'payee', 'late', 'closed'].forEach(f => counts[f] = s.orders.filter(o => matches(o, f)).length);
+    const q = (s.q || '').toLowerCase().replace(/[\s+]/g, '');
+    const vis = s.orders.filter(o => matches(o, s.filter)).filter(o => !q || (o.ref + o.name + o.phone).toLowerCase().replace(/[\s+]/g, '').includes(q));
+    const list = vis.map(o => {
+      const st = this.eff(o), c = this.calc(o), sec = o.expSec - s.t, dx = s.offsets[o.id] || 0, swipeable = st === 'attente';
+      return {
+        ref: o.ref, name: o.name, pre: o.pre, total: this.F(c.total), status: L[st], badge: B[st], verified: st === 'attente' && o.verified, toVerify: st === 'attente' && !o.verified,
+        hasTimer: st === 'attente', left: this.left(sec), timerCls: sec < 3600 ? 'timer timer-urgent' : 'timer', late: st === 'livreur' && !!o.late,
+        swipeable, dx, actsVis: dx === 0 && !(this._drag && this._drag.id === o.id) ? 'hidden' : 'visible', actsHidden: dx === 0 ? 'true' : 'false', tab: dx === 0 ? -1 : 0, cardCls: this._drag && this._drag.id === o.id ? 'mcard' : 'mcard anim',
+        verifyLbl: o.verified ? 'Déjà vérifié' : 'Vérifié',
+        verify: () => { if (o.verified) { this.setState({ offsets: { ...s.offsets, [o.id]: 0 } }); return; } this.verify(o.id); },
+        release: () => this.releaseAll(o.id),
+        down: (e) => { if (!swipeable) return; this._drag = { id: o.id, x0: e.clientX, base: dx, moved: false }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} },
+        move: (e) => { const d = this._drag; if (!d || d.id !== o.id) return; const delta = e.clientX - d.x0; if (Math.abs(delta) > 6) d.moved = true; const v = Math.max(-176, Math.min(0, d.base + delta)); this.setState({ offsets: { ...this.state.offsets, [o.id]: v } }); },
+        up: () => { const d = this._drag; if (!d || d.id !== o.id) return; const cur = this.state.offsets[o.id] || 0; this._moved = d.moved; this._drag = null; this.setState({ offsets: { ...this.state.offsets, [o.id]: cur < -70 ? -176 : 0 } }); },
+        open: () => { if (this._moved) { this._moved = false; return; } if ((this.state.offsets[o.id] || 0) !== 0) { this.setState({ offsets: { ...this.state.offsets, [o.id]: 0 } }); return; } this.setState({ screen: 'detail', sel: o.id, confirm: null, sheet: null, phoneEdit: false }); }
+      };
+    });
+    const filters = [['all', 'Toutes'], ['attente', 'En attente'], ['verif', 'À vérifier'], ['payee', 'Payées'], ['late', 'Livreur > 3 j'], ['closed', 'Clôturées']].map(([id, label]) => ({ label, n: counts[id], on: s.filter === id, cls: s.filter === id ? 'pill on' : 'pill', pick: () => this.setState({ filter: id }) }));
+    const pend = s.orders.filter(o => this.eff(o) === 'attente').sort((a, b) => a.expSec - b.expSec);
+    const urg = pend[0];
+    // ---- Détail
+    const o = s.orders.find(x => x.id === s.sel), st = this.eff(o), c = this.calc(o), sec = o.expSec - s.t;
+    const closed = ['interrompue', 'annulee'].includes(st);
+    let path = o.pre ? ['attente', 'payee', 'fournisseur', 'arrivee', 'livreur', 'livree'] : ['attente', 'payee', 'livreur', 'livree'];
+    if (o.times.echange || st === 'echange') { const at = path.indexOf('livreur'); path = path.slice(0, at).concat(['echange']).concat(path.slice(at)); }
+    let ci = path.indexOf(st);
+    if (closed) { path = path.filter(p => o.times[p]).concat([st]); ci = path.length - 1; }
+    const steps = path.map((p, i) => { const done = i < ci || (i === ci && st === 'livree'), cur = i === ci && !closed && st !== 'livree', bad = closed && i === ci; return { label: SL[p], n: i + 1, done: done && !bad, bad, num: !done && !bad, dotCls: done && !bad ? 'step-n done' : (cur ? 'step-n cur' : 'step-n'), lineL: i === 0 ? 'transparent' : (i <= ci ? 'var(--ink)' : 'var(--line-2)'), lineR: i === path.length - 1 ? 'transparent' : (i < ci ? 'var(--ink)' : 'var(--line-2)'), color: bad ? (st === 'annulee' ? 'var(--danger)' : 'var(--ink-3)') : (done || cur ? 'var(--ink)' : 'var(--ink-3)') }; });
+    const next = { attente: ['payer', 'Valider le paiement'], payee: o.pre ? ['fournisseur', 'Commandée fournisseur'] : ['livreur', 'Remise au livreur'], fournisseur: ['arrivee', 'Arrivée en boutique'], arrivee: ['livreur', 'Remise au livreur'], echange: ['livreur', 'Remise au livreur'], livreur: ['livree', 'Marquer livrée'] }[st];
+    const paidLike = ['payee', 'fournisseur', 'arrivee', 'livreur', 'livree', 'echange'].includes(st);
+    const a = { primary: !!next, noPrimary: !next && paidLike, primaryLabel: next ? next[1] : '', primaryDo: () => next && this.setState({ confirm: next[0] }), verify: st === 'attente' && !o.verified, copy: st === 'attente' || st === 'livreur', copyLabel: st === 'livreur' ? 'Copier la relance' : 'Copier le message de réponse', copyTitle: st === 'livreur' ? 'Message de relance' : 'Message de réponse', exchange: paidLike, cancel: paidLike, interrupt: st === 'attente' };
+    const setSt = (k, label, kind) => this.upd(o.id, x => { x.status = k; x.times[k] = 'Auj. ' + this.now(); this.hist(x, label, kind); return x; }, label + ' · ' + o.ref);
+    const CF = {
+      payer: { title: 'Valider ' + this.F(c.total) + ' ?', detail: (c.act.length > 1 ? 'Les ' + c.act.length + ' paires sortent' : 'La paire sort') + ' du stock' + (c.promoOn ? ', code ' + o.promo.code + ' consommé.' : '.'), warn: o.verified ? '' : 'Contact pas encore vérifié.', yes: 'Valider', cls: 'btn btn-primary', run: () => setSt('payee', 'Paiement validé · ' + this.F(c.total), 'acid') },
+      livreur: { title: 'Remis au livreur ?', detail: 'Le client pourra confirmer la réception depuis son lien.', warn: '', yes: 'Confirmer', cls: 'btn btn-primary', run: () => setSt('livreur', 'Remise au livreur', '') },
+      livree: { title: 'Marquer livrée ?', detail: 'Ouvre l’avis au client pendant 60 jours.', warn: '', yes: 'Livrée', cls: 'btn btn-primary', run: () => setSt('livree', 'Livraison confirmée · avis ouvert', 'acid') },
+      fournisseur: { title: 'Commandée chez le fournisseur ?', detail: 'Incluse dans la liste d’achat de la campagne.', warn: '', yes: 'Confirmer', cls: 'btn btn-primary', run: () => setSt('fournisseur', 'Commandée chez le fournisseur', '') },
+      arrivee: { title: 'Arrivée en boutique ?', detail: 'Vérifiez modèle et pointure avant de confirmer.', warn: '', yes: 'Pointer', cls: 'btn btn-primary', run: () => setSt('arrivee', 'Arrivée en boutique · paire pointée', 'acid') },
+      interrompre: { title: 'Interrompre la commande ?', detail: 'Les paires retournent en stock. Le client ne pourra plus payer.', warn: '', yes: 'Interrompre', cls: 'btn btn-danger', run: () => this.releaseAll(o.id) }
+    }[s.confirm];
+    const cf = CF ? { open: true, title: CF.title, detail: CF.detail, warn: CF.warn, yesLabel: CF.yes, btnCls: CF.cls, yes: CF.run, no: () => this.setState({ confirm: null }) } : { open: false };
+    const link = 'mybasketzone.com/suivi/' + o.token;
+    const msg = st === 'livreur' ? 'Bonjour ' + o.first + ', votre colis ' + o.ref + ' est chez l’agence de livraison.\nReçu ? Confirmez en un clic : ' + link : 'Bonjour ' + o.first + ', nous avons bien reçu votre commande ' + o.ref + '.\nMontant à régler : ' + this.F(c.total) + (c.promoOn ? ' (remise ' + o.promo.code + ' incluse)' : '') + '.\nMoyens de paiement : [texte défini dans Paramètres › Boutique]\nRéservation garantie jusqu’à ' + o.expAt + '.\nSuivi : ' + link;
+    // Annulation
+    let cx = { motifs: [], items: [], moves: [] };
+    if (s.sheet === 'cancel' && s.cx) {
+      const amount = parseInt(String(s.cx.amount).replace(/\D/g, ''), 10) || 0, over = amount > c.total;
+      const recCost = c.act.filter(i => s.cx.rec[i.id]).reduce((x, i) => x + i.cost, 0), benBefore = c.total - c.costSum, impBen = -(amount - recCost);
+      cx = {
+        motifs: [['client', 'Client'], ['impossible', 'Échange impossible'], ['autre', 'Autre']].map(([id, label]) => ({ label, cls: s.cx.motif === id ? 'on' : '', pick: () => this.setState({ cx: { ...s.cx, motif: id } }) })),
+        amount, amountStr: this.fmt(amount), max: c.total, onAmount: (e) => this.setState({ cx: { ...s.cx, amount: e.target.value } }),
+        inputCls: over ? 'input err' : 'input', hintCls: over ? 'err-t' : 'hint', hint: over ? 'Ne peut pas dépasser ' + this.F(c.total) + '.' : 'De 0 à ' + this.F(c.total) + '.',
+        items: c.act.map(i => ({ name: i.name.split(' ').slice(-2).join(' '), size: i.size, yesCls: s.cx.rec[i.id] ? 'on' : '', noCls: s.cx.rec[i.id] ? '' : 'on', yes: () => this.setState({ cx: { ...s.cx, rec: { ...s.cx.rec, [i.id]: true } } }), no: () => this.setState({ cx: { ...s.cx, rec: { ...s.cx.rec, [i.id]: false } } }) })),
+        impCA: amount ? this.F(-amount) : '0 FCFA', impBen: this.F(impBen), impBenColor: impBen < 0 ? 'var(--danger)' : 'var(--ink)', benBefore: this.F(benBefore), benAfter: this.F(benBefore + impBen),
+        moves: c.act.map(i => ({ tag: s.cx.rec[i.id] ? '+1 en stock' : 'non récupérée', text: i.name + ' ' + i.size })),
+        invalid: over, cta: 'Rembourser ' + this.F(amount),
+        confirm: () => { const why = { client: 'annulation par le client', impossible: 'échange impossible', autre: 'autre motif' }[s.cx.motif]; this.upd(o.id, x => { x.status = 'annulee'; x.times.annulee = 'Auj. ' + this.now(); x.refund = amount; x.closedWhy = 'Annulée après paiement (' + why + '). Remboursé : ' + this.F(amount) + '.'; this.hist(x, 'Annulée · ' + why + ' · remboursement de ' + this.F(amount), 'sig'); return x; }, 'Annulée · remboursement enregistré', false); }
+      };
+    }
+    // Échange
+    let ex = { products: [], sizes: [] };
+    if (s.sheet === 'exchange' && s.ex) {
+      const cat = this.catalog(), r = c.act[0], p = cat.find(x => x.id === s.ex.prod) || cat[0];
+      const diff = s.ex.size ? p.price - r.price : 0;
+      ex = {
+        fromName: r.name, fromSize: r.size,
+        products: cat.map(x => ({ name: x.name, sub: x.id === r.prod ? 'Même modèle' : 'Autre modèle', price: this.F(x.price), on: x.id === p.id, cls: x.id === p.id ? 'choice on' : 'choice', pick: () => this.setState({ ex: { prod: x.id, size: null } }) })),
+        sizes: Object.keys(p.sizes).map(k => ({ label: k, avail: p.sizes[k] ? p.sizes[k] + ' dispo' : 'rupture', disabled: !p.sizes[k] || (p.id === r.prod && 'EU ' + k === r.size), aria: 'EU ' + k, cls: 'size' + (String(s.ex.size) === k ? ' on' : ''), pick: () => this.setState({ ex: { ...s.ex, size: k } }) })),
+        diffLabel: !s.ex.size ? 'Choisissez une pointure' : (diff > 0 ? 'Reste à payer' : (diff < 0 ? 'À rembourser' : 'Aucun écart')), diff: s.ex.size ? this.F(Math.abs(diff)) : '—',
+        toLine: s.ex.size ? p.name + ' · EU ' + s.ex.size + ' → sortie' : p.name + ' · pointure à choisir',
+        invalid: !s.ex.size,
+        confirm: () => { const size = 'EU ' + s.ex.size; this.upd(o.id, x => { const t = x.items.find(y => y.id === r.id); const was = t.name + ' ' + t.size; Object.assign(t, { prod: p.id, name: p.name, size, price: p.price, cost: p.cost, tone: p.tone, note: 'Échange de ' + was }); x.status = 'echange'; x.times.echange = 'Auj. ' + this.now(); this.hist(x, 'Échange · ' + was + ' → ' + p.name + ' ' + size, 'acid'); return x; }, 'Échange enregistré'); }
+      };
+    }
+    const openCancel = () => { const rec = {}; c.act.forEach(i => rec[i.id] = true); this.setState({ sheet: 'cancel', confirm: null, cx: { motif: 'client', amount: c.total, rec } }); };
+    return {
+      themeClass: 'root t-' + theme, isAdmin,
+      isList: s.screen === 'list', isDetail: s.screen === 'detail',
+      headCount: counts.attente + ' en attente · ' + counts.verif + ' à vérifier',
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }), filters, list, listEmpty: list.length === 0, resetFilters: () => this.setState({ q: '', filter: 'all' }),
+      pendingN: pend.length, hasUrgent: !!urg, urgent: urg ? { ref: urg.ref, left: this.left(urg.expSec - s.t) } : { ref: '', left: '' },
+      openUrgent: () => urg && this.setState({ screen: 'detail', sel: urg.id, confirm: null, sheet: null }),
+      back: () => this.setState({ screen: 'list', confirm: null, sheet: null, phoneEdit: false }),
+      flashCls: s.flash ? (s.flash % 2 ? 'flashA' : 'flashB') : '',
+      scrollPad: closed ? '40px' : '120px',
+      o: {
+        ref: o.ref, name: o.name, zone: o.zone, phone: o.phone, phoneNote: o.phoneNote || '', statusLabel: L[st], badge: B[st], showVerified: st === 'attente' && o.verified,
+        hasTimer: st === 'attente', left: this.left(sec), expAt: o.expAt, timerCls: sec < 3600 ? 'timer timer-urgent' : 'timer',
+        hasActions: !closed, lateBanner: st === 'livreur' && !!o.late, closedNote: closed ? (o.closedWhy || 'Réservation expirée sans paiement. Paires remises en stock.') : '',
+        items: o.items.map(i => ({ name: i.name, size: i.size, price: this.F(i.price), tone: i.tone, promo: o.promo && o.promo.item === i.id && !i.released ? o.promo.code + ' · ' + this.F(-o.promo.amount) : '', note: i.released ? 'Libérée' : (i.note || ''), strike: i.released ? 'line-through' : 'none', rowCls: i.released ? 'faint' : '', canRelease: st === 'attente' && !i.released, release: () => this.upd(o.id, x => { x.items.find(y => y.id === i.id).released = true; this.hist(x, 'Paire libérée · ' + i.name + ' ' + i.size, ''); if (x.items.every(y => y.released)) { x.status = 'interrompue'; x.times.interrompue = 'Auj. ' + this.now(); x.closedWhy = 'Toutes les paires ont été libérées avant paiement.'; } return x; }, 'Paire libérée · ' + i.size) })),
+        subtotal: this.F(c.subtotal), discountLbl: c.promoOn ? 'Remise ' + o.promo.code : 'Remise', discount: c.discount ? this.F(-c.discount) : '—', total: this.F(c.total),
+        history: o.history.map(x => ({ t: x.t, who: x.who, text: x.text, dot: 'feed-dot' + (x.kind ? ' ' + x.kind : '') }))
+      },
+      steps, a, cf, msg,
+      copyMsg: () => { try { navigator.clipboard && navigator.clipboard.writeText(msg); } catch (e) {} this.setState({ sheet: null }); this.showToast('Message copié · collez-le dans WhatsApp', null); },
+      markVerified: () => this.verify(o.id),
+      openActions: () => this.setState({ sheet: 'actions', confirm: null }), closeSheet: () => this.setState({ sheet: null }),
+      sheet: { actions: s.sheet === 'actions', cancel: s.sheet === 'cancel', exchange: s.sheet === 'exchange' },
+      askInterrupt: () => this.setState({ sheet: null, confirm: 'interrompre' }),
+      openCancel, cx, ex,
+      openExchange: () => { const r = c.act[0]; if (!r) return; this.setState({ sheet: 'exchange', ex: { prod: r.prod in { dunk: 1, nb550: 1, campus: 1, chuck: 1 } ? r.prod : 'dunk', size: null } }); },
+      phoneView: !s.phoneEdit, phoneEdit: s.phoneEdit, phoneDraft: s.phoneDraft,
+      editPhone: () => this.setState({ phoneEdit: true, phoneDraft: o.phone, sheet: null }), cancelPhone: () => this.setState({ phoneEdit: false }), onPhone: (e) => this.setState({ phoneDraft: e.target.value }),
+      savePhone: () => { const nv = s.phoneDraft.trim(); if (!nv || nv === o.phone) { this.setState({ phoneEdit: false }); return; } this.upd(o.id, x => { const old = x.phone; x.phone = nv; x.verified = true; x.phoneNote = 'Ancien numéro : ' + old; this.hist(x, 'Numéro corrigé · contact vérifié', 'acid'); return x; }, 'Numéro corrigé et vérifié'); },
+      toast: { show: !!s.toast, text: s.toast ? s.toast.text : '', canUndo: !!(s.toast && s.toast.undo) },
+      undo: () => { const u = s.toast && s.toast.undo; if (!u) return; clearTimeout(this._tt); this.setState({ orders: s.orders.map(x => x.id === u.id ? u.snap : x), toast: null, flash: s.flash + 1 }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Produits — Mybasketzone équipe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+.shell{display:flex;flex-wrap:wrap;min-height:100vh;align-items:stretch}
+.side{flex:0 0 auto;background:var(--surface);border-right:1px solid var(--line);padding:16px 12px 16px;display:flex;flex-direction:column;gap:2px;transition:width 220ms cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.main{flex:999 1 560px;min-width:0;padding:16px 40px 56px;display:flex;flex-direction:column;gap:20px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3)}
+.crumb a{color:var(--ink-2);text-decoration:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.nav-item.mini{justify-content:center;padding:0}
+.grp{padding:14px 12px 6px;font-size:10px}
+.float{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.pop{animation:popIn 180ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes popIn{from{transform:translateY(-6px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.split{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.lpane{flex:0 0 360px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.dpane{flex:1 1 560px;min-width:0}
+.orow{display:flex;flex-direction:column;gap:8px;width:100%;padding:14px 14px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;transition:border-color 150ms ease-out,background-color 150ms ease-out}
+.orow:hover{border-color:var(--ink-3)}
+.orow.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ph{width:56px;height:56px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#6B675F;flex:none;border:1px solid var(--line)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px}
+.menu-item{display:flex;align-items:center;gap:10px;width:100%;height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:14px;text-align:left;cursor:pointer}
+.menu-item:hover{background:var(--sunken)}
+.menu-item.danger{color:var(--danger)}
+.panel{position:fixed;top:0;right:0;bottom:0;width:480px;max-width:100%;z-index:50;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;animation:panelIn 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelIn{from{transform:translateX(100%)}to{transform:none}}
+.choice{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;transition:border-color 150ms ease-out,background-color 150ms ease-out}
+.choice:hover{border-color:var(--ink-3)}
+.choice.on{border-color:var(--ink);background:var(--acid-tint)}
+.size{height:36px;min-width:52px;padding:0 10px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.size small{font-weight:500;font-size:10px;color:var(--ink-3)}
+.size.low small{color:var(--signal-ink)}
+.size.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.size.on small{color:inherit}
+.size[disabled]{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60}
+.kcol{flex:0 0 260px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:16px;background:var(--sunken);border:1px solid var(--line);min-height:420px}
+.kcard{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;animation:fade 220ms ease-out both}
+.kcard:hover{border-color:var(--ink)}
+input[type=range]{accent-color:var(--ink);width:100%}
+textarea.input{height:auto;padding:10px 14px;resize:vertical;min-height:72px;line-height:20px}
+
+.qrow{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background-color 150ms ease-out}
+.qrow:hover{background:var(--surface-2)}
+.qhead{display:flex;align-items:center;gap:8px;padding:12px 10px 4px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.bento>*{grid-column:span 12 !important;grid-row:auto !important}}
+.pal-item{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:13px;text-align:left;cursor:pointer;text-decoration:none}
+.pal-item:hover{background:var(--acid-tint)}
+.tile-link{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color 150ms ease-out,background-color 150ms ease-out}
+.tile-link:hover{border-color:var(--ink)}
+.hitcol{fill:transparent;cursor:crosshair}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabs button,.tabs a{height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink-2);font-weight:500;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.tabs .on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.tabs .n{font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--sunken);display:inline-flex;align-items:center;justify-content:center}
+.tg{width:44px;height:26px;border-radius:999px;border:1px solid var(--line-2);background:var(--sunken);position:relative;cursor:pointer;flex:none;transition:background-color 180ms ease-out}
+.tg::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--line-2);transition:transform 180ms ease-out}
+.tg.on{background:var(--btn-bg);border-color:var(--btn-bg)}
+.tg.on::after{transform:translateX(18px);border-color:var(--btn-bg)}
+.drop{border:1.5px dashed var(--line-2);border-radius:16px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;transition:border-color 150ms ease-out,background-color 150ms ease-out}
+.drop:hover{border-color:var(--ink);background:var(--acid-tint)}
+.sec-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fill{height:8px;border-radius:999px;background:var(--sunken);overflow:hidden;display:flex}
+.fill span{display:block;height:100%}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.banner{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;font-size:13px}
+@media (prefers-reduced-motion:reduce){.pop,.panel{animation:fade 150ms ease-out both}}
+.thumb{position:relative;width:96px;height:96px;border-radius:12px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:#6B675F;flex:none}
+.thumb .cover{position:absolute;left:6px;top:6px;height:20px;padding:0 6px;border-radius:6px;background:#111111;color:#D4FF3A;font-size:10px;font-weight:600;display:flex;align-items:center}
+.thumb .tools{position:absolute;left:4px;right:4px;bottom:4px;display:flex;justify-content:space-between}
+.thumb .tools button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.szpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:4px}
+.szpick button{height:32px;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);font-weight:600;font-size:12px;cursor:pointer;font-family:inherit;padding:0}
+.szpick button.half{font-weight:500;color:var(--ink-3)}
+.szpick button.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.szgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.szcell{display:flex;flex-direction:column;gap:4px}
+.szcell span{font-size:11px;color:var(--ink-3);text-align:center;font-weight:500}
+.szcell input{height:40px;padding:0;text-align:center;font-weight:600}
+.check{display:flex;align-items:center;gap:8px;font-size:13px}
+.check .ck{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.check.ok .ck{background:var(--acid);color:#111111;border:1px solid #111111}
+.check.ko .ck{background:var(--signal-tint);color:var(--signal-ink);border:1px solid var(--signal)}
+.rowlink{background:transparent;border:0;padding:0;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;text-align:left}
+.rowlink:hover{text-decoration:underline;text-underline-offset:3px}
+</style>
+</helmet>
+<div class="{{themeClass}}">
+<div class="shell">
+<aside class="side" style="width:{{sideW}}" aria-label="Navigation">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;padding:0 4px 0 6px;margin-bottom:8px">
+<a href="Dashboard.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)" aria-label="Mybasketzone — accueil">
+<span style="width:36px;height:36px;border-radius:10px;background:#111111;border:1px solid var(--line-2);color:#D4FF3A;display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg></span>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span style="display:flex;flex-direction:column;line-height:1;gap:3px"><span class="ov" style="font-size:9px;line-height:9px;letter-spacing:.34em">My</span><span style="font-family:Unbounded,sans-serif;font-weight:600;font-size:14px;line-height:14px">BASKET</span><span class="ov" style="font-size:9px;line-height:9px;letter-spacing:.34em">Zone</span></span></sc-if>
+</a>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-ghost btn-sm btn-icon" onClick="{{toggleSide}}" aria-label="Replier la barre latérale"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{collapsed}}" hint-placeholder-val="{{false}}"><button type="button" class="nav-item mini" style="border:0;background:transparent;cursor:pointer;width:100%" onClick="{{toggleSide}}" aria-label="Déplier la barre latérale"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg></button></sc-if>
+<button type="button" class="{{navSearchCls}}" style="border:1px solid var(--line-2);background:var(--surface-2);cursor:pointer;width:100%;margin-bottom:6px" onClick="{{openPalette}}" aria-label="Rechercher partout">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span style="flex:1;text-align:left;color:var(--ink-3)">Rechercher…</span><span class="kbd">⌘K</span></sc-if>
+</button>
+
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span class="ov grp">Activité</span></sc-if>
+<a class="{{nav.dashboard}}" href="Dashboard.dc.html" aria-current="{{cur.dashboard}}" title="Tableau de bord"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"></rect><rect x="13" y="3" width="8" height="6" rx="2"></rect><rect x="13" y="11" width="8" height="10" rx="2"></rect><rect x="3" y="15" width="8" height="6" rx="2"></rect></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Tableau de bord</span></sc-if></a>
+<sc-if value="{{show.commandes}}" hint-placeholder-val="{{true}}"><a class="{{nav.commandes}}" href="Commande.dc.html" aria-current="{{cur.commandes}}" title="Commandes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Commandes</span><span class="nav-count">4</span></sc-if></a></sc-if>
+<sc-if value="{{show.precommandes}}" hint-placeholder-val="{{true}}"><a class="{{nav.precommandes}}" href="Precommandes.dc.html" aria-current="{{cur.precommandes}}" title="Précommandes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path><path d="M12 13v3l2 1"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Précommandes</span></sc-if></a></sc-if>
+
+<sc-if value="{{showCatalogue}}" hint-placeholder-val="{{true}}"><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span class="ov grp">Catalogue</span></sc-if></sc-if>
+<sc-if value="{{show.produits}}" hint-placeholder-val="{{true}}"><a class="{{nav.produits}}" href="Produits.dc.html" aria-current="{{cur.produits}}" title="Produits"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c0-2 .5-6 1.5-8l3 1 2.5 3 5 1.5c2.5.7 5 1.8 6 3.5v2H4a1 1 0 0 1-1-1z"></path><path d="M3 17.5h19M9 11l1.5-1.5M11.5 12.2 13 10.7"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Produits</span></sc-if></a></sc-if>
+<sc-if value="{{show.stock}}" hint-placeholder-val="{{true}}"><a class="{{nav.stock}}" href="Stock.dc.html" aria-current="{{cur.stock}}" title="Stock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16.5 9 5 9-5"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Stock</span></sc-if></a></sc-if>
+<sc-if value="{{show.promo}}" hint-placeholder-val="{{true}}"><a class="{{nav.promo}}" href="CodesPromo.dc.html" aria-current="{{cur.promo}}" title="Codes promo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Codes promo</span></sc-if></a></sc-if>
+<sc-if value="{{show.avis}}" hint-placeholder-val="{{true}}"><a class="{{nav.avis}}" href="Avis.dc.html" aria-current="{{cur.avis}}" title="Avis"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Avis</span><span class="nav-count">2</span></sc-if></a></sc-if>
+
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span class="ov grp">Finance</span></sc-if>
+<sc-if value="{{show.saisies}}" hint-placeholder-val="{{true}}"><a class="{{nav.saisies}}" href="Saisies.dc.html" aria-current="{{cur.saisies}}" title="Saisies hors plateforme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="m13.5 6.5 4 4"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Saisies hors plateforme</span></sc-if></a></sc-if>
+<sc-if value="{{show.rapports}}" hint-placeholder-val="{{true}}"><a class="{{nav.rapports}}" href="Rapports.dc.html" aria-current="{{cur.rapports}}" title="Rapports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-6M10 17V6M15 17v-4M20 17V9"></path><path d="M3 21h18"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Rapports</span></sc-if></a></sc-if>
+
+<div style="flex:1;min-height:24px"></div>
+<sc-if value="{{show.parametres}}" hint-placeholder-val="{{true}}"><a class="{{nav.parametres}}" href="Parametres.dc.html" aria-current="{{cur.parametres}}" title="Paramètres"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Paramètres</span></sc-if></a></sc-if>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 6px 2px;margin-top:8px;border-top:1px solid var(--line)">
+<span style="width:36px;height:36px;border-radius:50%;background:var(--sunken);border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none">{{user.initials}}</span>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span style="display:flex;flex-direction:column;min-width:0;flex:1"><strong style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{user.name}}</strong><span class="faint" style="font-size:12px">{{user.role}}</span></span><button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Se déconnecter"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"></path></svg></button></sc-if>
+</div>
+</aside>
+<main class="main">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px">
+<nav class="crumb" aria-label="Fil d’Ariane"><a href="Dashboard.dc.html">Accueil</a><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span style="color:var(--ink)" aria-current="page">Produits</span></nav>
+<div style="display:flex;align-items:center;gap:8px">
+<button type="button" class="btn btn-secondary btn-sm" onClick="{{openPalette}}" style="width:280px;justify-content:flex-start;color:var(--ink-3)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="flex:1;text-align:left">Commande, numéro, produit…</span><span class="kbd">⌘K</span></button>
+<button type="button" class="btn btn-ghost btn-sm btn-icon" onClick="{{toggleTheme}}" aria-label="Changer de thème"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"></path></svg></button>
+<button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Notifications" style="position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--signal);border:2px solid var(--bg)"></span></button>
+</div>
+</div>
+
+<header class="page-head">
+<div style="display:flex;flex-direction:column;gap:6px"><span class="ov">{{headLine}}</span><h1 class="disp" style="margin:0;font-size:28px;line-height:34px">Produits</h1></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" onClick="{{newProduct}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouveau produit</button></div>
+</header>
+
+<sc-if value="{{showBanner}}" hint-placeholder-val="{{true}}">
+<div class="banner" style="background:var(--sunken);border:1px solid var(--line)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--olive)"><path d="m5 12.5 4.5 4.5L19 7"></path></svg><span style="flex:1"><strong style="font-weight:600">Import initial terminé le 18 nov. (46 produits).</strong> Les ajouts se font désormais un par un. Il reste {{noPhotoN}} produits sans photo à compléter.</span><button type="button" class="btn btn-secondary btn-sm" onClick="{{goNoPhoto}}">Compléter</button><button type="button" class="btn btn-ghost btn-sm btn-icon" onClick="{{hideBanner}}" aria-label="Masquer ce message"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+</sc-if>
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<div class="tabs" role="tablist" aria-label="Filtrer les produits"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" role="tab" class="{{t.cls}}" aria-selected="{{t.on}}" onClick="{{t.pick}}">{{t.label}}<span class="n">{{t.n}}</span></button></sc-for></div>
+<div style="display:flex;gap:12px;align-items:center">
+<div style="position:relative;width:280px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:12px;top:12px;color:var(--ink-3)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="input" aria-label="Rechercher un produit" placeholder="Nom ou marque" value="{{q}}" onChange="{{onQ}}" style="height:40px;padding-left:36px"></div>
+<div class="seg" role="group" aria-label="Densité"><button type="button" class="{{dConfort}}" onClick="{{setConfort}}">Confort</button><button type="button" class="{{dCompact}}" onClick="{{setCompact}}">Compacte</button></div>
+</div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><sc-for list="{{brands}}" as="b" hint-placeholder-count="5"><button type="button" class="{{b.cls}}" onClick="{{b.pick}}" aria-pressed="{{b.on}}">{{b.label}}<span class="n">{{b.n}}</span></button></sc-for></div>
+
+<div style="position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)">
+<div style="overflow-x:auto">
+<table class="{{tblCls}}" style="min-width:1080px">
+<thead><tr><th class="fix" style="width:300px"><span style="display:flex;align-items:center;gap:12px"><input type="checkbox" aria-label="Tout sélectionner" checked="{{allSel}}" onChange="{{toggleAll}}">Produit</span></th><th>Visibilité</th><th class="r">Stock</th><th>Ruptures</th><th class="r">Prix de vente</th><th class="r">Prix de revient</th><th class="r">Marge</th><th></th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr class="{{r.cls}}">
+<td class="fix"><span style="display:flex;align-items:center;gap:12px"><input type="checkbox" aria-label="Sélectionner {{r.name}}" checked="{{r.checked}}" onChange="{{r.toggle}}"><span style="width:40px;height:40px;border-radius:10px;background:{{r.tone}};border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:#6B675F;flex:none"><sc-if value="{{r.hasPhoto}}" hint-placeholder-val="{{true}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c0-2 .5-6 1.5-8l3 1 2.5 3 5 1.5c2.5.7 5 1.8 6 3.5v2H4a1 1 0 0 1-1-1z"></path><path d="M3 17.5h19"></path></svg></sc-if><sc-if value="{{r.noPhoto}}" hint-placeholder-val="{{false}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--signal-ink)"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 15 5-5 4 4 3-3 6 6M3 3l18 18"></path></svg></sc-if></span><span style="display:flex;flex-direction:column;min-width:0"><button type="button" class="rowlink" onClick="{{r.edit}}">{{r.name}}</button><span class="faint" style="font-size:12px">{{r.brand}} · {{r.cat}} · {{r.style}}</span></span></span></td>
+<td><span class="{{r.visCls}}">{{r.vis}}</span></td>
+<td class="r" style="font-weight:600">{{r.stock}}</td>
+<td class="muted">{{r.out}}</td>
+<td class="r">{{r.price}}</td>
+<td class="r muted">{{r.cost}}</td>
+<td class="r"><strong style="font-weight:600">{{r.margin}}</strong> <span class="faint">{{r.marginPct}}</span></td>
+<td class="r"><button type="button" class="btn btn-ghost btn-sm" onClick="{{r.edit}}">Modifier</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="padding:48px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true" style="color:var(--line-2)"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg><strong style="font-weight:600">{{emptyTitle}}</strong><span class="faint" style="font-size:13px">{{emptySub}}</span></div></sc-if>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{false}}">
+<div class="pop" style="position:sticky;left:0;bottom:12px;margin:0 auto 12px;width:max-content;display:flex;align-items:center;gap:8px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow)">
+<strong style="font-weight:600;font-size:13px;margin-right:8px">{{selLabel}}</strong>
+<button type="button" class="btn btn-sm" style="background:transparent;color:inherit;border-color:rgba(127,127,127,.45)" onClick="{{bulkHide}}">Masquer</button>
+<button type="button" class="btn btn-sm" style="background:transparent;color:inherit;border-color:rgba(127,127,127,.45)" onClick="{{bulkShow}}">Rendre visible</button>
+<button type="button" class="btn btn-sm btn-danger" onClick="{{bulkDelete}}">Supprimer…</button>
+<button type="button" class="btn btn-sm btn-icon" style="background:transparent;color:inherit" onClick="{{clearSel}}" aria-label="Tout désélectionner"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+<sc-if value="{{bulkConfirm}}" hint-placeholder-val="{{false}}">
+<div class="float pop" role="alertdialog" aria-label="Confirmer la suppression" style="position:fixed;left:50%;bottom:88px;margin-left:-230px;width:460px;padding:18px;z-index:55;display:flex;flex-direction:column;gap:12px">
+<strong style="font-weight:600">Supprimer {{selLabel}} ?</strong><span class="muted" style="font-size:13px">Ils disparaissent du catalogue. Les commandes et les statistiques passées restent intactes. Préférez « Masquer » pour une rupture temporaire.</span>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn btn-ghost" onClick="{{cancelBulk}}">Retour</button><button type="button" class="btn btn-danger" onClick="{{doBulkDelete}}">Supprimer</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{false}}">
+<aside class="panel" style="width:600px" role="dialog" aria-label="{{p.title}}" onKeyDown="{{panelKey}}">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--line)"><div style="display:flex;flex-direction:column;gap:4px"><span class="ov">{{p.over}}</span><h2 style="margin:0;font-weight:600;font-size:20px;line-height:26px">{{p.title}}</h2></div><button type="button" class="btn btn-ghost btn-icon" onClick="{{closePanel}}" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div style="flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:28px">
+
+<section style="display:flex;flex-direction:column;gap:12px" aria-label="Photos">
+<div class="sec-title"><span class="lbl" style="margin:0">Photos · {{p.photoN}}</span><span class="faint" style="font-size:12px">La première est la couverture</span></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-for list="{{p.photos}}" as="ph" hint-placeholder-count="3">
+<div class="thumb" style="background:{{ph.tone}}"><sc-if value="{{ph.isCover}}" hint-placeholder-val="{{false}}"><span class="cover">Couverture</span></sc-if><span style="font-size:12px;font-weight:600">{{ph.label}}</span>
+<div class="tools"><button type="button" onClick="{{ph.left}}" aria-label="Déplacer vers la gauche" disabled="{{ph.first}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><button type="button" onClick="{{ph.remove}}" aria-label="Retirer la photo"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><button type="button" onClick="{{ph.right}}" aria-label="Déplacer vers la droite" disabled="{{ph.last}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button></div>
+</div>
+</sc-for>
+<button type="button" class="drop" style="width:96px;height:96px;padding:8px;cursor:pointer;color:var(--ink)" onClick="{{p.addPhoto}}" aria-label="Ajouter une photo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span style="font-size:11px;font-weight:500">Ajouter</span></button>
+</div>
+<span class="faint" style="font-size:12px">Glissez-déposez vos photos ici (plusieurs angles). Elles sont allégées automatiquement pour le mobile.</span>
+</section>
+
+<section style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px" aria-label="Informations">
+<div style="grid-column:span 2"><label class="lbl" for="p-name">Nom du produit</label><input id="p-name" class="{{p.nameCls}}" value="{{p.d.name}}" onChange="{{p.onName}}" placeholder="Ex. Nike Dunk Low Panda"><span class="hint">Un coloris = un produit. Pour un autre coloris, utilisez « Dupliquer ».</span></div>
+<div><label class="lbl" for="p-brand">Marque</label><select id="p-brand" class="input" value="{{p.d.brand}}" onChange="{{p.onBrand}}"><sc-for list="{{brandOpts}}" as="bo" hint-placeholder-count="5"><option value="{{bo}}">{{bo}}</option></sc-for></select></div>
+<div><label class="lbl" for="p-cat">Catégorie</label><select id="p-cat" class="input" value="{{p.d.cat}}" onChange="{{p.onCat}}"><option value="Basket basse">Basket basse</option><option value="Basket montante">Basket montante</option><option value="Running">Running</option></select></div>
+<div style="grid-column:span 2"><span class="lbl">Style</span><div class="seg" role="group" aria-label="Style"><button type="button" class="{{p.stStreet}}" onClick="{{p.setStreet}}">Street</button><button type="button" class="{{p.stClassic}}" onClick="{{p.setClassic}}">Classique</button></div></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px" aria-label="Prix">
+<span class="lbl" style="margin:0">Prix</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div><label class="lbl" for="p-sale">Prix de vente</label><div style="position:relative"><input id="p-sale" class="{{p.saleCls}}" inputMode="numeric" value="{{p.d.sale}}" onChange="{{p.onSale}}" style="font-weight:600;padding-right:56px"><span class="faint" style="position:absolute;right:12px;top:12px;font-size:12px">FCFA</span></div></div>
+<div><label class="lbl" for="p-buy">Prix d’achat</label><div style="position:relative"><input id="p-buy" class="{{p.buyCls}}" inputMode="numeric" value="{{p.d.buy}}" onChange="{{p.onBuy}}" style="font-weight:600;padding-right:56px"><span class="faint" style="position:absolute;right:12px;top:12px;font-size:12px">FCFA</span></div><sc-if value="{{p.buyErr}}" hint-placeholder-val="{{false}}"><span class="err-t">Obligatoire pour calculer la marge.</span></sc-if></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="lbl" style="margin:0;font-size:12px">Frais additionnels par paire</span>
+<sc-for list="{{p.fees}}" as="fe" hint-placeholder-count="3">
+<div style="display:grid;grid-template-columns:1fr 160px 40px;gap:8px"><input class="input" aria-label="Libellé du frais" value="{{fe.label}}" onChange="{{fe.onLabel}}" style="height:40px"><div style="position:relative"><input class="input" aria-label="Montant du frais" inputMode="numeric" value="{{fe.amount}}" onChange="{{fe.onAmount}}" style="height:40px;padding-right:52px"><span class="faint" style="position:absolute;right:12px;top:10px;font-size:12px">FCFA</span></div><button type="button" class="btn btn-ghost btn-icon" onClick="{{fe.remove}}" aria-label="Retirer ce frais"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+</sc-for>
+<button type="button" class="btn btn-ghost btn-sm" style="align-self:flex-start" onClick="{{p.addFee}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ajouter un frais (transport, acheminement, boutique…)</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden">
+<div style="padding:12px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px"><span class="faint" style="font-size:12px">Prix de revient</span><strong style="font-weight:600;font-size:16px">{{p.cost}}</strong></div>
+<div style="padding:12px 14px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px"><span class="faint" style="font-size:12px">Marge par paire</span><strong style="font-weight:600;font-size:16px;color:{{p.marginColor}}">{{p.margin}}</strong></div>
+<div style="padding:12px 14px;display:flex;flex-direction:column;gap:2px;background:{{p.pctBg}}"><span class="faint" style="font-size:12px">Taux de marge</span><strong style="font-weight:600;font-size:16px">{{p.pct}}</strong></div>
+</div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px" aria-label="Pointures">
+<div class="sec-title"><span class="lbl" style="margin:0">Pointures proposées au client</span><span class="faint" style="font-size:12px">{{p.nSel}} pointures · {{p.total}} paires</span></div>
+<span class="faint" style="font-size:12px">Cochez les pointures que le client pourra choisir (36 à 50, demi-pointures incluses), puis indiquez la quantité de chacune.</span>
+<div class="szpick" role="group" aria-label="Pointures proposées"><sc-for list="{{p.allSizes}}" as="z" hint-placeholder-count="29"><button type="button" class="{{z.cls}}" onClick="{{z.toggle}}" aria-pressed="{{z.on}}" aria-label="EU {{z.lbl}}">{{z.lbl}}</button></sc-for></div>
+<sc-if value="{{p.hasSel}}" hint-placeholder-val="{{true}}"><span class="lbl" style="margin:4px 0 0;font-size:12px">Quantités</span><div class="szgrid"><sc-for list="{{p.sizes}}" as="sz" hint-placeholder-count="6"><label class="szcell"><span>EU {{sz.lbl}}</span><input class="{{sz.cls}}" inputMode="numeric" value="{{sz.v}}" onChange="{{sz.on}}" placeholder="0" aria-label="Quantité EU {{sz.lbl}}"></label></sc-for></div></sc-if>
+<sc-if value="{{p.noSel}}" hint-placeholder-val="{{false}}"><span class="hint">Aucune pointure cochée.</span></sc-if>
+<span class="faint" style="font-size:12px">Une alerte part quand il reste 2 paires ou moins sur une pointure.</span>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px" aria-label="Visibilité">
+<span class="lbl" style="margin:0">Visibilité</span>
+<div style="display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:var(--sunken)">
+<span class="ov" style="font-size:10px">Prêt à publier</span>
+<sc-for list="{{p.ready}}" as="rd" hint-placeholder-count="3"><span class="{{rd.cls}}"><span class="ck"><sc-if value="{{rd.ok}}" hint-placeholder-val="{{true}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7"></path></svg></sc-if><sc-if value="{{rd.ko}}" hint-placeholder-val="{{false}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;stroke-width:3"><path d="M6 6l12 12M18 6 6 18"></path></svg></sc-if></span>{{rd.label}}</span></sc-for>
+</div>
+<div style="display:flex;gap:8px">
+<button type="button" class="{{p.visVisibleCls}}" onClick="{{p.setVisible}}" disabled="{{p.notReady}}" aria-pressed="{{p.isVisible}}" style="flex:1"><span style="flex:1;display:flex;flex-direction:column"><strong style="font-weight:600">Visible</strong><span class="faint" style="font-size:12px">Dans le catalogue client</span></span><sc-if value="{{p.suggestVisible}}" hint-placeholder-val="{{true}}"><span class="badge st-payee" style="height:20px;font-size:11px">Proposé</span></sc-if></button>
+<button type="button" class="{{p.visHiddenCls}}" onClick="{{p.setHidden}}" aria-pressed="{{p.isHidden}}" style="flex:1"><span style="flex:1;display:flex;flex-direction:column"><strong style="font-weight:600">Masqué</strong><span class="faint" style="font-size:12px">Visible par l’équipe seulement</span></span><sc-if value="{{p.notReady}}" hint-placeholder-val="{{false}}"><span class="badge st-attente" style="height:20px;font-size:11px">Imposé</span></sc-if></button>
+</div>
+<sc-if value="{{p.notReady}}" hint-placeholder-val="{{false}}"><span style="font-size:12px;color:var(--signal-ink)">Masqué automatiquement tant que la liste « Prêt à publier » n’est pas complète.</span></sc-if>
+</section>
+</div>
+<div style="display:flex;gap:8px;justify-content:space-between;align-items:center;padding:16px 24px;border-top:1px solid var(--line);background:var(--surface)">
+<sc-if value="{{p.canDelete}}" hint-placeholder-val="{{true}}"><sc-if value="{{p.delAsk}}" hint-placeholder-val="{{false}}"><span style="display:flex;gap:8px;align-items:center"><span style="font-size:13px" class="muted">Supprimer définitivement ?</span><button type="button" class="btn btn-ghost btn-sm" onClick="{{p.delNo}}">Non</button><button type="button" class="btn btn-danger btn-sm" onClick="{{p.delYes}}">Supprimer</button></span></sc-if><sc-if value="{{p.delIdle}}" hint-placeholder-val="{{true}}"><span style="display:flex;gap:8px"><button type="button" class="btn btn-danger-ghost btn-sm" onClick="{{p.delAskDo}}">Supprimer</button><button type="button" class="btn btn-ghost btn-sm" onClick="{{p.duplicate}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Dupliquer pour un autre coloris</button></span></sc-if></sc-if>
+<sc-if value="{{p.isNew}}" hint-placeholder-val="{{false}}"><span></span></sc-if>
+<div style="display:flex;gap:8px"><button type="button" class="btn btn-ghost" onClick="{{closePanel}}">Annuler</button><button type="button" class="btn btn-primary" onClick="{{p.save}}" disabled="{{p.invalid}}">{{p.saveLabel}}</button></div>
+</div>
+</aside>
+</sc-if>
+
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}"><div class="toast-wrap" role="status" aria-live="polite"><div class="toast"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--toast-accent)"><path d="m5 12.5 4.5 4.5L19 7"></path></svg><span style="min-width:220px">{{toast.text}}</span><sc-if value="{{toast.canUndo}}" hint-placeholder-val="{{false}}"><button type="button" class="undo" onClick="{{undo}}">Annuler</button></sc-if></div></div></sc-if>
+<!-- ============ PALETTE ⌘K ============ -->
+<sc-if value="{{palOpen}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="Fermer la recherche" onClick="{{closePalette}}" style="position:fixed;inset:0;background:transparent;border:0;z-index:40;cursor:default"></button>
+<div class="float pop" role="dialog" aria-label="Rechercher et aller à" style="position:fixed;top:88px;left:50%;margin-left:-320px;width:640px;z-index:41;overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:0 16px;height:56px;border-bottom:1px solid var(--line)">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input autoFocus="{{true}}" aria-label="Rechercher" placeholder="Référence, numéro WhatsApp, produit, page…" value="{{palQ}}" onChange="{{onPalQ}}" onKeyDown="{{onPalKey}}" style="flex:1;height:52px;border:0;background:transparent;font-size:15px;color:var(--ink);outline:none">
+<span class="kbd">Échap</span>
+</div>
+<div style="max-height:420px;overflow-y:auto;padding:8px">
+<sc-for list="{{palGroups}}" as="g" hint-placeholder-count="3">
+<div class="ov" style="padding:10px 10px 4px;font-size:10px">{{g.title}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+<a class="pal-item" href="{{it.href}}"><span style="color:var(--ink-3);display:flex">
+<sc-if value="{{it.isOrder}}" hint-placeholder-val="{{true}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></sc-if>
+<sc-if value="{{it.isProduct}}" hint-placeholder-val="{{false}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c0-2 .5-6 1.5-8l3 1 2.5 3 5 1.5c2.5.7 5 1.8 6 3.5v2H4a1 1 0 0 1-1-1z"></path><path d="M3 17.5h19"></path></svg></sc-if>
+<sc-if value="{{it.isPage}}" hint-placeholder-val="{{false}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></sc-if>
+<sc-if value="{{it.isAction}}" hint-placeholder-val="{{false}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if>
+</span><strong style="font-weight:600">{{it.title}}</strong><span class="faint" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{it.sub}}</span><sc-if value="{{it.badge}}" hint-placeholder-val="{{false}}"><span class="{{it.badgeCls}}" style="height:20px;font-size:11px">{{it.badge}}</span></sc-if></a>
+</sc-for>
+</sc-for>
+<sc-if value="{{palEmpty}}" hint-placeholder-val="{{false}}"><div style="padding:32px;text-align:center" class="muted">Aucun résultat pour « {{palQ}} ». Essayez une référence (MBZ-…) ou les derniers chiffres d’un numéro.</div></sc-if>
+</div>
+<div style="display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px" class="faint"><span>Tapez « 4821 » ou « 97 12 » pour retrouver une commande</span></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier","section":"Prototype"},"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  fmt(n) { const neg = n < 0; return (neg ? '− ' : '') + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  F(n) { return this.fmt(n) + ' FCFA'; }
+  shell(active) {
+    const c = this;
+  const s = c.state || {}, role = c.props.role || 'Administrateur';
+  const isAdmin = role === 'Administrateur', isFlow = role === 'Chargé du flow', isCompta = role === 'Comptabilité';
+  const theme = s.theme || (c.props.theme === 'Encre' ? 'ink' : 'paper');
+  const exp = !s.collapsed;
+  const show = { dashboard: true, commandes: isAdmin || isFlow, precommandes: isAdmin || isFlow, produits: isAdmin, stock: isAdmin || isFlow, promo: isAdmin, avis: isAdmin, saisies: true, rapports: isAdmin || isCompta, parametres: isAdmin };
+  const keys = ['dashboard', 'commandes', 'precommandes', 'produits', 'stock', 'promo', 'avis', 'saisies', 'rapports', 'parametres'];
+  const nav = {}, cur = {};
+  keys.forEach(k => { nav[k] = 'nav-item' + (k === active ? ' on' : '') + (exp ? '' : ' mini'); cur[k] = k === active ? 'page' : null; });
+  const users = { 'Administrateur': ['WO', 'Wesley O.'], 'Chargé du flow': ['RA', 'Ruth Akpo'], 'Comptabilité': ['CH', 'Carine Houénou'] };
+  const q = (s.palQ || '').toLowerCase().replace(/\s+/g, '');
+  const all = [
+    { g: 'Commandes', title: 'MBZ-4821', sub: 'Fifamè Dossou · +229 01 97 12 45 80', href: 'Commande.dc.html', isOrder: true, badge: 'En attente', badgeCls: 'badge st-attente', need: 'commandes' },
+    { g: 'Commandes', title: 'MBZ-7305', sub: 'Rodrigue Houngbédji · +229 01 66 30 21 14', href: 'Commande.dc.html', isOrder: true, badge: 'En attente', badgeCls: 'badge st-attente', need: 'commandes' },
+    { g: 'Commandes', title: 'MBZ-2196', sub: 'Aïcha Bello · +229 01 94 08 77 31', href: 'Commande.dc.html', isOrder: true, badge: 'Payée', badgeCls: 'badge st-payee', need: 'commandes' },
+    { g: 'Produits', title: 'Nike Dunk Low Panda', sub: '26 paires · 65 000 FCFA', href: 'Produits.dc.html', isProduct: true, need: 'stock' },
+    { g: 'Produits', title: 'Adidas Campus 00s Grey', sub: '15 paires · 68 000 FCFA', href: 'Produits.dc.html', isProduct: true, need: 'stock' },
+    { g: 'Produits', title: 'Adidas Samba OG', sub: 'Stock bas EU 38 · 70 000 FCFA', href: 'Stock.dc.html', isProduct: true, need: 'stock' },
+    { g: 'Aller à', title: 'Tableau de bord', sub: '', href: 'Dashboard.dc.html', isPage: true, need: 'dashboard' },
+    { g: 'Aller à', title: 'Commandes', sub: '', href: 'Commande.dc.html', isPage: true, need: 'commandes' },
+    { g: 'Aller à', title: 'Précommandes', sub: 'Campagnes, arrivages', href: 'Precommandes.dc.html', isPage: true, need: 'precommandes' },
+    { g: 'Aller à', title: 'Stock', sub: 'Carte de chaleur produit × pointure', href: 'Stock.dc.html', isPage: true, need: 'stock' },
+    { g: 'Aller à', title: 'Codes promo', sub: '', href: 'CodesPromo.dc.html', isPage: true, need: 'promo' },
+    { g: 'Aller à', title: 'Avis', sub: '2 en attente', href: 'Avis.dc.html', isPage: true, need: 'avis' },
+    { g: 'Aller à', title: 'Rapports', sub: 'CA et bénéfice par jour, rapport du dimanche', href: 'Rapports.dc.html', isPage: true, need: 'rapports' },
+    { g: 'Aller à', title: 'Paramètres', sub: 'Équipe, règles, numéros bloqués', href: 'Parametres.dc.html', isPage: true, need: 'parametres' },
+    { g: 'Actions', title: 'Nouvelle vente hors plateforme', sub: 'WhatsApp, Instagram, boutique', href: 'Saisies.dc.html', isAction: true, need: 'saisies' },
+    { g: 'Actions', title: 'Nouveau produit', sub: '', href: 'Produits.dc.html', isAction: true, need: 'produits' },
+    { g: 'Actions', title: 'Nouvelle campagne de précommande', sub: '', href: 'Precommandes.dc.html', isAction: true, need: 'promo' }
+  ].filter(it => show[it.need]).filter(it => !q || (it.title + it.sub).toLowerCase().replace(/\s+/g, '').includes(q));
+  const groups = [];
+  all.forEach(it => { let g = groups.find(x => x.title === it.g); if (!g) { g = { title: it.g, items: [] }; groups.push(g); } g.items.push({ isOrder: !!it.isOrder, isProduct: !!it.isProduct, isPage: !!it.isPage, isAction: !!it.isAction, badge: it.badge || '', badgeCls: it.badgeCls || '', title: it.title, sub: it.sub, href: it.href }); });
+  return {
+    role, isAdmin, isFlow, isCompta, themeName: theme,
+    themeClass: 'root t-' + theme, toggleTheme: () => c.setState({ theme: theme === 'ink' ? 'paper' : 'ink' }),
+    sideW: exp ? '256px' : '76px', expanded: exp, collapsed: !exp, toggleSide: () => c.setState({ collapsed: !s.collapsed }),
+    navSearchCls: exp ? 'nav-item' : 'nav-item mini', nav, cur, show, showCatalogue: show.produits || show.stock || show.promo || show.avis,
+    user: { initials: users[role][0], name: users[role][1], role },
+    palOpen: !!s.pal, openPalette: () => c.setState({ pal: true, palQ: '' }), closePalette: () => c.setState({ pal: false }),
+    palQ: s.palQ || '', onPalQ: (e) => c.setState({ palQ: e.target.value }), onPalKey: (e) => { if (e.key === 'Escape') c.setState({ pal: false }); },
+    palGroups: groups, palEmpty: groups.length === 0
+  };
+}
+
+  constructor(props) {
+    super(props);
+    const fees = (a) => [{ label: 'Transport fournisseur', amount: 1500 }, { label: 'Acheminement au Bénin', amount: 2000 }, { label: 'Frais de boutique', amount: 1000 }].slice(0, a);
+    const P = (id, name, brand, cat, style, photos, sale, buy, sizes, vis, tone, f) => ({ id, name, brand, cat, style, photos, sale, buy, fees: f === undefined ? fees(3) : f, sizes, vis, tone, mod: 'Aujourd’hui' });
+    this.state = {
+      theme: null, collapsed: false, pal: false, palQ: '', tab: 'all', brand: 'all', q: '', density: 'confort', sel: {}, bannerHidden: false, panel: null, bulkConfirm: false, toast: null, seq: 1,
+      products: [
+        P('dunk', 'Nike Dunk Low Panda', 'Nike', 'Basket basse', 'Street', 4, 65000, 38000, { 38: 0, 39: 2, 40: 4, 41: 6, 42: 5, 43: 3, 44: 1 }, 'Visible', '#E7E4DC'),
+        P('campus', 'Adidas Campus 00s Grey', 'Adidas', 'Basket basse', 'Street', 3, 68000, 41000, { 38: 1, 39: 3, 40: 3, 41: 4, 42: 0, 43: 2 }, 'Visible', '#D9DCDD'),
+        P('nb550', 'New Balance 550 White Green', 'New Balance', 'Basket basse', 'Classique', 5, 72000, 44500, { 39: 2, 40: 3, '40.5': 1, 41: 7, '41.5': 2, 42: 6, 43: 4 }, 'Visible', '#E3E8DD'),
+        P('samba', 'Adidas Samba OG', 'Adidas', 'Basket basse', 'Classique', 4, 70000, 42500, { 38: 1, 39: 2, 40: 3, 41: 2 }, 'Visible', '#DDD9D2'),
+        P('af1', 'Nike Air Force 1 ’07', 'Nike', 'Basket basse', 'Classique', 3, 60000, 36000, { 40: 3, 41: 4, 42: 5, 43: 2, 44: 2 }, 'Visible', '#ECEAE4'),
+        P('jordan', 'Air Jordan 1 Low', 'Jordan', 'Basket basse', 'Street', 4, 85000, 53500, { 42: 1, 43: 2, 44: 1 }, 'Visible', '#E9DCD6'),
+        P('chuck', 'Converse Chuck 70 Hi', 'Converse', 'Basket montante', 'Classique', 2, 45000, 25000, { 40: 0, 41: 2, 42: 3, 43: 2 }, 'Visible', '#E2DED6'),
+        P('nb9060', 'New Balance 9060 Sea Salt', 'New Balance', 'Running', 'Street', 3, 90000, 58000, { 41: 2, 42: 2, 43: 1 }, 'Masqué', '#E6E2DA'),
+        P('speedcat', 'Puma Speedcat OG Red', 'Puma', 'Basket basse', 'Street', 0, 62000, 38000, { 38: 2, 39: 2, 40: 2 }, 'Masqué', '#EFE7E2', []),
+        P('gel1130', 'Asics Gel-1130 Silver', 'Asics', 'Running', 'Street', 0, 66000, 0, { 41: 3, 42: 3 }, 'Masqué', '#E4E6E8', [])
+      ]
+    };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  num(v) { return parseInt(String(v == null ? '' : v).replace(/\D/g, ''), 10) || 0; }
+  costOf(p) { return this.num(p.buy) + (p.fees || []).reduce((a, f) => a + this.num(f.amount), 0); }
+  stockOf(p) { return Object.values(p.sizes || {}).reduce((a, v) => a + this.num(v), 0); }
+  readyOf(p) { return { photo: p.photos > 0, price: this.num(p.sale) > 0 && this.num(p.buy) > 0, stock: this.stockOf(p) > 0, name: !!String(p.name).trim() }; }
+  isReady(p) { const r = this.readyOf(p); return r.photo && r.price && r.stock && r.name; }
+  note(text, undo) { clearTimeout(this._t); this.setState({ toast: { text, undo: undo || null } }); this._t = setTimeout(() => this.setState({ toast: null }), 6000); }
+  open(p, mode) { const d = JSON.parse(JSON.stringify(p)); const L = ['Profil', 'Face', 'Dessus', 'Semelle', 'Arrière', 'Détail']; d.pics = L.slice(0, d.photos); d.sale = String(d.sale || ''); d.buy = d.buy ? String(d.buy) : ''; this.setState({ panel: { mode, id: p.id, d, delAsk: false, tried: false } }); }
+  setD(patch) { const pn = this.state.panel; this.setState({ panel: { ...pn, d: { ...pn.d, ...patch } } }); }
+  renderVals() {
+    const s = this.state, sh = this.shell('produits'), PR = s.products;
+    const noPhoto = PR.filter(p => p.photos === 0);
+    const tabsDef = [['all', 'Tous', PR.length], ['Visible', 'Visibles', PR.filter(p => p.vis === 'Visible').length], ['Masqué', 'Masqués', PR.filter(p => p.vis === 'Masqué').length], ['nophoto', 'Sans photo', noPhoto.length]];
+    const inTab = (p) => s.tab === 'all' || (s.tab === 'nophoto' ? p.photos === 0 : p.vis === s.tab);
+    const brandsAll = ['Nike', 'Adidas', 'New Balance', 'Jordan', 'Converse', 'Puma', 'Asics'];
+    const q = s.q.toLowerCase();
+    const list = PR.filter(inTab).filter(p => s.brand === 'all' || p.brand === s.brand).filter(p => !q || (p.name + p.brand).toLowerCase().includes(q));
+    const ALLSZ = []; for (let v = 36; v <= 50; v += 0.5) ALLSZ.push(String(v)); const SK = (o) => Object.keys(o || {}).sort((a, b) => parseFloat(a) - parseFloat(b)); const FZ = (k) => String(k).replace('.', ',');
+    const rows = list.map(p => {
+      const cost = this.costOf(p), st = this.stockOf(p), m = this.num(p.sale) - cost;
+      const outs = SK(p.sizes).filter(k => this.num(p.sizes[k]) === 0);
+      return {
+        name: p.name, brand: p.brand, cat: p.cat, style: p.style, tone: p.tone, hasPhoto: p.photos > 0, noPhoto: p.photos === 0,
+        vis: p.photos === 0 ? 'Sans photo' : p.vis, visCls: p.photos === 0 ? 'badge st-attente' : (p.vis === 'Visible' ? 'badge st-payee' : 'badge st-livreur'),
+        stock: st, out: outs.length ? outs.map(k => 'EU ' + FZ(k)).join(', ') : '—', price: this.F(this.num(p.sale)), cost: p.buy ? this.F(cost) : 'Prix d’achat manquant',
+        margin: p.buy ? this.F(m) : '—', marginPct: p.buy && this.num(p.sale) ? Math.round(m / this.num(p.sale) * 100) + ' %' : '',
+        checked: !!s.sel[p.id], cls: s.sel[p.id] ? 'sel' : '', toggle: () => this.setState({ sel: { ...s.sel, [p.id]: !s.sel[p.id] } }),
+        edit: () => this.open(p, 'edit')
+      };
+    });
+    const selIds = Object.keys(s.sel).filter(k => s.sel[k]);
+    const allSel = list.length > 0 && list.every(p => s.sel[p.id]);
+    // Panneau
+    let p = {}, panelOpen = !!s.panel;
+    if (panelOpen) {
+      const pn = s.panel, d = pn.d, cost = this.costOf(d), sale = this.num(d.sale), m = sale - cost;
+      const rd = this.readyOf(d), ready = rd.photo && rd.price && rd.stock && rd.name;
+      const vis = ready ? (d.vis || 'Visible') : 'Masqué';
+      const tones = ['#E7E4DC', '#DAD6CE', '#E3E0D8', '#D6D2CA', '#E9E6DF', '#DDD9D1'];
+      p = {
+        isNew: pn.mode !== 'edit', canDelete: pn.mode === 'edit', delAsk: pn.delAsk, delIdle: !pn.delAsk,
+        title: pn.mode === 'edit' ? d.name : (pn.mode === 'dup' ? 'Nouveau coloris' : 'Nouveau produit'),
+        over: pn.mode === 'edit' ? d.brand + ' · fiche produit' : (pn.mode === 'dup' ? 'Copie de ' + pn.from : 'Ajout manuel'),
+        d, photoN: d.photos,
+        photos: (d.pics || []).map((lb, i) => { const pics = d.pics; const mv = (j) => { const a = pics.slice(); const t = a[i]; a[i] = a[j]; a[j] = t; this.setD({ pics: a }); }; return { label: lb, tone: tones[['Profil', 'Face', 'Dessus', 'Semelle', 'Arrière', 'Détail'].indexOf(lb) % tones.length] || tones[0], isCover: i === 0, first: i === 0, last: i === pics.length - 1, left: () => i > 0 && mv(i - 1), right: () => i < pics.length - 1 && mv(i + 1), remove: () => { const a = pics.filter((_, j) => j !== i); this.setD({ pics: a, photos: a.length }); } }; }),
+        addPhoto: null,
+        nameCls: pn.tried && !rd.name ? 'input err' : 'input', saleCls: pn.tried && !sale ? 'input err' : 'input', buyCls: !this.num(d.buy) && (pn.tried || pn.mode === 'edit') ? 'input err' : 'input', buyErr: !this.num(d.buy) && (pn.tried || pn.mode === 'edit'),
+        onName: (e) => this.setD({ name: e.target.value }), onBrand: (e) => this.setD({ brand: e.target.value }), onCat: (e) => this.setD({ cat: e.target.value }),
+        stStreet: d.style === 'Street' ? 'on' : '', stClassic: d.style === 'Classique' ? 'on' : '', setStreet: () => this.setD({ style: 'Street' }), setClassic: () => this.setD({ style: 'Classique' }),
+        onSale: (e) => this.setD({ sale: e.target.value }), onBuy: (e) => this.setD({ buy: e.target.value }),
+        fees: (d.fees || []).map((f, i) => ({ label: f.label, amount: f.amount === '' ? '' : String(f.amount), onLabel: (e) => { const fs = d.fees.slice(); fs[i] = { ...fs[i], label: e.target.value }; this.setD({ fees: fs }); }, onAmount: (e) => { const fs = d.fees.slice(); fs[i] = { ...fs[i], amount: e.target.value }; this.setD({ fees: fs }); }, remove: () => this.setD({ fees: d.fees.filter((_, j) => j !== i) }) })),
+        addFee: () => this.setD({ fees: (d.fees || []).concat([{ label: '', amount: '' }]) }),
+        cost: this.F(cost), margin: this.num(d.buy) && sale ? this.F(m) : '—', marginColor: m < 0 ? 'var(--danger)' : 'var(--ink)', pct: this.num(d.buy) && sale ? Math.round(m / sale * 100) + ' %' : '—', pctBg: m > 0 && this.num(d.buy) ? 'var(--acid-tint)' : 'transparent',
+        allSizes: ALLSZ.map(k => { const on = d.sizes[k] !== undefined; return { lbl: FZ(k), on, cls: (on ? 'on' : '') + (k.indexOf('.') > 0 ? ' half' : ''), toggle: () => { const sz = { ...d.sizes }; if (on) delete sz[k]; else sz[k] = ''; this.setD({ sizes: sz }); } }; }),
+        sizes: SK(d.sizes).map(k => { const v = d.sizes[k]; return { lbl: FZ(k), v: v === '' || v === undefined ? '' : String(v), cls: v !== '' && this.num(v) === 0 ? 'input err' : 'input', on: (e) => this.setD({ sizes: { ...d.sizes, [k]: e.target.value.replace(/\D/g, '') } }) }; }),
+        nSel: SK(d.sizes).length, hasSel: SK(d.sizes).length > 0, noSel: SK(d.sizes).length === 0,
+        total: this.stockOf(d),
+        ready: [['Au moins une photo', rd.photo], ['Prix de vente et prix d’achat renseignés', rd.price], ['Au moins une paire en stock', rd.stock]].map(([label, ok]) => ({ label, ok, ko: !ok, cls: ok ? 'check ok' : 'check ko' })),
+        notReady: !ready, suggestVisible: ready, isVisible: vis === 'Visible', isHidden: vis === 'Masqué',
+        visVisibleCls: vis === 'Visible' ? 'choice on' : 'choice', visHiddenCls: vis === 'Masqué' ? 'choice on' : 'choice',
+        setVisible: () => this.setD({ vis: 'Visible' }), setHidden: () => this.setD({ vis: 'Masqué' }),
+        invalid: false, saveLabel: pn.mode === 'edit' ? 'Enregistrer' : 'Créer le produit',
+        delAskDo: () => this.setState({ panel: { ...pn, delAsk: true } }), delNo: () => this.setState({ panel: { ...pn, delAsk: false } }),
+        delYes: () => { const prev = PR; this.setState({ products: PR.filter(x => x.id !== pn.id), panel: null }); this.note('Produit supprimé · ' + d.name, prev); },
+        duplicate: () => { const nd = JSON.parse(JSON.stringify(d)); nd.name = d.name.replace(/\s+\S+$/, '') + ' '; nd.photos = 0; nd.pics = []; nd.sizes = {}; nd.vis = 'Masqué'; this.setState({ panel: { mode: 'dup', from: d.name, id: null, d: nd, delAsk: false, tried: false } }); },
+        save: () => {
+          if (!rd.name || !sale) { this.setState({ panel: { ...pn, tried: true } }); return; }
+          const rec = { ...d, photos: (d.pics || []).length, sale, buy: this.num(d.buy), fees: (d.fees || []).filter(f => String(f.label).trim() || this.num(f.amount)).map(f => ({ label: f.label, amount: this.num(f.amount) })), vis, mod: 'À l’instant' };
+          const prev = PR;
+          if (pn.mode === 'edit') this.setState({ products: PR.map(x => x.id === pn.id ? rec : x), panel: null });
+          else { rec.id = 'new' + s.seq; rec.tone = '#E5E1D9'; this.setState({ products: [rec].concat(PR), panel: null, seq: s.seq + 1, tab: 'all' }); }
+          this.note((pn.mode === 'edit' ? 'Produit enregistré' : 'Produit créé') + ' · ' + vis, prev);
+        }
+      };
+      p.addPhoto = () => { const L = ['Profil', 'Face', 'Dessus', 'Semelle', 'Arrière', 'Détail']; const pics = (d.pics || []).slice(); const nx = L.find(x => !pics.includes(x)); if (!nx) return; pics.push(nx); this.setD({ pics, photos: pics.length }); };
+    }
+    const emptyTitle = s.tab === 'nophoto' ? 'Tous les produits ont une photo' : 'Aucun produit ne correspond';
+    return Object.assign({}, sh, {
+      headLine: PR.length + ' produits · ' + PR.filter(x => x.vis === 'Masqué').length + ' masqués · ' + PR.reduce((a, x) => a + this.stockOf(x), 0) + ' paires en stock',
+      showBanner: !s.bannerHidden, hideBanner: () => this.setState({ bannerHidden: true }), noPhotoN: noPhoto.length, goNoPhoto: () => this.setState({ tab: 'nophoto' }),
+      tabs: tabsDef.map(([id, label, n]) => ({ label, n, on: s.tab === id, cls: s.tab === id ? 'on' : '', pick: () => this.setState({ tab: id }) })),
+      brands: [['all', 'Toutes marques']].concat(brandsAll.map(b => [b, b])).map(([id, label]) => ({ label, n: id === 'all' ? PR.length : PR.filter(x => x.brand === id).length, on: s.brand === id, cls: s.brand === id ? 'pill on' : 'pill', pick: () => this.setState({ brand: id }) })),
+      brandOpts: brandsAll,
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      tblCls: s.density === 'compact' ? 'tbl compact' : 'tbl', dConfort: s.density === 'confort' ? 'on' : '', dCompact: s.density === 'compact' ? 'on' : '',
+      setConfort: () => this.setState({ density: 'confort' }), setCompact: () => this.setState({ density: 'compact' }),
+      rows, empty: rows.length === 0, emptyTitle, emptySub: s.tab === 'nophoto' ? 'Rien à compléter après l’import.' : 'Essayez une autre marque ou effacez la recherche.',
+      allSel, toggleAll: () => { const v = !allSel; const sel = { ...s.sel }; list.forEach(x => sel[x.id] = v); this.setState({ sel }); },
+      hasSel: selIds.length > 0, selLabel: selIds.length + (selIds.length > 1 ? ' produits' : ' produit'), clearSel: () => this.setState({ sel: {} }),
+      bulkHide: () => { const prev = PR; this.setState({ products: PR.map(x => s.sel[x.id] ? { ...x, vis: 'Masqué' } : x), sel: {} }); this.note(selIds.length + ' produit(s) masqué(s)', prev); },
+      bulkShow: () => { const prev = PR; let skipped = 0; this.setState({ products: PR.map(x => { if (!s.sel[x.id]) return x; if (!this.isReady(x)) { skipped++; return x; } return { ...x, vis: 'Visible' }; }), sel: {} }); this.note(skipped ? skipped + ' produit(s) incomplet(s) laissé(s) masqué(s)' : 'Produits rendus visibles', prev); },
+      bulkDelete: () => this.setState({ bulkConfirm: true }), cancelBulk: () => this.setState({ bulkConfirm: false }), bulkConfirm: s.bulkConfirm,
+      doBulkDelete: () => { const prev = PR; this.setState({ products: PR.filter(x => !s.sel[x.id]), sel: {}, bulkConfirm: false }); this.note(selIds.length + ' produit(s) supprimé(s)', prev); },
+      newProduct: () => this.open({ id: null, name: '', brand: 'Nike', cat: 'Basket basse', style: 'Street', photos: 0, sale: '', buy: '', fees: [{ label: 'Transport fournisseur', amount: 1500 }, { label: 'Acheminement au Bénin', amount: 2000 }, { label: 'Frais de boutique', amount: 1000 }], sizes: {}, vis: 'Masqué' }, 'new'),
+      panelOpen, p, closePanel: () => this.setState({ panel: null }), panelKey: (e) => { if (e.key === 'Escape') this.setState({ panel: null }); },
+      toast: { show: !!s.toast, text: s.toast ? s.toast.text : '', canUndo: !!(s.toast && s.toast.undo) },
+      undo: () => { const u = s.toast && s.toast.undo; if (!u) return; clearTimeout(this._t); this.setState({ products: u, toast: null }); }
+    });
+  }
+}
+
+</script>
+</body>
+</html>

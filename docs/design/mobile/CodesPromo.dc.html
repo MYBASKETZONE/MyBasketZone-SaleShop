@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Codes promo — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+.m{width:390px;height:844px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.m-top{padding:54px 20px 12px;display:flex;flex-direction:column;gap:12px;background:var(--bg);flex:none}
+.m-scroll{flex:1;overflow-y:auto;padding:4px 16px 128px;display:flex;flex-direction:column;gap:12px}
+.m-scroll>*{flex-shrink:0}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 8px 26px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500;background:transparent;border:0;cursor:pointer;position:relative;padding:0}
+.tab .ic{width:48px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on .ic{background:var(--nav-on-bg);color:var(--nav-on-icon)}
+.tab .cnt{position:absolute;top:0;left:54%;min-width:18px;height:18px;border-radius:999px;background:var(--signal);color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.fab{position:absolute;right:16px;bottom:100px;width:56px;height:56px;border-radius:18px;border:0;background:var(--acid);color:#111111;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:11}
+.catch{position:absolute;inset:0;z-index:29;background:transparent;border:0;cursor:default}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -12px 40px rgba(17,17,17,.16);padding:8px 20px 34px;animation:sheetIn 220ms cubic-bezier(.2,.8,.2,1) both;max-height:92%;display:flex;flex-direction:column;gap:14px}
+.sheet-body{overflow-y:auto;display:flex;flex-direction:column;gap:16px;margin:0 -20px;padding:0 20px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 0;flex:none}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+.actbar{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:8px;z-index:10}
+.sitem{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none}
+.sitem:last-child{border-bottom:0}
+.sitem.danger{color:var(--danger)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}
+.chips .pill{flex:none;height:36px}
+.mtoast{position:absolute;left:16px;right:16px;bottom:104px;z-index:40}
+.mtoast .toast{height:52px}
+.mtoast.over-bar{bottom:108px}
+.fade-in{animation:fade 180ms ease-out both}
+.rise{animation:rise 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.rise{animation:fade 150ms ease-out both}}
+.mhead{display:flex;align-items:center;gap:8px}
+.mback{width:44px;height:44px;margin-left:-10px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink);text-decoration:none;background:transparent;border:0;cursor:pointer}
+.mback:hover{background:var(--sunken)}
+.mcardb{display:flex;flex-direction:column;gap:8px;width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;text-decoration:none}
+.mcardb:active{transform:scale(.99)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.tabs button{flex:none;height:40px;padding:0 12px;border:0;background:transparent;color:var(--ink-2);font-weight:500;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.tabs .on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.tabs .n{font-size:11px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--sunken);display:inline-flex;align-items:center;justify-content:center}
+.fill{height:8px;border-radius:999px;background:var(--sunken);overflow:hidden;display:flex}
+.fill span{display:block;height:100%}
+.choice{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit}
+.choice.on{border-color:var(--ink);background:var(--acid-tint)}
+.choice[disabled]{opacity:.45;cursor:not-allowed}
+.stp-b{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--surface)}
+.stp-b button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:18px;font-family:inherit}
+.stp-b span{min-width:40px;text-align:center;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-size:13px;font-weight:500}
+.chip button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--ink-3);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.sec-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none;font-family:inherit}
+.sec-row:last-child{border-bottom:0}
+.ic-b{width:36px;height:36px;border-radius:10px;background:var(--sunken);display:flex;align-items:center;justify-content:center;flex:none}
+.code{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.05em}
+</style>
+</helmet>
+<div class="{{themeClass}}">
+<div class="m">
+<sc-if value="{{v.list}}" hint-placeholder-val="{{true}}">
+<div class="m-top" style="padding-bottom:8px">
+<div class="mhead"><a class="mback" href="Plus.dc.html" aria-label="Retour au menu Plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a><div style="display:flex;flex-direction:column"><span class="ov" style="font-size:10px">{{headLine}}</span><h1 class="disp" style="margin:0;font-size:22px;line-height:28px">Codes promo</h1></div></div>
+<div class="chips"><sc-for list="{{ftabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.label}}<span class="n">{{t.n}}</span></button></sc-for></div>
+</div>
+<div class="m-scroll" style="padding-top:4px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<button type="button" class="mcardb" onClick="{{r.open}}">
+<span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span class="code" style="font-size:15px">{{r.code}}</span><span class="{{r.badge}}" style="height:22px;font-size:11px"><span class="dot"></span>{{r.status}}</span></span>
+<span style="display:flex;justify-content:space-between;width:100%;font-size:13px"><strong style="font-weight:600">{{r.value}}</strong><span class="muted">{{r.dates}}</span></span>
+<span style="display:flex;align-items:center;gap:10px;width:100%"><span class="fill" style="flex:1"><span style="width:{{r.useW}};background:{{r.useColor}}"></span></span><span class="faint" style="font-size:12px">{{r.uses}}</span></span>
+<span class="faint" style="font-size:12px">{{r.scope}}</span>
+</button>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div class="card muted" style="padding:32px;text-align:center">Aucun code ici.</div></sc-if>
+<span class="faint" style="font-size:12px">Un code et une paire remisée par commande. Utilisation réservée avec la commande, rendue si interrompue, consommée au paiement.</span>
+</div>
+<button type="button" class="fab" onClick="{{openNew}}" aria-label="Nouveau code"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M12 5v14M5 12h14"></path></svg></button>
+</sc-if>
+
+<sc-if value="{{v.detail}}" hint-placeholder-val="{{false}}">
+<div class="m-top" style="padding-bottom:12px;background:var(--surface);border-bottom:1px solid var(--line)">
+<div class="mhead"><button type="button" class="mback" onClick="{{toList}}" aria-label="Retour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button><div style="flex:1;display:flex;flex-direction:column"><span class="code" style="font-size:20px">{{d.code}}</span><span class="faint" style="font-size:12px">{{d.value}} · {{d.dates}}</span></div><span class="{{d.badge}}" style="height:22px;font-size:11px"><span class="dot"></span>{{d.status}}</span></div>
+</div>
+<div class="m-scroll" style="padding-top:14px;padding-bottom:120px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="card" style="padding:12px"><span class="faint" style="font-size:11px">Utilisations</span><div style="font-weight:600;font-size:20px">{{d.uses}}</div></div><div class="card" style="padding:12px"><span class="faint" style="font-size:11px">Remises accordées</span><div style="font-weight:600;font-size:17px;line-height:30px">{{d.total}}</div></div></div>
+<span class="muted" style="font-size:13px">Produits : {{d.scope}} · {{d.onceLbl}}</span>
+<span class="ov" style="font-size:10px">Commandes concernées</span>
+<sc-for list="{{d.orders}}" as="o" hint-placeholder-count="3"><a href="Commandes.dc.html" class="mcardb" style="flex-direction:row;align-items:center;gap:10px;padding:12px"><span style="flex:1;display:flex;flex-direction:column;min-width:0"><strong style="font-weight:600;font-size:13px">{{o.ref}} · {{o.who}}</strong><span class="faint" style="font-size:12px">{{o.pair}}</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><strong style="font-weight:600;font-size:13px;color:var(--olive)">{{o.disc}}</strong><span class="{{o.badge}}" style="height:20px;font-size:10px">{{o.state}}</span></span></a></sc-for>
+<sc-if value="{{d.noOrders}}" hint-placeholder-val="{{false}}"><div class="muted" style="padding:16px;text-align:center;font-size:13px">Pas encore utilisé.</div></sc-if>
+<sc-if value="{{d.canStop}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-danger-ghost btn-lg" onClick="{{d.stop}}">Désactiver le code</button></sc-if>
+</div>
+<div class="actbar"><button type="button" class="btn btn-primary btn-lg" style="flex:1" onClick="{{d.copy}}">Copier le code</button></div>
+</sc-if>
+
+<sc-if value="{{v.create}}" hint-placeholder-val="{{false}}">
+<div class="m-top" style="padding-bottom:12px;background:var(--surface);border-bottom:1px solid var(--line)">
+<div class="mhead"><button type="button" class="mback" onClick="{{toList}}" aria-label="Annuler"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button><h1 style="margin:0;font-weight:600;font-size:18px">Nouveau code</h1></div>
+</div>
+<div class="m-scroll" style="padding-top:16px;gap:16px;padding-bottom:120px">
+<div><label class="lbl" for="mc-code">Code</label><div style="display:flex;gap:8px"><input id="mc-code" class="{{f.codeCls}}" value="{{f.code}}" onChange="{{f.onCode}}" style="height:48px;font-size:16px;font-family:ui-monospace,Menlo,monospace;font-weight:700;text-transform:uppercase"><button type="button" class="btn btn-secondary" onClick="{{f.gen}}" style="height:48px">Générer</button></div><span class="{{f.codeHintCls}}">{{f.codeHint}}</span></div>
+<div class="seg" role="group" aria-label="Type" style="display:grid;grid-template-columns:1fr 1fr"><button type="button" class="{{f.tAmt}}" onClick="{{f.setAmt}}" style="height:40px">Montant fixe</button><button type="button" class="{{f.tPct}}" onClick="{{f.setPct}}" style="height:40px">Pourcentage</button></div>
+<div><label class="lbl" for="mc-val">{{f.valLabel}}</label><div style="position:relative"><input id="mc-val" class="input" inputMode="numeric" value="{{f.val}}" onChange="{{f.onVal}}" style="height:48px;font-size:18px;font-weight:600;padding-right:60px"><span class="faint" style="position:absolute;right:14px;top:15px;font-size:13px">{{f.unit}}</span></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="lbl" for="mc-s">Du</label><input id="mc-s" class="input" type="date" value="{{f.start}}" onChange="{{f.onStart}}" style="height:48px"></div><div><label class="lbl" for="mc-e">Au</label><input id="mc-e" class="input" type="date" value="{{f.end}}" onChange="{{f.onEnd}}" style="height:48px"></div></div>
+<div><label class="lbl" for="mc-max">Utilisations maximum</label><input id="mc-max" class="input" inputMode="numeric" value="{{f.max}}" onChange="{{f.onMax}}" style="height:48px;font-size:16px"></div>
+<div><span class="lbl">Produits concernés</span><div class="seg" role="group" aria-label="Produits" style="display:grid;grid-template-columns:1fr 1fr"><button type="button" class="{{f.sAll}}" onClick="{{f.setAll}}" style="height:40px">Tous</button><button type="button" class="{{f.sSome}}" onClick="{{f.setSome}}" style="height:40px">Sélection</button></div><sc-if value="{{f.some}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"><sc-for list="{{f.prods}}" as="pr" hint-placeholder-count="5"><button type="button" class="{{pr.cls}}" onClick="{{pr.pick}}" aria-pressed="{{pr.on}}" style="height:36px">{{pr.name}}</button></sc-for></div></sc-if></div>
+<label class="card" style="padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" checked="{{f.pre}}" onChange="{{f.togglePre}}" style="width:20px;height:20px;margin-top:2px"><span style="display:flex;flex-direction:column"><strong style="font-weight:600;font-size:14px">Utilisable en précommande</strong><span class="faint" style="font-size:12px">Exception, la campagne doit l’autoriser aussi.</span></span></label>
+<label class="card" style="padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer"><input type="checkbox" checked="{{f.once}}" onChange="{{f.toggleOnce}}" style="width:20px;height:20px;margin-top:2px"><span style="display:flex;flex-direction:column"><strong style="font-weight:600;font-size:14px">1 utilisation par numéro WhatsApp</strong><span class="faint" style="font-size:12px">Activé par défaut. Décochez seulement pour un code multi-usage voulu.</span></span></label>
+<div style="padding:12px 14px;border-radius:12px;background:var(--sunken);font-size:13px">{{f.example}}</div>
+</div>
+<div class="actbar"><button type="button" class="btn btn-primary btn-lg" style="flex:1" onClick="{{f.save}}" disabled="{{f.invalid}}">Créer le code</button></div>
+</sc-if>
+<sc-if value="{{showTabs}}" hint-placeholder-val="{{true}}"><nav class="tabbar" aria-label="Navigation principale">
+<a class="{{tabs.homeCls}}" href="Dashboard.dc.html" aria-current="{{tabs.homeCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></span>Accueil</a>
+<sc-if value="{{tabs.ops}}" hint-placeholder-val="{{true}}"><a class="{{tabs.ordersCls}}" href="Commandes.dc.html" aria-current="{{tabs.ordersCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>Commandes<span class="cnt">4</span></a><a class="{{tabs.stockCls}}" href="Stock.dc.html" aria-current="{{tabs.stockCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16.5 9 5 9-5"></path></svg></span>Stock</a></sc-if>
+<sc-if value="{{tabs.fin}}" hint-placeholder-val="{{false}}"><a class="{{tabs.repCls}}" href="Rapports.dc.html" aria-current="{{tabs.repCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-6M10 17V6M15 17v-4M20 17V9"></path><path d="M3 21h18"></path></svg></span>Rapports</a><a class="{{tabs.saisieCls}}" href="Saisie.dc.html" aria-current="{{tabs.saisieCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="m13.5 6.5 4 4"></path></svg></span>Saisies</a></sc-if>
+<a class="{{tabs.plusCls}}" href="Plus.dc.html" aria-current="{{tabs.plusCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Plus</a>
+</nav></sc-if>
+
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}"><div class="mtoast" role="status" aria-live="polite"><div class="toast"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--toast-accent)"><path d="m5 12.5 4.5 4.5L19 7"></path></svg><span style="flex:1;font-size:13px">{{toast.text}}</span><sc-if value="{{toast.canUndo}}" hint-placeholder-val="{{false}}"><button type="button" class="undo" onClick="{{undo}}">Annuler</button></sc-if></div></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier","section":"Prototype"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  mshell(active) {
+    const role = this.props.role || 'Administrateur', isAdmin = role === 'Administrateur', isFlow = role === 'Chargé du flow', isCompta = role === 'Comptabilité';
+    const theme = (this.state && this.state.theme) || (this.props.theme === 'Encre' ? 'ink' : 'paper');
+    const t = { ops: !isCompta, fin: isCompta };
+    [['home', 'home'], ['orders', 'orders'], ['stock', 'stock'], ['rep', 'rep'], ['saisie', 'saisie'], ['plus', 'plus']].forEach(([k]) => { t[k + 'Cls'] = 'tab' + (k === active ? ' on' : ''); t[k + 'Cur'] = k === active ? 'page' : null; });
+    const users = { 'Administrateur': ['WO', 'Wesley O.'], 'Chargé du flow': ['RA', 'Ruth Akpo'], 'Comptabilité': ['CH', 'Carine Houénou'] };
+    return { role, isAdmin, isFlow, isCompta, themeClass: 'root t-' + theme, themeName: theme, toggleTheme: () => this.setState({ theme: theme === 'ink' ? 'paper' : 'ink' }), tabs: t, showTabs: true, user: { initials: users[role][0], name: users[role][1], role } };
+  }
+  fmt(n) { const neg = n < 0; return (neg ? '− ' : '') + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0'); }
+  F(n) { return this.fmt(n) + '\u00A0FCFA'; }
+  num(v) { return parseInt(String(v == null ? '' : v).replace(/\D/g, ''), 10) || 0; }
+  note(text, undo) { clearTimeout(this._nt); this.setState({ toast: { text, undo: undo || null } }); this._nt = setTimeout(() => this.setState({ toast: null }), 6000); }
+  toastVals(key) { const s = this.state; return { toast: { show: !!s.toast, text: s.toast ? s.toast.text : '', canUndo: !!(s.toast && s.toast.undo) }, undo: () => { const u = s.toast && s.toast.undo; if (!u) return; clearTimeout(this._nt); this.setState({ [key]: u, toast: null }); } }; }
+
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, view: 'list', tab: 'all', cur: null, toast: null, f: null,
+      codes: [
+        { code: 'NOEL10', type: 'pct', v: 10, start: '2026-11-15', end: '2026-12-31', max: 50, used: 12, scope: 'Tous les produits', disc: 78400, stopped: false },
+        { code: 'CAMPUS7', type: 'amt', v: 7000, start: '2026-11-10', end: '2026-12-10', max: 10, used: 3, scope: 'Adidas Campus 00s Grey', disc: 21000, stopped: false },
+        { code: 'BIENVENUE5K', type: 'amt', v: 5000, start: '2026-11-01', end: '2026-11-30', max: 30, used: 30, scope: 'Tous les produits', disc: 150000, stopped: false },
+        { code: 'TIKTOK15', type: 'pct', v: 15, start: '2026-12-01', end: '2026-12-07', max: 20, used: 0, scope: 'Tous les produits', disc: 0, stopped: false },
+        { code: 'HALLOWEEN8K', type: 'amt', v: 8000, start: '2026-10-25', end: '2026-11-02', max: 40, used: 9, scope: 'Tous les produits', disc: 72000, stopped: false }
+      ] };
+  }
+  componentWillUnmount() { clearTimeout(this._nt); }
+  status(c) { const today = '2026-11-21'; if (c.stopped) return 'expire'; if (c.used >= c.max) return 'epuise'; if (today < c.start) return 'prog'; if (today > c.end) return 'expire'; return 'actif'; }
+  renderVals() {
+    const s = this.state, sh = this.mshell('plus');
+    const ST = { actif: ['Actif', 'badge st-payee'], prog: ['Programmé', 'badge st-livreur'], expire: ['Expiré', 'badge st-interrompue'], epuise: ['Épuisé', 'badge st-attente'] };
+    const fd = (d) => { const [y, m, j] = d.split('-'); const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.']; return parseInt(j, 10) + ' ' + M[parseInt(m, 10) - 1]; };
+    const val = (c) => c.type === 'pct' ? '− ' + c.v + ' %' : '− ' + this.F(c.v);
+    const rows = s.codes.filter(c => s.tab === 'all' || this.status(c) === s.tab).map(c => { const st = this.status(c); return { code: c.code, value: val(c), dates: fd(c.start) + ' → ' + fd(c.end), uses: c.used + ' / ' + c.max, useW: Math.round(c.used / c.max * 100) + '%', useColor: c.used >= c.max ? 'var(--signal)' : 'var(--ink)', scope: c.scope, status: ST[st][0], badge: ST[st][1], open: () => this.setState({ view: 'detail', cur: c.code }) }; });
+    const n = (k) => s.codes.filter(c => this.status(c) === k).length;
+    let d = { orders: [] }; const cd = s.codes.find(c => c.code === s.cur);
+    if (cd) { const st = this.status(cd); const orders = cd.code === 'NOEL10' ? [['MBZ-4821', 'Fifamè D.', 'Campus 00s · EU 41', 6800, 'Réservée', 'badge st-attente'], ['MBZ-4410', 'Josué H.', 'Dunk Low · EU 43', 6500, 'Consommée', 'badge st-payee'], ['MBZ-3655', 'Brice K.', 'Air Force 1 · EU 42', 6000, 'Rendue', 'badge st-interrompue']] : (cd.code === 'CAMPUS7' ? [['MBZ-4102', 'Prisca A.', 'Campus 00s · EU 39', 7000, 'Consommée', 'badge st-payee']] : []);
+      d = { onceLbl: cd.once === false ? 'multi-usage' : '1 utilisation par numéro', code: cd.code, value: val(cd), dates: fd(cd.start) + ' → ' + fd(cd.end), scope: cd.scope, status: ST[st][0], badge: ST[st][1], uses: cd.used + ' / ' + cd.max, total: this.F(cd.disc), orders: orders.map(([ref, who, pair, disc, state, badge]) => ({ ref, who, pair, disc: '− ' + this.F(disc), state, badge })), noOrders: orders.length === 0, canStop: st === 'actif' || st === 'prog',
+        stop: () => { const prev = s.codes; this.setState({ codes: s.codes.map(c => c.code === cd.code ? { ...c, stopped: true } : c) }); this.note(cd.code + ' désactivé', prev); }, copy: () => { try { navigator.clipboard && navigator.clipboard.writeText(cd.code); } catch (e) {} this.note('Code copié'); } }; }
+    const F0 = s.f || { code: '', type: 'pct', val: '', start: '2026-11-22', end: '2026-12-06', max: '20', some: false, prods: {}, pre: false, once: true };
+    const setF = (p) => this.setState({ f: { ...F0, ...p } });
+    const code = F0.code.toUpperCase().replace(/[^A-Z0-9]/g, ''), taken = s.codes.some(c => c.code === code), v = this.num(F0.val);
+    const valBad = F0.type === 'pct' ? (v < 1 || v > 90) : v < 500;
+    const f = { code: F0.code, codeCls: taken ? 'input err' : 'input', codeHint: taken ? 'Ce code existe déjà.' : 'Lettres et chiffres, sans espace.', codeHintCls: taken ? 'err-t' : 'hint', onCode: (e) => setF({ code: e.target.value.toUpperCase() }), gen: () => setF({ code: 'MBZ' + Math.random().toString(36).slice(2, 7).toUpperCase() }),
+      tAmt: F0.type === 'amt' ? 'on' : '', tPct: F0.type === 'pct' ? 'on' : '', setAmt: () => setF({ type: 'amt' }), setPct: () => setF({ type: 'pct' }), valLabel: F0.type === 'pct' ? 'Pourcentage (1 à 90)' : 'Montant de la remise', unit: F0.type === 'pct' ? '%' : 'FCFA', val: F0.val, onVal: (e) => setF({ val: e.target.value }),
+      start: F0.start, end: F0.end, onStart: (e) => setF({ start: e.target.value }), onEnd: (e) => setF({ end: e.target.value }), max: F0.max, onMax: (e) => setF({ max: e.target.value }),
+      sAll: F0.some ? '' : 'on', sSome: F0.some ? 'on' : '', setAll: () => setF({ some: false }), setSome: () => setF({ some: true }), some: F0.some,
+      prods: ['Dunk Low Panda', 'Campus 00s', 'NB 550', 'Samba OG', 'Air Force 1', 'Jordan 1 Low', 'Chuck 70 Hi'].map(nm => ({ name: nm, on: !!F0.prods[nm], cls: F0.prods[nm] ? 'pill on' : 'pill', pick: () => setF({ prods: { ...F0.prods, [nm]: !F0.prods[nm] } }) })),
+      pre: F0.pre, togglePre: () => setF({ pre: !F0.pre }), once: F0.once, toggleOnce: () => setF({ once: !F0.once }),
+      example: v ? (F0.type === 'pct' ? 'Paire à 65 000 FCFA → payée ' + this.F(65000 - Math.round(65000 * v / 100)) : 'Paire à 65 000 FCFA → payée ' + this.F(Math.max(0, 65000 - v)) + ' (jamais plus que le prix de la paire)') : 'Saisissez la remise pour voir un exemple.',
+      invalid: !code || taken || valBad || !this.num(F0.max) || F0.end < F0.start || (F0.some && !Object.values(F0.prods).some(Boolean)),
+      save: () => { const sel = Object.keys(F0.prods).filter(k => F0.prods[k]); this.setState({ codes: [{ code, type: F0.type, v, start: F0.start, end: F0.end, max: this.num(F0.max), used: 0, scope: F0.some ? sel.join(', ') : 'Tous les produits', disc: 0, stopped: false, once: F0.once }].concat(s.codes), view: 'detail', cur: code, f: null }); this.note('Code ' + code + ' créé'); } };
+    return Object.assign({}, sh, this.toastVals('codes'), {
+      showTabs: s.view === 'list', v: { list: s.view === 'list', detail: s.view === 'detail' && !!cd, create: s.view === 'create' },
+      headLine: n('actif') + ' actifs · 24 utilisations ce mois',
+      ftabs: [['all', 'Tous', s.codes.length], ['actif', 'Actifs', n('actif')], ['prog', 'Programmés', n('prog')], ['expire', 'Expirés', n('expire')], ['epuise', 'Épuisés', n('epuise')]].map(([id, label, c]) => ({ label, n: c, on: s.tab === id, cls: s.tab === id ? 'pill on' : 'pill', pick: () => this.setState({ tab: id }) })),
+      rows, empty: rows.length === 0, d, f, openNew: () => this.setState({ view: 'create', f: null }), toList: () => this.setState({ view: 'list' })
+    });
+  }
+}
+
+</script>
+</body>
+</html>

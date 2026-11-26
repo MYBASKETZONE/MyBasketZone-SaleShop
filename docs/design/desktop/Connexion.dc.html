@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Connexion équipe — Mybasketzone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+.auth{display:flex;flex-wrap:wrap;min-height:100vh}
+.brand{flex:1 1 480px;background:#111111;color:#F2EFE8;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;position:relative;overflow:hidden}
+.formside{flex:1 1 520px;display:flex;align-items:center;justify-content:center;padding:56px 32px}
+.form{width:100%;max-width:400px;display:flex;flex-direction:column;gap:22px;animation:rise 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.link{background:transparent;border:0;padding:0;color:var(--ink);font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit}
+.rule{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-3)}
+.rule.ok{color:var(--ink)}
+.rule .ck{width:18px;height:18px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;flex:none}
+.rule.ok .ck{background:var(--acid);border-color:#111111;color:#111111}
+@media (prefers-reduced-motion:reduce){.form{animation:fade 150ms ease-out both}}
+</style>
+</helmet>
+<div class="{{themeClass}}">
+<div class="auth">
+<section class="brand" aria-label="Mybasketzone">
+<div style="display:flex;align-items:center;gap:14px"><span style="width:48px;height:48px;border-radius:14px;border:1px solid #2C2B28;color:#D4FF3A;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg></span><span style="display:flex;flex-direction:column;gap:4px;line-height:1"><span style="font-family:Montserrat,sans-serif;font-weight:300;font-size:11px;letter-spacing:.34em;color:#C2BDB3">MY</span><span style="font-family:Unbounded,sans-serif;font-weight:600;font-size:18px">BASKET</span><span style="font-family:Montserrat,sans-serif;font-weight:300;font-size:11px;letter-spacing:.34em;color:#C2BDB3">ZONE</span></span></div>
+<div style="display:flex;flex-direction:column;gap:16px;max-width:460px"><span style="font-family:Montserrat,sans-serif;font-weight:300;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#C2BDB3">Espace équipe</span><h1 style="margin:0;font-family:Unbounded,sans-serif;font-weight:500;font-size:44px;line-height:52px;letter-spacing:-.02em">Commandes, stock et ventes au même endroit.</h1><p style="margin:0;color:#C2BDB3;font-size:16px;line-height:25px">Réservé au personnel. Les clients commandent sur mybasketzone.com.</p></div>
+<svg viewBox="0 0 24 24" width="420" height="420" fill="none" stroke="#2C2B28" stroke-width=".25" aria-hidden="true" style="position:absolute;right:-120px;bottom:-120px"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg>
+<span style="font-size:12px;color:#9A958B;position:relative">Installable sur ordinateur et téléphone · iOS 16.4+ et Android</span>
+</section>
+<section class="formside">
+
+<sc-if value="{{sc.login}}" hint-placeholder-val="{{true}}">
+<div class="form">
+<div style="display:flex;flex-direction:column;gap:6px"><span class="ov">Connexion</span><h2 class="disp" style="margin:0;font-size:28px;line-height:34px">Bon retour</h2></div>
+<sc-if value="{{serverErr}}" hint-placeholder-val="{{false}}"><div role="alert" style="display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--danger-tint);font-size:14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--danger)"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17.5v.01"></path></svg>E-mail ou mot de passe incorrect.</div></sc-if>
+<div><label class="lbl" for="d-mail">E-mail</label><input id="d-mail" class="{{err.mailCls}}" type="email" autoComplete="username" placeholder="prenom@mybasketzone.com" value="{{f.mail}}" onChange="{{onMail}}" style="height:48px"><sc-if value="{{err.mail}}" hint-placeholder-val="{{false}}"><span class="err-t">{{err.mail}}</span></sc-if></div>
+<div><div style="display:flex;justify-content:space-between;align-items:baseline"><label class="lbl" for="d-pw">Mot de passe</label><button type="button" class="link" style="font-size:13px" onClick="{{goForgot}}">Mot de passe oublié ?</button></div><div style="position:relative"><input id="d-pw" class="{{err.pwCls}}" type="{{pwType}}" autoComplete="current-password" value="{{f.pw}}" onChange="{{onPw}}" onKeyDown="{{enter}}" style="height:48px;padding-right:56px"><button type="button" class="btn btn-ghost btn-sm btn-icon" onClick="{{togglePw}}" aria-label="{{pwLabel}}" style="position:absolute;right:6px;top:8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><sc-if value="{{err.pw}}" hint-placeholder-val="{{false}}"><span class="err-t">{{err.pw}}</span></sc-if></div>
+<button type="button" class="btn btn-primary btn-lg" onClick="{{submit}}" disabled="{{loading}}">{{loginLabel}}</button>
+<span class="faint" style="font-size:13px;text-align:center">Pas d’accès ? Demandez une invitation à l’administrateur.</span>
+</div>
+</sc-if>
+
+<sc-if value="{{sc.forgot}}" hint-placeholder-val="{{false}}">
+<div class="form">
+<button type="button" class="btn btn-ghost btn-sm" onClick="{{goLogin}}" style="align-self:flex-start;margin-left:-12px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>Connexion</button>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="ov">Mot de passe oublié</span><h2 class="disp" style="margin:0;font-size:26px;line-height:32px">Recevoir un lien</h2><p style="margin:0" class="muted">Nous envoyons un lien pour choisir un nouveau mot de passe.</p></div>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:10px;padding:14px;border-radius:12px;background:var(--acid-tint);border:1px solid var(--olive);font-size:14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg><span>Si un accès existe pour <strong style="font-weight:600">{{f.mail}}</strong>, le lien vient d’être envoyé.</span></div></sc-if>
+<div><label class="lbl" for="d-fm">E-mail</label><input id="d-fm" class="{{err.mailCls}}" type="email" value="{{f.mail}}" onChange="{{onMail}}" style="height:48px"><sc-if value="{{err.mail}}" hint-placeholder-val="{{false}}"><span class="err-t">{{err.mail}}</span></sc-if></div>
+<button type="button" class="btn btn-primary btn-lg" onClick="{{sendReset}}">{{resetLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sc.invite}}" hint-placeholder-val="{{false}}">
+<div class="form">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">Invitation</span><h2 class="disp" style="margin:0;font-size:26px;line-height:32px">Rejoindre l’équipe</h2><p style="margin:0" class="muted"><strong style="color:var(--ink)">Wesley O.</strong> vous invite comme <span class="badge st-livreur" style="height:22px">Comptabilité</span></p></div>
+<div><label class="lbl" for="d-im">E-mail</label><input id="d-im" class="input" value="carine@mybasketzone.com" readOnly="{{true}}" style="height:48px;background:var(--sunken);color:var(--ink-2)"></div>
+<div><label class="lbl" for="d-ip">Mot de passe</label><input id="d-ip" class="input" type="password" autoComplete="new-password" value="{{f.pw}}" onChange="{{onPw}}" style="height:48px"></div>
+<div><label class="lbl" for="d-ip2">Confirmation</label><input id="d-ip2" class="input" type="password" autoComplete="new-password" value="{{f.pw2}}" onChange="{{onPw2}}" style="height:48px"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><sc-for list="{{rules}}" as="r" hint-placeholder-count="3"><span class="{{r.cls}}"><span class="ck"><sc-if value="{{r.ok}}" hint-placeholder-val="{{false}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7"></path></svg></sc-if></span>{{r.label}}</span></sc-for></div>
+<button type="button" class="btn btn-primary btn-lg" onClick="{{toNotif}}" disabled="{{inviteInvalid}}">Créer mon accès</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sc.notif}}" hint-placeholder-val="{{false}}">
+<div class="form">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">Dernière étape</span><h2 class="disp" style="margin:0;font-size:26px;line-height:32px">Activer les alertes sur cet ordinateur</h2><p style="margin:0" class="muted">Nouvelle commande, stock bas, nouvel avis, numéro bloqué. Elles arrivent même onglet fermé une fois l’app installée.</p></div>
+<div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:14px"><span style="width:40px;height:40px;border-radius:12px;background:var(--sunken);display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg></span><span style="flex:1;display:flex;flex-direction:column"><strong style="font-weight:600;font-size:14px">Installer l’app sur l’ordinateur</strong><span class="faint" style="font-size:12px">Icône d’installation dans la barre d’adresse de Chrome ou Edge</span></span><button type="button" class="{{installCls}}" onClick="{{install}}">{{installLabel}}</button></div>
+<sc-if value="{{granted}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:10px;padding:14px;border-radius:12px;background:var(--acid-tint);border:1px solid var(--olive);font-size:14px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Alertes activées. Une notification de test vient d’être envoyée.</div></sc-if>
+<button type="button" class="btn btn-primary btn-lg" onClick="{{allow}}" disabled="{{granted}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>Activer les notifications</button>
+<a class="btn btn-ghost btn-lg" href="Dashboard.dc.html">{{continueLabel}}</a>
+</div>
+</sc-if>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"ecran":{"editor":"enum","options":["Connexion","Mot de passe oublié","Invitation","Notifications"],"default":"Connexion","section":"Prototype"},"erreurServeur":{"editor":"boolean","default":false,"section":"Prototype"},"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier","section":"Prototype"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { screen: null, mail: '', pw: '', pw2: '', show: false, tried: false, loading: false, serverErr: false, failed: false, sent: false, installed: false, granted: false }; }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const s = this.state, map = { 'Connexion': 'login', 'Mot de passe oublié': 'forgot', 'Invitation': 'invite', 'Notifications': 'notif' };
+    const screen = s.screen || map[this.props.ecran] || 'login';
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.mail.trim());
+    const err = { mail: s.tried && !s.mail.trim() ? 'Saisissez votre e-mail.' : (s.tried && !ok ? 'Cet e-mail n’est pas valide.' : ''), pw: s.tried && screen === 'login' && !s.pw ? 'Saisissez votre mot de passe.' : '' };
+    err.mailCls = err.mail ? 'input err' : 'input'; err.pwCls = err.pw ? 'input err' : 'input';
+    const rules = [['8 caractères minimum', s.pw.length >= 8], ['Au moins un chiffre', /\d/.test(s.pw)], ['Les deux saisies sont identiques', !!s.pw && s.pw === s.pw2]].map(([label, v]) => ({ label, ok: v, cls: v ? 'rule ok' : 'rule' }));
+    const submit = () => { if (!ok || !s.pw) { this.setState({ tried: true }); return; } this.setState({ loading: true, serverErr: false }); this._t = setTimeout(() => { if (this.props.erreurServeur && !this.state.failed) { this.setState({ loading: false, serverErr: true, failed: true }); return; } this.setState({ loading: false, screen: 'notif', tried: false }); }, 800); };
+    return {
+      themeClass: 'root t-' + (this.props.theme === 'Encre' ? 'ink' : 'paper'),
+      sc: { login: screen === 'login', forgot: screen === 'forgot', invite: screen === 'invite', notif: screen === 'notif' },
+      f: { mail: s.mail, pw: s.pw, pw2: s.pw2 }, err, serverErr: s.serverErr,
+      onMail: (e) => this.setState({ mail: e.target.value }), onPw: (e) => this.setState({ pw: e.target.value, serverErr: false }), onPw2: (e) => this.setState({ pw2: e.target.value }),
+      pwType: s.show ? 'text' : 'password', pwLabel: s.show ? 'Masquer le mot de passe' : 'Afficher le mot de passe', togglePw: () => this.setState({ show: !s.show }),
+      loading: s.loading, loginLabel: s.loading ? 'Connexion…' : 'Se connecter', submit, enter: (e) => { if (e.key === 'Enter') submit(); },
+      goForgot: () => this.setState({ screen: 'forgot', tried: false, sent: false }), goLogin: () => this.setState({ screen: 'login', tried: false }),
+      sent: s.sent, resetLabel: s.sent ? 'Renvoyer le lien' : 'Envoyer le lien', sendReset: () => { if (!ok) { this.setState({ tried: true }); return; } this.setState({ sent: true, tried: false }); },
+      rules, inviteInvalid: !rules.every(r => r.ok), toNotif: () => this.setState({ screen: 'notif' }),
+      installCls: s.installed ? 'btn btn-secondary btn-sm' : 'btn btn-secondary btn-sm', installLabel: s.installed ? 'Installée' : 'Installer', install: () => this.setState({ installed: true }),
+      granted: s.granted, allow: () => this.setState({ granted: true }), continueLabel: s.granted ? 'Ouvrir le tableau de bord' : 'Plus tard, ouvrir le tableau de bord'
+    };
+  }
+}
+</script>
+</body>
+</html>

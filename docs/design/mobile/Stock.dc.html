@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Stock — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+.m{width:390px;height:844px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.m-top{padding:54px 20px 12px;display:flex;flex-direction:column;gap:12px;background:var(--bg);flex:none}
+.m-scroll{flex:1;overflow-y:auto;padding:4px 16px 128px;display:flex;flex-direction:column;gap:12px}
+.m-scroll>*{flex-shrink:0}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 8px 26px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500;background:transparent;border:0;cursor:pointer;position:relative;padding:0}
+.tab .ic{width:48px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on .ic{background:var(--nav-on-bg);color:var(--nav-on-icon)}
+.tab .cnt{position:absolute;top:0;left:54%;min-width:18px;height:18px;border-radius:999px;background:var(--signal);color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.fab{position:absolute;right:16px;bottom:100px;width:56px;height:56px;border-radius:18px;border:0;background:var(--acid);color:#111111;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:11}
+.catch{position:absolute;inset:0;z-index:29;background:transparent;border:0;cursor:default}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -12px 40px rgba(17,17,17,.16);padding:8px 20px 34px;animation:sheetIn 220ms cubic-bezier(.2,.8,.2,1) both;max-height:92%;display:flex;flex-direction:column;gap:14px}
+.sheet-body{overflow-y:auto;display:flex;flex-direction:column;gap:16px;margin:0 -20px;padding:0 20px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 0;flex:none}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+.actbar{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:8px;z-index:10}
+.sitem{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none}
+.sitem:last-child{border-bottom:0}
+.sitem.danger{color:var(--danger)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}
+.chips .pill{flex:none;height:36px}
+.mtoast{position:absolute;left:16px;right:16px;bottom:104px;z-index:40}
+.mtoast .toast{height:52px}
+.mtoast.over-bar{bottom:108px}
+.fade-in{animation:fade 180ms ease-out both}
+.rise{animation:rise 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.rise{animation:fade 150ms ease-out both}}
+.mhead{display:flex;align-items:center;gap:8px}
+.mback{width:44px;height:44px;margin-left:-10px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink);text-decoration:none;background:transparent;border:0;cursor:pointer}
+.mback:hover{background:var(--sunken)}
+.mcardb{display:flex;flex-direction:column;gap:8px;width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;text-decoration:none}
+.mcardb:active{transform:scale(.99)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.tabs button{flex:none;height:40px;padding:0 12px;border:0;background:transparent;color:var(--ink-2);font-weight:500;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.tabs .on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.tabs .n{font-size:11px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--sunken);display:inline-flex;align-items:center;justify-content:center}
+.fill{height:8px;border-radius:999px;background:var(--sunken);overflow:hidden;display:flex}
+.fill span{display:block;height:100%}
+.choice{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit}
+.choice.on{border-color:var(--ink);background:var(--acid-tint)}
+.choice[disabled]{opacity:.45;cursor:not-allowed}
+.stp-b{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--surface)}
+.stp-b button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:18px;font-family:inherit}
+.stp-b span{min-width:40px;text-align:center;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-size:13px;font-weight:500}
+.chip button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--ink-3);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.sec-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none;font-family:inherit}
+.sec-row:last-child{border-bottom:0}
+.ic-b{width:36px;height:36px;border-radius:10px;background:var(--sunken);display:flex;align-items:center;justify-content:center;flex:none}
+.mx{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
+.mx-h{position:sticky;top:0;z-index:2;background:var(--surface);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.mx-h span{text-align:center;font-size:10px;font-weight:600;color:var(--ink-3)}
+.mc{position:relative;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;border:1px solid transparent}
+.mc.hlow{border-color:var(--signal)}
+.mc.no{border:1px dashed var(--line);color:var(--ink-3);font-weight:400;background:transparent}
+.mc .rd{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:var(--signal);border:1px solid var(--surface)}
+.prow{display:flex;flex-direction:column;gap:8px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;cursor:pointer;font-family:inherit}
+.prow:last-child{border-bottom:0}
+.mc.faint{opacity:.3}
+.mt{flex:none;min-width:120px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:2px}
+</style>
+</helmet>
+<div class="{{themeClass}}">
+<div class="m">
+<div class="m-top" style="padding-bottom:8px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:2px"><span class="ov" style="font-size:10px">{{headLine}}</span><h1 class="disp" style="margin:0;font-size:22px;line-height:28px">Stock</h1></div><sc-if value="{{readOnly}}" hint-placeholder-val="{{true}}"><span class="badge st-livreur">Lecture seule</span></sc-if></div>
+<div style="position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:12px;top:14px;color:var(--ink-3)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input class="input" aria-label="Rechercher un produit" placeholder="Produit ou marque" value="{{q}}" onChange="{{onQ}}" style="height:48px;font-size:16px;padding-left:40px"></div>
+<div class="chips"><sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button type="button" class="{{f.cls}}" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}}<span class="n">{{f.n}}</span></button></sc-for></div>
+</div>
+<div class="m-scroll" style="padding-top:4px">
+<div class="chips" style="margin:0 -16px;padding:0 16px 2px"><sc-for list="{{tiles}}" as="t" hint-placeholder-count="4"><div class="mt"><span class="ov" style="font-size:9px">{{t.label}}</span><span class="disp" style="font-size:22px;line-height:28px;color:{{t.color}}">{{t.value}}</span></div></sc-for></div>
+<section class="card" style="padding:0 12px 4px;--n:{{nCols}}" aria-label="Paires disponibles par pointure">
+<div class="mx mx-h" aria-hidden="true"><sc-for list="{{sizes}}" as="z" hint-placeholder-count="8"><span>{{z.lbl}}</span></sc-for></div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<button type="button" class="prow" onClick="{{r.open}}" aria-label="{{r.aria}}">
+<span style="display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%"><span style="display:flex;flex-direction:column;min-width:0"><strong style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</strong><span class="faint" style="font-size:12px">{{r.sub}}</span></span><span style="display:flex;align-items:baseline;gap:4px;flex:none"><strong class="disp" style="font-size:17px">{{r.total}}</strong><span class="faint" style="font-size:11px">dispo</span></span></span>
+<span class="mx" style="width:100%"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="8"><span class="{{c.cls}}">{{c.v}}<sc-if value="{{c.res}}" hint-placeholder-val="{{false}}"><i class="rd"></i></sc-if></span></sc-for></span>
+</button>
+</sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div class="muted" style="padding:32px 8px;text-align:center">Aucun produit ne correspond.</div></sc-if>
+</section>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:12px" class="muted">
+<span style="display:flex;gap:6px;align-items:center"><span class="mc hout" style="width:22px;height:18px"></span>Rupture</span>
+<span style="display:flex;gap:6px;align-items:center"><span class="mc hlow" style="width:22px;height:18px"></span>2 paires ou moins</span>
+<span style="display:flex;gap:6px;align-items:center"><span class="mc h1" style="width:22px;height:18px"></span>3 – 4</span>
+<span style="display:flex;gap:6px;align-items:center"><span class="mc h2c" style="width:22px;height:18px"></span>5 – 6</span>
+<span style="display:flex;gap:6px;align-items:center"><span class="mc h3c" style="width:22px;height:18px"></span>7 et plus</span>
+<span style="display:flex;gap:6px;align-items:center"><span style="width:8px;height:8px;border-radius:50%;background:var(--signal)"></span>Réservée, non payée</span>
+</div>
+<span class="faint" style="font-size:12px">Colonnes = pointures EU, chiffre = paires disponibles. « — » : pointure non proposée.</span>
+</div>
+<a class="fab" href="Saisie.dc.html" aria-label="Saisir une vente hors plateforme" style="text-decoration:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M12 5v14M5 12h14"></path></svg></a>
+<sc-if value="{{showTabs}}" hint-placeholder-val="{{true}}"><nav class="tabbar" aria-label="Navigation principale">
+<a class="{{tabs.homeCls}}" href="Dashboard.dc.html" aria-current="{{tabs.homeCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></span>Accueil</a>
+<sc-if value="{{tabs.ops}}" hint-placeholder-val="{{true}}"><a class="{{tabs.ordersCls}}" href="Commandes.dc.html" aria-current="{{tabs.ordersCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>Commandes<span class="cnt">4</span></a><a class="{{tabs.stockCls}}" href="Stock.dc.html" aria-current="{{tabs.stockCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16.5 9 5 9-5"></path></svg></span>Stock</a></sc-if>
+<sc-if value="{{tabs.fin}}" hint-placeholder-val="{{false}}"><a class="{{tabs.repCls}}" href="Rapports.dc.html" aria-current="{{tabs.repCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-6M10 17V6M15 17v-4M20 17V9"></path><path d="M3 21h18"></path></svg></span>Rapports</a><a class="{{tabs.saisieCls}}" href="Saisie.dc.html" aria-current="{{tabs.saisieCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="m13.5 6.5 4 4"></path></svg></span>Saisies</a></sc-if>
+<a class="{{tabs.plusCls}}" href="Plus.dc.html" aria-current="{{tabs.plusCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Plus</a>
+</nav></sc-if>
+<sc-if value="{{sheet}}" hint-placeholder-val="{{false}}">
+<button type="button" class="catch" aria-label="Fermer" onClick="{{close}}"></button>
+<div class="sheet" role="dialog" aria-label="{{d.name}}">
+<span class="grab"></span>
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column"><span class="ov" style="font-size:10px">{{d.brand}}</span><h2 style="margin:0;font-weight:600;font-size:18px">{{d.name}}</h2></div><button type="button" class="btn btn-ghost btn-icon" onClick="{{close}}" aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<div class="sheet-body">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><div style="padding:10px;border-radius:12px;background:var(--acid-tint);border:1px solid var(--olive)"><span style="font-size:11px">Disponibles</span><div style="font-weight:600;font-size:20px">{{d.a}}</div></div><div style="padding:10px;border-radius:12px;background:var(--signal-tint)"><span style="font-size:11px;color:var(--signal-ink)">Réservées</span><div style="font-weight:600;font-size:20px">{{d.r}}</div></div><div style="padding:10px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)"><span class="faint" style="font-size:11px">Vendues</span><div style="font-weight:600;font-size:20px">{{d.s}}</div></div></div>
+<table class="tbl compact"><thead><tr><th>Pointure</th><th class="r">Stock</th><th class="r">Rés.</th><th class="r">Vend.</th><th class="r">Dispo</th></tr></thead><tbody><sc-for list="{{d.lines}}" as="l" hint-placeholder-count="6"><tr><td>EU {{l.k}}</td><td class="r">{{l.st}}</td><td class="r" style="color:var(--signal-ink)">{{l.r}}</td><td class="r muted">{{l.s}}</td><td class="r"><span class="{{l.cls}}" style="height:24px;min-width:32px;display:inline-flex;padding:0 6px">{{l.a}}</span></td></tr></sc-for></tbody></table>
+<sc-if value="{{d.hasOrders}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:6px"><span class="lbl" style="margin:0;font-size:12px">Réservations en cours</span><sc-for list="{{d.orders}}" as="o" hint-placeholder-count="1"><a href="Commandes.dc.html" class="mcardb" style="flex-direction:row;justify-content:space-between;align-items:center;padding:12px"><strong style="font-weight:600;font-size:13px">{{o.ref}} · EU {{o.k}}</strong><span class="timer">{{o.left}}</span></a></sc-for></div></sc-if>
+<span class="faint" style="font-size:12px">Disponible = stock − réservations valides − vendues.</span>
+<sc-if value="{{canEdit}}" hint-placeholder-val="{{false}}"><a class="btn btn-secondary btn-lg" href="Produits.dc.html">Modifier les quantités</a></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}"><div class="mtoast" role="status" aria-live="polite"><div class="toast"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--toast-accent)"><path d="m5 12.5 4.5 4.5L19 7"></path></svg><span style="flex:1;font-size:13px">{{toast.text}}</span><sc-if value="{{toast.canUndo}}" hint-placeholder-val="{{false}}"><button type="button" class="undo" onClick="{{undo}}">Annuler</button></sc-if></div></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["Administrateur","Chargé du flow"],"default":"Administrateur","section":"Prototype"},"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier","section":"Prototype"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  mshell(active) {
+    const role = this.props.role || 'Administrateur', isAdmin = role === 'Administrateur', isFlow = role === 'Chargé du flow', isCompta = role === 'Comptabilité';
+    const theme = (this.state && this.state.theme) || (this.props.theme === 'Encre' ? 'ink' : 'paper');
+    const t = { ops: !isCompta, fin: isCompta };
+    [['home', 'home'], ['orders', 'orders'], ['stock', 'stock'], ['rep', 'rep'], ['saisie', 'saisie'], ['plus', 'plus']].forEach(([k]) => { t[k + 'Cls'] = 'tab' + (k === active ? ' on' : ''); t[k + 'Cur'] = k === active ? 'page' : null; });
+    const users = { 'Administrateur': ['WO', 'Wesley O.'], 'Chargé du flow': ['RA', 'Ruth Akpo'], 'Comptabilité': ['CH', 'Carine Houénou'] };
+    return { role, isAdmin, isFlow, isCompta, themeClass: 'root t-' + theme, themeName: theme, toggleTheme: () => this.setState({ theme: theme === 'ink' ? 'paper' : 'ink' }), tabs: t, showTabs: true, user: { initials: users[role][0], name: users[role][1], role } };
+  }
+  fmt(n) { const neg = n < 0; return (neg ? '− ' : '') + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0'); }
+  F(n) { return this.fmt(n) + '\u00A0FCFA'; }
+  num(v) { return parseInt(String(v == null ? '' : v).replace(/\D/g, ''), 10) || 0; }
+  note(text, undo) { clearTimeout(this._nt); this.setState({ toast: { text, undo: undo || null } }); this._nt = setTimeout(() => this.setState({ toast: null }), 6000); }
+  toastVals(key) { const s = this.state; return { toast: { show: !!s.toast, text: s.toast ? s.toast.text : '', canUndo: !!(s.toast && s.toast.undo) }, undo: () => { const u = s.toast && s.toast.undo; if (!u) return; clearTimeout(this._nt); this.setState({ [key]: u, toast: null }); } }; }
+
+  constructor(props) { super(props); this.state = { q: '', filter: 'all', open: null, t: 0, toast: null }; }
+  componentDidMount() { this._i = setInterval(() => this.setState({ t: this.state.t + 1 }), 1000); }
+  componentWillUnmount() { clearInterval(this._i); clearTimeout(this._nt); }
+  data() { return [
+    ['dunk', 'Nike Dunk Low Panda', 'Nike', { 38: 0, 39: 2, 40: 4, 41: 6, 42: 5, 43: 3, 44: 1 }, { 42: 1 }, { 38: 2, 39: 1, 40: 2, 41: 1, 42: 3, 43: 1 }, { 42: [['MBZ-4821', 24138]] }],
+    ['campus', 'Adidas Campus 00s Grey', 'Adidas', { 38: 1, 39: 3, 40: 3, 41: 4, 42: 0, 43: 2 }, { 41: 1 }, { 40: 1, 41: 2, 42: 4 }, { 41: [['MBZ-4821', 24138]] }],
+    ['nb550', 'New Balance 550 White Green', 'New Balance', { 39: 2, 40: 3, '40.5': 1, 41: 7, '41.5': 2, 42: 6, 43: 4 }, {}, { 39: 1, 41: 1, 42: 1 }, {}],
+    ['samba', 'Adidas Samba OG', 'Adidas', { 38: 1, 39: 2, 40: 3, 41: 2 }, {}, { 38: 2, 40: 1 }, {}],
+    ['af1', 'Nike Air Force 1 ’07', 'Nike', { 40: 3, 41: 4, 42: 5, 43: 2, 44: 2 }, { 41: 1 }, { 42: 2, 43: 1 }, { 41: [['MBZ-8810', 32700]] }],
+    ['jordan', 'Air Jordan 1 Low', 'Jordan', { 42: 1, 43: 2, 44: 0 }, { 44: 1 }, { 43: 1 }, { 44: [['MBZ-7305', 2298]] }],
+    ['chuck', 'Converse Chuck 70 Hi', 'Converse', { 40: 0, 41: 2, 42: 3, 43: 2 }, {}, { 40: 3, 41: 1 }, {}],
+    ['nb9060', 'New Balance 9060 Sea Salt', 'New Balance', { 41: 2, 42: 2, 43: 1 }, {}, {}, {}]
+  ].map(([id, name, brand, a, r, s, ord]) => ({ id, name, brand, a, r, s, ord })); }
+  renderVals() {
+    const s = this.state, sh = this.mshell('stock'), D = this.data(), sum = (o) => Object.values(o).reduce((x, y) => x + y, 0);
+    const SK = (o) => Object.keys(o || {}).sort((a, b) => parseFloat(a) - parseFloat(b)); const FZ = (k) => String(k).replace('.', ','); const SZ = SK(Object.assign({}, ...D.map(p => p.a)));
+    const out = (p, k) => p.a[k] === 0 && !p.r[k];
+    const hasOut = (p) => Object.keys(p.a).some(k => out(p, k)), hasLow = (p) => Object.keys(p.a).some(k => p.a[k] > 0 && p.a[k] <= 2);
+    const heat = (p, k) => { const v = p.a[k]; if (v === undefined) return 'mc no'; if (v === 0) return p.r[k] ? 'mc hlow' : 'mc hout'; return 'mc ' + (v <= 2 ? 'hlow' : (v <= 4 ? 'h1' : (v <= 6 ? 'h2c' : 'h3c'))); };
+    const dim = (p, k) => { const v = p.a[k]; if (s.filter === 'out') return !(v === 0 && !p.r[k]); if (s.filter === 'low') return !(v > 0 && v <= 2); return false; };
+    const q = s.q.toLowerCase();
+    const list = D.filter(p => s.filter === 'all' || (s.filter === 'out' ? hasOut(p) : hasLow(p))).filter(p => !q || (p.name + p.brand).toLowerCase().includes(q));
+    const p = D.find(x => x.id === s.open);
+    const fl = (sec) => { const l = sec - s.t; if (l <= 0) return 'Expirée'; const h = Math.floor(l / 3600), m = Math.floor(l % 3600 / 60); return h + ' h ' + String(m).padStart(2, '0'); };
+    const cnt = (f) => D.reduce((x, pp) => x + Object.keys(pp.a).filter(k => f(pp, k)).length, 0);
+    return Object.assign({}, sh, this.toastVals('x'), {
+      readOnly: !sh.isAdmin, canEdit: sh.isAdmin,
+      headLine: D.length + ' produits · ' + D.reduce((x, y) => x + sum(y.a), 0) + ' paires dispo',
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      filters: [['all', 'Tous', D.length], ['out', 'Ruptures', D.filter(hasOut).length], ['low', 'Stock bas', D.filter(hasLow).length]].map(([id, label, n]) => ({ label, n, on: s.filter === id, cls: s.filter === id ? 'pill on' : 'pill', pick: () => this.setState({ filter: id }) })),
+      tiles: [['Disponibles', D.reduce((x, y) => x + sum(y.a), 0), 'var(--ink)'], ['Réservées', D.reduce((x, y) => x + sum(y.r), 0), 'var(--signal-ink)'], ['Ruptures', cnt((pp, k) => out(pp, k)), 'var(--signal-ink)'], ['Stock bas', cnt((pp, k) => pp.a[k] > 0 && pp.a[k] <= 2), 'var(--signal-ink)']].map(([label, value, color]) => ({ label, value, color })),
+      sizes: SZ.map(k => ({ lbl: FZ(k) })), nCols: SZ.length,
+      rows: list.map(pp => ({ name: pp.name, sub: pp.brand + (hasOut(pp) ? ' · rupture' : (hasLow(pp) ? ' · stock bas' : '')), total: sum(pp.a), open: () => this.setState({ open: pp.id }),
+        aria: pp.name + ', ' + sum(pp.a) + ' paires disponibles. ' + SZ.filter(k => pp.a[k] !== undefined).map(k => 'EU ' + FZ(k) + ' : ' + pp.a[k]).join(', '),
+        cells: SZ.map(k => ({ v: pp.a[k] === undefined ? '—' : pp.a[k], res: !!pp.r[k], cls: heat(pp, k) + (dim(pp, k) && pp.a[k] !== undefined ? ' faint' : '') })) })),
+      empty: list.length === 0,
+      sheet: !!p, close: () => this.setState({ open: null }),
+      d: p ? { name: p.name, brand: p.brand, a: sum(p.a), r: sum(p.r), s: sum(p.s), lines: SK(p.a).map(k => ({ k: FZ(k), st: p.a[k] + (p.r[k] || 0) + (p.s[k] || 0), r: p.r[k] || '—', s: p.s[k] || '—', a: p.a[k], cls: heat(p, k) })), hasOrders: Object.keys(p.ord).length > 0, orders: Object.keys(p.ord).flatMap(k => p.ord[k].map(([ref, sec]) => ({ ref, k: FZ(k), left: fl(sec) }))) } : { name: '', brand: '', lines: [], orders: [] }
+    });
+  }
+}
+
+</script>
+</body>
+</html>

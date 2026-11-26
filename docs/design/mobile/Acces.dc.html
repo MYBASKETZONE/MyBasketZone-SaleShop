@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accès équipe — connexion, invitation, notifications</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+.m{width:390px;height:844px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.m-top{padding:54px 20px 12px;display:flex;flex-direction:column;gap:12px;background:var(--bg);flex:none}
+.m-scroll{flex:1;overflow-y:auto;padding:4px 16px 128px;display:flex;flex-direction:column;gap:12px}
+.m-scroll>*{flex-shrink:0}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 8px 26px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500;background:transparent;border:0;cursor:pointer;position:relative;padding:0}
+.tab .ic{width:48px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on .ic{background:var(--nav-on-bg);color:var(--nav-on-icon)}
+.tab .cnt{position:absolute;top:0;left:54%;min-width:18px;height:18px;border-radius:999px;background:var(--signal);color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.fab{position:absolute;right:16px;bottom:100px;width:56px;height:56px;border-radius:18px;border:0;background:var(--acid);color:#111111;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:11}
+.catch{position:absolute;inset:0;z-index:29;background:transparent;border:0;cursor:default}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -12px 40px rgba(17,17,17,.16);padding:8px 20px 34px;animation:sheetIn 220ms cubic-bezier(.2,.8,.2,1) both;max-height:92%;display:flex;flex-direction:column;gap:14px}
+.sheet-body{overflow-y:auto;display:flex;flex-direction:column;gap:16px;margin:0 -20px;padding:0 20px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 0;flex:none}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+.actbar{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:8px;z-index:10}
+.sitem{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none}
+.sitem:last-child{border-bottom:0}
+.sitem.danger{color:var(--danger)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}
+.chips .pill{flex:none;height:36px}
+.mtoast{position:absolute;left:16px;right:16px;bottom:104px;z-index:40}
+.mtoast .toast{height:52px}
+.mtoast.over-bar{bottom:108px}
+.fade-in{animation:fade 180ms ease-out both}
+.rise{animation:rise 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.rise{animation:fade 150ms ease-out both}}
+.screen{flex:1;display:flex;flex-direction:column;padding:54px 24px 34px;gap:24px;overflow-y:auto;animation:rise 220ms cubic-bezier(.2,.8,.2,1) both}
+.link{background:transparent;border:0;padding:0;color:var(--ink);font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rule{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-3)}
+.rule.ok{color:var(--ink)}
+.rule .ck{width:18px;height:18px;border-radius:50%;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;flex:none}
+.rule.ok .ck{background:var(--acid);border-color:#111111;color:#111111}
+.tg{width:44px;height:28px;border-radius:999px;border:1px solid var(--line-2);background:var(--sunken);position:relative;cursor:pointer;flex:none;transition:background-color 180ms ease-out}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--line-2);transition:transform 180ms ease-out}
+.tg.on{background:var(--btn-bg);border-color:var(--btn-bg)}
+.tg.on::after{transform:translateX(16px);border-color:var(--btn-bg)}
+.ios-step{display:flex;gap:14px;align-items:flex-start}
+.ios-n{width:28px;height:28px;border-radius:50%;background:var(--btn-bg);color:var(--btn-fg);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none}
+</style>
+</helmet>
+<div class="{{themeClass}}">
+<div class="m">
+
+<!-- ================= CONNEXION ================= -->
+<sc-if value="{{sc.login}}" hint-placeholder-val="{{true}}">
+<div class="screen">
+<div style="display:flex;flex-direction:column;gap:20px;padding-top:24px">
+<span style="width:56px;height:56px;border-radius:16px;background:#111111;border:1px solid var(--line-2);color:#D4FF3A;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg></span>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">Mybasketzone · Équipe</span><h1 class="disp" style="margin:0;font-size:30px;line-height:36px">Connexion</h1><p style="margin:0" class="muted">Espace réservé au personnel. Les clients commandent sur mybasketzone.com.</p></div>
+</div>
+<sc-if value="{{serverErr}}" hint-placeholder-val="{{false}}"><div role="alert" class="fade-in" style="display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--danger-tint)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--danger)"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17.5v.01"></path></svg><span style="font-size:14px">E-mail ou mot de passe incorrect. Après 5 essais, la connexion est bloquée 15 minutes.</span></div></sc-if>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div><label class="lbl" for="l-mail">E-mail</label><input id="l-mail" class="{{err.mailCls}}" type="email" inputMode="email" autoComplete="username" placeholder="prenom@mybasketzone.com" value="{{f.mail}}" onChange="{{onMail}}" style="height:48px;font-size:16px"><sc-if value="{{err.mail}}" hint-placeholder-val="{{false}}"><span class="err-t">{{err.mail}}</span></sc-if></div>
+<div><label class="lbl" for="l-pw">Mot de passe</label><div style="position:relative"><input id="l-pw" class="{{err.pwCls}}" type="{{pwType}}" autoComplete="current-password" value="{{f.pw}}" onChange="{{onPw}}" style="height:48px;font-size:16px;padding-right:56px"><button type="button" class="btn btn-ghost btn-sm btn-icon" onClick="{{togglePw}}" aria-label="{{pwToggleLabel}}" style="position:absolute;right:6px;top:8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button></div><sc-if value="{{err.pw}}" hint-placeholder-val="{{false}}"><span class="err-t">{{err.pw}}</span></sc-if></div>
+<button type="button" class="link" style="align-self:flex-start" onClick="{{goForgot}}">Mot de passe oublié ?</button>
+</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px">
+<button type="button" class="btn btn-primary btn-lg" onClick="{{submitLogin}}" disabled="{{loading}}" aria-busy="{{loading}}"><sc-if value="{{loading}}" hint-placeholder-val="{{false}}"><span style="width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin 700ms linear infinite"></span></sc-if>{{loginLabel}}</button>
+<span class="faint" style="font-size:12px;text-align:center">Pas encore d’accès ? Demandez une invitation à l’administrateur.</span>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= MOT DE PASSE OUBLIÉ ================= -->
+<sc-if value="{{sc.forgot}}" hint-placeholder-val="{{false}}">
+<div class="screen">
+<button type="button" class="btn btn-ghost btn-icon" onClick="{{goLogin}}" aria-label="Retour à la connexion" style="margin-left:-8px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">Mot de passe oublié</span><h1 class="disp" style="margin:0;font-size:26px;line-height:32px">Recevoir un lien</h1><p style="margin:0" class="muted">Saisissez l’e-mail de votre accès. Vous recevrez un lien pour choisir un nouveau mot de passe.</p></div>
+<div><label class="lbl" for="f-mail">E-mail</label><input id="f-mail" class="{{err.mailCls}}" type="email" inputMode="email" value="{{f.mail}}" onChange="{{onMail}}" style="height:48px;font-size:16px"><sc-if value="{{err.mail}}" hint-placeholder-val="{{false}}"><span class="err-t">{{err.mail}}</span></sc-if></div>
+<button type="button" class="btn btn-primary btn-lg" style="margin-top:auto" onClick="{{sendReset}}">Envoyer le lien</button>
+</div>
+</sc-if>
+<sc-if value="{{sc.sent}}" hint-placeholder-val="{{false}}">
+<div class="screen" style="justify-content:center;align-items:center;text-align:center">
+<span style="width:72px;height:72px;border-radius:20px;background:var(--acid);color:#111111;display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:32px;height:32px"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></span>
+<h1 class="disp" style="margin:0;font-size:24px;line-height:30px">Vérifiez vos e-mails</h1>
+<p style="margin:0;max-width:300px" class="muted">Si un accès existe pour <strong style="color:var(--ink)">{{f.mail}}</strong>, le lien vient d’être envoyé. Pensez aux courriers indésirables.</p>
+<button type="button" class="btn btn-secondary btn-lg" style="width:100%;margin-top:24px" onClick="{{goLogin}}">Retour à la connexion</button>
+</div>
+</sc-if>
+
+<!-- ================= INVITATION ================= -->
+<sc-if value="{{sc.invite}}" hint-placeholder-val="{{false}}">
+<div class="screen">
+<div style="display:flex;flex-direction:column;gap:16px;padding-top:8px">
+<span style="width:48px;height:48px;border-radius:14px;background:#111111;color:#D4FF3A;display:flex;align-items:center;justify-content:center;border:1px solid var(--line-2)"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg></span>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">Invitation</span><h1 class="disp" style="margin:0;font-size:26px;line-height:32px">Rejoindre l’équipe</h1><p style="margin:0" class="muted"><strong style="color:var(--ink)">Wesley O.</strong> vous invite comme <span class="badge st-livreur" style="height:22px;vertical-align:1px">Chargé du flow</span></p></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div><label class="lbl" for="i-mail">E-mail</label><input id="i-mail" class="input" value="ruth@mybasketzone.com" readOnly="{{true}}" style="height:48px;font-size:16px;background:var(--sunken);color:var(--ink-2)"></div>
+<div><label class="lbl" for="i-pw">Choisissez un mot de passe</label><input id="i-pw" class="input" type="{{pwType}}" autoComplete="new-password" value="{{f.pw}}" onChange="{{onPw}}" style="height:48px;font-size:16px"></div>
+<div><label class="lbl" for="i-pw2">Confirmez-le</label><input id="i-pw2" class="input" type="{{pwType}}" autoComplete="new-password" value="{{f.pw2}}" onChange="{{onPw2}}" style="height:48px;font-size:16px"></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{rules}}" as="r" hint-placeholder-count="3"><span class="{{r.cls}}"><span class="ck"><sc-if value="{{r.ok}}" hint-placeholder-val="{{false}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px;stroke-width:3"><path d="m5 12.5 4.5 4.5L19 7"></path></svg></sc-if></span>{{r.label}}</span></sc-for>
+</div>
+</div>
+<button type="button" class="btn btn-primary btn-lg" style="margin-top:auto" onClick="{{submitInvite}}" disabled="{{inviteInvalid}}">Créer mon accès</button>
+</div>
+</sc-if>
+
+<!-- ================= GUIDE D'INSTALLATION iPHONE ================= -->
+<sc-if value="{{sc.install}}" hint-placeholder-val="{{false}}">
+<div class="screen" style="gap:20px">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">Étape 1 sur 2 · iPhone</span><h1 class="disp" style="margin:0;font-size:24px;line-height:30px">Ajoutez l’app à l’écran d’accueil</h1><p style="margin:0" class="muted">Sur iPhone, les alertes de nouvelle commande ne fonctionnent qu’une fois l’app installée. Ça prend 20 secondes.</p></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:18px">
+<div class="ios-step"><span class="ios-n">1</span><div style="display:flex;flex-direction:column;gap:8px;flex:1"><span>Touchez <strong style="font-weight:600">Partager</strong> dans la barre de Safari</span><span style="display:flex;align-items:center;justify-content:center;height:44px;border-radius:12px;background:var(--sunken);border:1px solid var(--line)"><span style="width:36px;height:36px;border-radius:10px;background:var(--surface);border:1px solid var(--ink);display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"></path><path d="M6 11H5v10h14V11h-1"></path></svg></span></span></div></div>
+<div class="ios-step"><span class="ios-n">2</span><div style="display:flex;flex-direction:column;gap:8px;flex:1"><span>Faites défiler et choisissez <strong style="font-weight:600">Sur l’écran d’accueil</strong></span><span style="display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;border-radius:12px;background:var(--surface);border:1px solid var(--ink)"><span style="flex:1;font-size:14px">Sur l’écran d’accueil</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M12 8v8M8 12h8"></path></svg></span></div></div>
+<div class="ios-step"><span class="ios-n">3</span><div style="display:flex;flex-direction:column;gap:4px;flex:1"><span>Touchez <strong style="font-weight:600">Ajouter</strong>, puis ouvrez l’app depuis l’icône</span><span class="faint" style="font-size:12px">Elle s’ouvre en plein écran, sans la barre de Safari.</span></div></div>
+</div>
+<div style="display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--sunken)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8v.01"></path></svg><span style="font-size:13px" class="muted">iOS 16.4 ou plus récent requis. Le bouton Partager se trouve en bas de l’écran, ou en haut sur iPad.</span></div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<button type="button" class="btn btn-primary btn-lg" onClick="{{installed}}">C’est fait, l’app est ouverte</button>
+<button type="button" class="btn btn-ghost btn-lg" onClick="{{skipInstall}}">Plus tard</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= NOTIFICATIONS ================= -->
+<sc-if value="{{sc.notif}}" hint-placeholder-val="{{false}}">
+<div class="screen" style="gap:20px">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">{{notifStep}}</span><h1 class="disp" style="margin:0;font-size:24px;line-height:30px">Activez les alertes</h1><p style="margin:0" class="muted">Une réservation dure 12 h, temps de réponse compris. Les alertes vous évitent de laisser filer une vente.</p></div>
+<div class="card" style="padding:4px 16px">
+<sc-for list="{{notifs}}" as="n" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:14px;min-height:64px;border-bottom:1px solid var(--line)">
+<span style="flex:1;display:flex;flex-direction:column"><strong style="font-weight:600">{{n.title}}</strong><span class="faint" style="font-size:13px">{{n.sub}}</span></span>
+<button type="button" class="{{n.cls}}" onClick="{{n.toggle}}" role="switch" aria-checked="{{n.on}}" aria-label="{{n.title}}"></button>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{notInstalledWarn}}" hint-placeholder-val="{{false}}"><div style="display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--signal-tint)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--signal-ink)"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17.5v.01"></path></svg><span style="font-size:13px">App non installée : sur iPhone, ces alertes ne pourront pas arriver. Vous pourrez l’installer plus tard depuis Plus › Installer l’app.</span></div></sc-if>
+<sc-if value="{{denied}}" hint-placeholder-val="{{false}}"><div role="alert" style="display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--danger-tint)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--danger)"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17.5v.01"></path></svg><span style="font-size:13px">Les notifications ont été refusées. Réactivez-les dans Réglages › Notifications › Mybasketzone.</span></div></sc-if>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<button type="button" class="btn btn-primary btn-lg" onClick="{{allow}}" disabled="{{notInstalledWarn}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg>Activer les notifications</button>
+<button type="button" class="btn btn-ghost btn-lg" onClick="{{skipNotif}}">Pas maintenant</button>
+</div>
+</div>
+</sc-if>
+
+<!-- ================= TERMINÉ ================= -->
+<sc-if value="{{sc.done}}" hint-placeholder-val="{{false}}">
+<div class="screen" style="justify-content:center;align-items:center;text-align:center">
+<div style="position:relative;width:112px;height:112px"><svg viewBox="0 0 24 24" width="112" height="112" fill="none" stroke="currentColor" stroke-width=".55" aria-hidden="true" style="color:var(--line-2)"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg><svg viewBox="0 0 24 24" width="34" height="34" fill="#D4FF3A" stroke="#111111" stroke-width=".9" aria-hidden="true" style="position:absolute;right:-6px;top:6px"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg></div>
+<h1 class="disp" style="margin:0;font-size:24px;line-height:30px">Tout est prêt</h1>
+<p style="margin:0;max-width:300px" class="muted">{{doneText}}</p>
+<a class="btn btn-primary btn-lg" href="Dashboard.dc.html" style="width:100%;margin-top:24px">Ouvrir le tableau de bord</a>
+<button type="button" class="link" onClick="{{restart}}">Revoir le parcours</button>
+</div>
+</sc-if>
+
+<!-- Permission système simulée -->
+<sc-if value="{{asking}}" hint-placeholder-val="{{false}}">
+<button type="button" class="catch" aria-label="Fermer" onClick="{{deny}}"></button>
+<div role="alertdialog" aria-label="Autorisation des notifications" class="pop" style="position:absolute;left:50%;top:300px;margin-left:-135px;width:270px;z-index:31;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-2);box-shadow:var(--shadow);overflow:hidden;text-align:center;animation:fade 180ms ease-out both">
+<div style="padding:18px 16px 14px;display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600;font-size:15px">« Mybasketzone » souhaite vous envoyer des notifications</strong><span style="font-size:13px" class="muted">Alertes, sons et pastilles.</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-2)"><button type="button" onClick="{{deny}}" style="height:44px;border:0;border-right:1px solid var(--line-2);background:transparent;color:var(--ink);font-size:15px;cursor:pointer">Refuser</button><button type="button" onClick="{{grant}}" style="height:44px;border:0;background:transparent;color:var(--ink);font-weight:600;font-size:15px;cursor:pointer">Autoriser</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"depart":{"editor":"enum","options":["Connexion","Invitation"],"default":"Connexion","section":"Prototype"},"appareil":{"editor":"enum","options":["iPhone · Safari","iPhone · app installée","Android · Chrome"],"default":"iPhone · Safari","section":"Prototype"},"erreurServeur":{"editor":"boolean","default":false,"section":"Prototype"},"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier","section":"Prototype"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: null, mail: '', pw: '', pw2: '', showPw: false, tried: false, loading: false, serverErr: false, failedOnce: false, installed: false, skippedInstall: false, asking: false, denied: false, granted: false, prefs: { cmd: true, stock: true, avis: true, bloque: false } };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  start() { return this.props.depart === 'Invitation' ? 'invite' : 'login'; }
+  isIphoneSafari() { return (this.props.appareil || 'iPhone · Safari') === 'iPhone · Safari'; }
+  afterAuth() { this.setState({ screen: this.isIphoneSafari() && !this.state.installed ? 'install' : 'notif', loading: false, tried: false }); }
+  renderVals() {
+    const s = this.state, screen = s.screen || this.start();
+    const theme = this.props.theme === 'Encre' ? 'ink' : 'paper';
+    const mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.mail.trim());
+    const err = {
+      mail: s.tried && !s.mail.trim() ? 'Saisissez votre e-mail.' : (s.tried && !mailOk ? 'Cet e-mail n’est pas valide.' : ''),
+      pw: s.tried && screen === 'login' && !s.pw ? 'Saisissez votre mot de passe.' : ''
+    };
+    err.mailCls = err.mail ? 'input err' : 'input'; err.pwCls = err.pw ? 'input err' : 'input';
+    const rules = [['8 caractères minimum', s.pw.length >= 8], ['Au moins un chiffre', /\d/.test(s.pw)], ['Les deux saisies sont identiques', !!s.pw && s.pw === s.pw2]].map(([label, ok]) => ({ label, ok, cls: ok ? 'rule ok' : 'rule' }));
+    const notInstalled = this.isIphoneSafari() && !s.installed;
+    const notifDefs = [['cmd', 'Nouvelle commande', 'Avec la référence et le montant'], ['stock', 'Stock bas', '2 paires ou moins sur une pointure'], ['avis', 'Nouvel avis', 'Surtout ceux mis en attente'], ['bloque', 'Numéro bloqué', 'Après 2 réservations expirées']];
+    return {
+      themeClass: 'root t-' + theme,
+      sc: { login: screen === 'login', forgot: screen === 'forgot', sent: screen === 'sent', invite: screen === 'invite', install: screen === 'install', notif: screen === 'notif', done: screen === 'done' },
+      f: { mail: s.mail, pw: s.pw, pw2: s.pw2 }, err, serverErr: s.serverErr,
+      onMail: (e) => this.setState({ mail: e.target.value }), onPw: (e) => this.setState({ pw: e.target.value, serverErr: false }), onPw2: (e) => this.setState({ pw2: e.target.value }),
+      pwType: s.showPw ? 'text' : 'password', pwToggleLabel: s.showPw ? 'Masquer le mot de passe' : 'Afficher le mot de passe', togglePw: () => this.setState({ showPw: !s.showPw }),
+      loading: s.loading, loginLabel: s.loading ? 'Connexion…' : 'Se connecter',
+      submitLogin: () => {
+        if (!s.mail.trim() || !mailOk || !s.pw) { this.setState({ tried: true }); return; }
+        this.setState({ loading: true, serverErr: false });
+        this._t = setTimeout(() => {
+          if (this.props.erreurServeur && !this.state.failedOnce) { this.setState({ loading: false, serverErr: true, failedOnce: true }); return; }
+          this.afterAuth();
+        }, 800);
+      },
+      goForgot: () => this.setState({ screen: 'forgot', tried: false }), goLogin: () => this.setState({ screen: 'login', tried: false }),
+      sendReset: () => { if (!mailOk) { this.setState({ tried: true }); return; } this.setState({ screen: 'sent', tried: false }); },
+      rules, inviteInvalid: !rules.every(r => r.ok), submitInvite: () => this.afterAuth(),
+      installed: () => this.setState({ installed: true, screen: 'notif' }),
+      skipInstall: () => this.setState({ skippedInstall: true, screen: 'notif' }),
+      notifStep: this.isIphoneSafari() ? 'Étape 2 sur 2 · notifications' : 'Notifications',
+      notifs: notifDefs.map(([id, title, sub]) => ({ title, sub, on: !!s.prefs[id], cls: s.prefs[id] ? 'tg on' : 'tg', toggle: () => this.setState({ prefs: { ...s.prefs, [id]: !s.prefs[id] } }) })),
+      notInstalledWarn: notInstalled, denied: s.denied,
+      allow: () => this.setState({ asking: true }),
+      grant: () => this.setState({ asking: false, granted: true, denied: false, screen: 'done' }),
+      deny: () => this.setState({ asking: false, denied: true }),
+      skipNotif: () => this.setState({ screen: 'done', granted: false }),
+      asking: s.asking,
+      doneText: s.granted ? 'Vous serez alerté à chaque nouvelle commande, même app fermée.' : 'Vous pourrez activer les alertes plus tard dans Plus › Notifications.',
+      restart: () => this.setState({ screen: null, mail: '', pw: '', pw2: '', tried: false, installed: false, granted: false, denied: false, failedOnce: false, serverErr: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

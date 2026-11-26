@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Paramètres — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+.m{width:390px;height:844px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.m-top{padding:54px 20px 12px;display:flex;flex-direction:column;gap:12px;background:var(--bg);flex:none}
+.m-scroll{flex:1;overflow-y:auto;padding:4px 16px 128px;display:flex;flex-direction:column;gap:12px}
+.m-scroll>*{flex-shrink:0}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 8px 26px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500;background:transparent;border:0;cursor:pointer;position:relative;padding:0}
+.tab .ic{width:48px;height:28px;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on .ic{background:var(--nav-on-bg);color:var(--nav-on-icon)}
+.tab .cnt{position:absolute;top:0;left:54%;min-width:18px;height:18px;border-radius:999px;background:var(--signal);color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.fab{position:absolute;right:16px;bottom:100px;width:56px;height:56px;border-radius:18px;border:0;background:var(--acid);color:#111111;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:11}
+.catch{position:absolute;inset:0;z-index:29;background:transparent;border:0;cursor:default}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-radius:24px 24px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -12px 40px rgba(17,17,17,.16);padding:8px 20px 34px;animation:sheetIn 220ms cubic-bezier(.2,.8,.2,1) both;max-height:92%;display:flex;flex-direction:column;gap:14px}
+.sheet-body{overflow-y:auto;display:flex;flex-direction:column;gap:16px;margin:0 -20px;padding:0 20px}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line-2);margin:4px auto 0;flex:none}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+.actbar{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:8px;z-index:10}
+.sitem{display:flex;align-items:center;gap:14px;width:100%;min-height:52px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none}
+.sitem:last-child{border-bottom:0}
+.sitem.danger{color:var(--danger)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}
+.chips .pill{flex:none;height:36px}
+.mtoast{position:absolute;left:16px;right:16px;bottom:104px;z-index:40}
+.mtoast .toast{height:52px}
+.mtoast.over-bar{bottom:108px}
+.fade-in{animation:fade 180ms ease-out both}
+.rise{animation:rise 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet,.rise{animation:fade 150ms ease-out both}}
+.mhead{display:flex;align-items:center;gap:8px}
+.mback{width:44px;height:44px;margin-left:-10px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink);text-decoration:none;background:transparent;border:0;cursor:pointer}
+.mback:hover{background:var(--sunken)}
+.mcardb{display:flex;flex-direction:column;gap:8px;width:100%;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit;text-decoration:none}
+.mcardb:active{transform:scale(.99)}
+.kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;min-height:28px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.tabs button{flex:none;height:40px;padding:0 12px;border:0;background:transparent;color:var(--ink-2);font-weight:500;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.tabs .on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.tabs .n{font-size:11px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--sunken);display:inline-flex;align-items:center;justify-content:center}
+.fill{height:8px;border-radius:999px;background:var(--sunken);overflow:hidden;display:flex}
+.fill span{display:block;height:100%}
+.choice{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);text-align:left;cursor:pointer;font-family:inherit}
+.choice.on{border-color:var(--ink);background:var(--acid-tint)}
+.choice[disabled]{opacity:.45;cursor:not-allowed}
+.stp-b{display:inline-flex;align-items:center;border:1px solid var(--line-2);border-radius:12px;overflow:hidden;background:var(--surface)}
+.stp-b button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:18px;font-family:inherit}
+.stp-b span{min-width:40px;text-align:center;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);font-size:13px;font-weight:500}
+.chip button{width:28px;height:28px;border-radius:50%;border:0;background:transparent;color:var(--ink-3);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.sec-row{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font-size:15px;text-align:left;cursor:pointer;text-decoration:none;font-family:inherit}
+.sec-row:last-child{border-bottom:0}
+.ic-b{width:36px;height:36px;border-radius:10px;background:var(--sunken);display:flex;align-items:center;justify-content:center;flex:none}
+
+</style>
+</helmet>
+<div class="{{themeClass}}">
+<div class="m">
+<div class="m-top" style="padding-bottom:10px;{{topStyle}}">
+<div class="mhead"><sc-if value="{{atRoot}}" hint-placeholder-val="{{true}}"><a class="mback" href="Plus.dc.html" aria-label="Retour au menu Plus"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a></sc-if><sc-if value="{{inSec}}" hint-placeholder-val="{{false}}"><button type="button" class="mback" onClick="{{toRoot}}" aria-label="Retour aux paramètres"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button></sc-if><div style="display:flex;flex-direction:column"><span class="ov" style="font-size:10px">{{over}}</span><h1 class="{{titleCls}}" style="margin:0;font-size:{{titleSize}};line-height:28px">{{title}}</h1></div></div>
+</div>
+<div class="m-scroll" style="padding-top:8px;padding-bottom:{{pad}}">
+<sc-if value="{{atRoot}}" hint-placeholder-val="{{true}}"><div class="card" style="padding:0 14px"><sc-for list="{{secs}}" as="sc" hint-placeholder-count="6"><button type="button" class="sec-row" onClick="{{sc.pick}}"><span style="flex:1;display:flex;flex-direction:column"><span>{{sc.label}}</span><span class="faint" style="font-size:12px">{{sc.sub}}</span></span><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><path d="m9 18 6-6-6-6"></path></svg></button></sc-for></div></sc-if>
+
+<sc-if value="{{sec.team}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:10px"><span class="lbl" style="margin:0">Inviter un membre</span><input class="{{inv.cls}}" type="email" aria-label="E-mail" placeholder="E-mail" value="{{inv.mail}}" onChange="{{inv.onMail}}" style="height:48px;font-size:16px"><select class="input" aria-label="Rôle" value="{{inv.role}}" onChange="{{inv.onRole}}" style="height:48px"><option value="Chargé du flow">Chargé du flow</option><option value="Comptabilité">Comptabilité</option><option value="Administrateur">Administrateur</option></select><button type="button" class="btn btn-primary btn-lg" onClick="{{inv.send}}" disabled="{{inv.invalid}}">Envoyer l’invitation</button></div>
+<sc-for list="{{team}}" as="m" hint-placeholder-count="4"><div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:36px;border-radius:50%;background:var(--sunken);border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px">{{m.ini}}</span><span style="flex:1;display:flex;flex-direction:column;min-width:0"><strong style="font-weight:600;font-size:14px">{{m.name}}</strong><span class="faint" style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{m.mail}}</span></span><span class="{{m.badge}}" style="height:20px;font-size:10px">{{m.status}}</span></div><sc-if value="{{m.editable}}" hint-placeholder-val="{{true}}"><div style="display:grid;grid-template-columns:1fr auto;gap:8px"><select class="input" aria-label="Rôle de {{m.name}}" value="{{m.role}}" onChange="{{m.onRole}}" style="height:44px"><option value="Administrateur">Administrateur</option><option value="Chargé du flow">Chargé du flow</option><option value="Comptabilité">Comptabilité</option></select><button type="button" class="{{m.btnCls}}" onClick="{{m.toggle}}" style="height:44px">{{m.btn}}</button></div></sc-if><sc-if value="{{m.self}}" hint-placeholder-val="{{false}}"><span class="faint" style="font-size:12px">Vous · Administrateur</span></sc-if></div></sc-for>
+</sc-if>
+
+<sc-if value="{{sec.shop}}" hint-placeholder-val="{{false}}">
+<div><label class="lbl" for="p-wa">Numéro WhatsApp de la boutique</label><input id="p-wa" class="input" inputMode="tel" value="{{shop.wa}}" onChange="{{shop.onWa}}" placeholder="+229 01 …" style="height:48px;font-size:16px"></div>
+<div><label class="lbl" for="p-pay">Moyens de paiement</label><textarea id="p-pay" class="input" value="{{shop.pay}}" onChange="{{shop.onPay}}" placeholder="Ex. Mobile Money : numéro, nom du compte…" style="height:auto;min-height:110px;padding:12px 14px;font-size:16px"></textarea><span class="hint">Repris dans le message de réponse. Jamais le montant.</span></div>
+</sc-if>
+
+<sc-if value="{{sec.rules}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding:0 14px"><sc-for list="{{rules}}" as="r" hint-placeholder-count="8"><div style="display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)"><span style="flex:1;display:flex;flex-direction:column"><strong style="font-weight:600;font-size:14px">{{r.label}}</strong><span class="faint" style="font-size:12px">{{r.sub}}</span></span><span class="stp-b"><button type="button" onClick="{{r.minus}}" aria-label="Diminuer">−</button><span style="min-width:52px">{{r.value}}</span><button type="button" onClick="{{r.plus}}" aria-label="Augmenter">+</button></span></div></sc-for></div>
+<button type="button" class="btn btn-ghost" onClick="{{resetRules}}" style="height:44px">Revenir aux valeurs par défaut</button>
+</sc-if>
+
+<sc-if value="{{sec.blocked}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding:14px;display:flex;flex-direction:column;gap:8px"><span class="lbl" style="margin:0">Bloquer un numéro</span><input class="input" inputMode="tel" aria-label="Numéro" placeholder="+229 01 …" value="{{blk.num}}" onChange="{{blk.onNum}}" style="height:48px;font-size:16px"><input class="input" aria-label="Motif" placeholder="Motif (obligatoire)" value="{{blk.why}}" onChange="{{blk.onWhy}}" style="height:48px;font-size:16px"><button type="button" class="btn btn-danger btn-lg" onClick="{{blk.add}}" disabled="{{blk.invalid}}">Bloquer</button></div>
+<sc-for list="{{blocked}}" as="b" hint-placeholder-count="2"><div class="card" style="padding:12px 14px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><span style="display:flex;flex-direction:column"><strong style="font-weight:600">{{b.num}}</strong><span class="faint" style="font-size:12px">{{b.why}} · {{b.when}}</span></span><span class="{{b.badge}}" style="height:20px;font-size:10px">{{b.kind}}</span></div><sc-if value="{{b.idle}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-secondary" onClick="{{b.ask}}" style="height:44px">Débloquer…</button></sc-if><sc-if value="{{b.asking}}" hint-placeholder-val="{{false}}"><div class="rise" style="display:flex;flex-direction:column;gap:8px"><input class="input" aria-label="Motif du déblocage" placeholder="Motif du déblocage (obligatoire)" value="{{b.reason}}" onChange="{{b.onReason}}" style="height:44px;font-size:16px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button type="button" class="btn btn-ghost" onClick="{{b.cancel}}" style="height:44px">Retour</button><button type="button" class="btn btn-primary" onClick="{{b.unblock}}" disabled="{{b.noReason}}" style="height:44px">Débloquer</button></div></div></sc-if></div></sc-for>
+<sc-if value="{{noBlocked}}" hint-placeholder-val="{{false}}"><div class="card muted" style="padding:24px;text-align:center">Aucun numéro bloqué.</div></sc-if>
+</sc-if>
+
+<sc-if value="{{sec.words}}" hint-placeholder-val="{{false}}">
+<span class="muted" style="font-size:13px">Un avis qui contient l’un de ces mots passe en attente. Liens et numéros sont toujours filtrés.</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{words}}" as="w" hint-placeholder-count="5"><span class="chip">{{w.w}}<button type="button" onClick="{{w.remove}}" aria-label="Retirer {{w.w}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true" style="width:12px;height:12px"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></span></sc-for></div>
+<div style="display:flex;gap:8px"><input class="input" aria-label="Nouveau mot" placeholder="Nouveau mot" value="{{newWord}}" onChange="{{onWord}}" style="height:44px;font-size:16px"><button type="button" class="btn btn-secondary" onClick="{{addWord}}" style="height:44px">Ajouter</button></div>
+</sc-if>
+
+<sc-if value="{{sec.mail}}" hint-placeholder-val="{{false}}">
+<span class="muted" style="font-size:13px">Rapport envoyé chaque dimanche à ces adresses.</span>
+<sc-for list="{{mails}}" as="m" hint-placeholder-count="1"><div class="card" style="padding:12px 14px;display:flex;align-items:center;gap:10px"><span style="flex:1;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis">{{m.m}}</span><button type="button" class="btn btn-ghost btn-sm" onClick="{{m.remove}}" disabled="{{m.only}}" style="height:40px">Retirer</button></div></sc-for>
+<div style="display:flex;gap:8px"><input class="{{newMailCls}}" type="email" aria-label="Ajouter une adresse" placeholder="adresse@exemple.com" value="{{newMail}}" onChange="{{onMail}}" style="height:44px;font-size:16px"><button type="button" class="btn btn-secondary" onClick="{{addMail}}" disabled="{{mailInvalid}}" style="height:44px">Ajouter</button></div>
+</sc-if>
+</div>
+<sc-if value="{{showSave}}" hint-placeholder-val="{{false}}"><div class="actbar"><button type="button" class="btn btn-ghost btn-lg" onClick="{{discard}}">Annuler</button><button type="button" class="btn btn-primary btn-lg" style="flex:1" onClick="{{save}}">Enregistrer</button></div></sc-if>
+<sc-if value="{{showTabs}}" hint-placeholder-val="{{true}}"><nav class="tabbar" aria-label="Navigation principale">
+<a class="{{tabs.homeCls}}" href="Dashboard.dc.html" aria-current="{{tabs.homeCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></span>Accueil</a>
+<sc-if value="{{tabs.ops}}" hint-placeholder-val="{{true}}"><a class="{{tabs.ordersCls}}" href="Commandes.dc.html" aria-current="{{tabs.ordersCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>Commandes<span class="cnt">4</span></a><a class="{{tabs.stockCls}}" href="Stock.dc.html" aria-current="{{tabs.stockCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16.5 9 5 9-5"></path></svg></span>Stock</a></sc-if>
+<sc-if value="{{tabs.fin}}" hint-placeholder-val="{{false}}"><a class="{{tabs.repCls}}" href="Rapports.dc.html" aria-current="{{tabs.repCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-6M10 17V6M15 17v-4M20 17V9"></path><path d="M3 21h18"></path></svg></span>Rapports</a><a class="{{tabs.saisieCls}}" href="Saisie.dc.html" aria-current="{{tabs.saisieCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="m13.5 6.5 4 4"></path></svg></span>Saisies</a></sc-if>
+<a class="{{tabs.plusCls}}" href="Plus.dc.html" aria-current="{{tabs.plusCur}}"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Plus</a>
+</nav></sc-if>
+
+<sc-if value="{{toast.show}}" hint-placeholder-val="{{false}}"><div class="mtoast" role="status" aria-live="polite"><div class="toast"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--toast-accent)"><path d="m5 12.5 4.5 4.5L19 7"></path></svg><span style="flex:1;font-size:13px">{{toast.text}}</span><sc-if value="{{toast.canUndo}}" hint-placeholder-val="{{false}}"><button type="button" class="undo" onClick="{{undo}}">Annuler</button></sc-if></div></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier","section":"Prototype"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  mshell(active) {
+    const role = this.props.role || 'Administrateur', isAdmin = role === 'Administrateur', isFlow = role === 'Chargé du flow', isCompta = role === 'Comptabilité';
+    const theme = (this.state && this.state.theme) || (this.props.theme === 'Encre' ? 'ink' : 'paper');
+    const t = { ops: !isCompta, fin: isCompta };
+    [['home', 'home'], ['orders', 'orders'], ['stock', 'stock'], ['rep', 'rep'], ['saisie', 'saisie'], ['plus', 'plus']].forEach(([k]) => { t[k + 'Cls'] = 'tab' + (k === active ? ' on' : ''); t[k + 'Cur'] = k === active ? 'page' : null; });
+    const users = { 'Administrateur': ['WO', 'Wesley O.'], 'Chargé du flow': ['RA', 'Ruth Akpo'], 'Comptabilité': ['CH', 'Carine Houénou'] };
+    return { role, isAdmin, isFlow, isCompta, themeClass: 'root t-' + theme, themeName: theme, toggleTheme: () => this.setState({ theme: theme === 'ink' ? 'paper' : 'ink' }), tabs: t, showTabs: true, user: { initials: users[role][0], name: users[role][1], role } };
+  }
+  fmt(n) { const neg = n < 0; return (neg ? '− ' : '') + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0'); }
+  F(n) { return this.fmt(n) + '\u00A0FCFA'; }
+  num(v) { return parseInt(String(v == null ? '' : v).replace(/\D/g, ''), 10) || 0; }
+  note(text, undo) { clearTimeout(this._nt); this.setState({ toast: { text, undo: undo || null } }); this._nt = setTimeout(() => this.setState({ toast: null }), 6000); }
+  toastVals(key) { const s = this.state; return { toast: { show: !!s.toast, text: s.toast ? s.toast.text : '', canUndo: !!(s.toast && s.toast.undo) }, undo: () => { const u = s.toast && s.toast.undo; if (!u) return; clearTimeout(this._nt); this.setState({ [key]: u, toast: null }); } }; }
+
+  constructor(props) {
+    super(props);
+    const base = this.defaults();
+    this.state = { theme: null, sec: null, toast: null, saved: JSON.parse(JSON.stringify(base)), cfg: JSON.parse(JSON.stringify(base)), inv: { mail: '', role: 'Chargé du flow' }, blk: { num: '', why: '' }, asking: null, reason: '', newZone: '', newWord: '', newMail: '',
+      team: [{ ini: 'WO', name: 'Wesley O.', mail: 'wesley@mybasketzone.com', role: 'Administrateur', status: 'Actif', self: true }, { ini: 'RA', name: 'Ruth Akpo', mail: 'ruth@mybasketzone.com', role: 'Chargé du flow', status: 'Actif' }, { ini: 'CH', name: 'Carine Houénou', mail: 'carine@mybasketzone.com', role: 'Comptabilité', status: 'Actif' }, { ini: 'MD', name: 'Marc D.', mail: 'marc@mybasketzone.com', role: 'Chargé du flow', status: 'Désactivé' }],
+      blocked: [{ num: '+229 01 61 •• •• 07', why: '2 réservations expirées', when: 'auj. 09:20', kind: 'Automatique' }, { num: '+229 01 55 •• •• 93', why: 'Commandes répétées sans paiement', when: '14 nov.', kind: 'Manuel' }] };
+  }
+  defaults() { return { wa: '', pay: '', zones: ['Cotonou', 'Abomey-Calavi', 'Porto-Novo', 'Ouidah', 'Godomey', 'Autres villes (agence)'], rules: { resa: 12, urgent: 1, grace: 12, pairs: 3, active: 2, device: 3, block: 2, low: 2 }, words: ['arnaque', 'escroc', 'faux', 'contrefaçon'], mails: ['[adresse du rapport à définir]'] }; }
+  componentWillUnmount() { clearTimeout(this._nt); }
+  renderVals() {
+    const s = this.state, sh = this.mshell('plus'), C = s.cfg, setC = (p) => this.setState({ cfg: { ...C, ...p } });
+    const dirty = JSON.stringify(C) !== JSON.stringify(s.saved);
+    const okMail = (m) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.trim());
+    const SEC = [['team', 'Équipe', s.team.filter(m => m.status !== 'Désactivé').length + ' membres actifs'], ['shop', 'Boutique', 'WhatsApp, moyens de paiement'], ['rules', 'Règles', 'Réservation 12 h, limites anti-abus'], ['blocked', 'Numéros bloqués', s.blocked.length + ' numéros'], ['words', 'Mots interdits', C.words.length + ' mots pour les avis'], ['mail', 'E-mail du rapport', 'Chaque dimanche']];
+    const cur = SEC.find(x => x[0] === s.sec);
+    const RD = [['resa', 'Durée de réservation', 'Temps de réponse inclus', 1, 48, 'h'], ['urgent', 'Minuteur orange sous', '', 1, 6, 'h'], ['grace', 'Grâce fin de précommande', '', 0, 48, 'h'], ['pairs', 'Paires par commande', 'Tous modèles', 1, 10, ''], ['active', 'Réservations actives / numéro', '', 1, 10, ''], ['device', 'Commandes / appareil / 24 h', '', 1, 20, ''], ['block', 'Blocage après expirations', '', 1, 10, ''], ['low', 'Seuil de stock bas', '', 1, 10, 'p.']];
+    const showSave = dirty && ['shop', 'rules', 'words', 'mail'].includes(s.sec);
+    return Object.assign({}, sh, this.toastVals('x'), {
+      showTabs: !s.sec, atRoot: !s.sec, inSec: !!s.sec, over: s.sec ? 'Paramètres' : 'Administrateur', title: cur ? cur[1] : 'Paramètres', titleCls: s.sec ? 'h3' : 'disp', titleSize: s.sec ? '18px' : '22px', topStyle: s.sec ? 'background:var(--surface);border-bottom:1px solid var(--line)' : '',
+      pad: showSave ? '120px' : '128px', toRoot: () => this.setState({ sec: null }),
+      secs: SEC.map(([id, label, sub]) => ({ label, sub, pick: () => this.setState({ sec: id }) })),
+      sec: { team: s.sec === 'team', shop: s.sec === 'shop', rules: s.sec === 'rules', blocked: s.sec === 'blocked', words: s.sec === 'words', mail: s.sec === 'mail' },
+      showSave, discard: () => this.setState({ cfg: JSON.parse(JSON.stringify(s.saved)) }), save: () => { this.setState({ saved: JSON.parse(JSON.stringify(C)) }); this.note('Paramètres enregistrés'); },
+      inv: { mail: s.inv.mail, role: s.inv.role, cls: s.inv.mail && !okMail(s.inv.mail) ? 'input err' : 'input', invalid: !okMail(s.inv.mail), onMail: (e) => this.setState({ inv: { ...s.inv, mail: e.target.value } }), onRole: (e) => this.setState({ inv: { ...s.inv, role: e.target.value } }), send: () => { const m = s.inv.mail.trim(); this.setState({ team: s.team.concat([{ ini: m.slice(0, 2).toUpperCase(), name: m.split('@')[0], mail: m, role: s.inv.role, status: 'Invité' }]), inv: { mail: '', role: s.inv.role } }); this.note('Invitation envoyée'); } },
+      team: s.team.map((m, i) => ({ ...m, self: !!m.self, editable: !m.self, badge: m.status === 'Actif' ? 'badge st-payee' : (m.status === 'Invité' ? 'badge st-livreur' : 'badge st-interrompue'), btn: m.status === 'Désactivé' ? 'Réactiver' : 'Désactiver', btnCls: m.status === 'Désactivé' ? 'btn btn-secondary' : 'btn btn-danger-ghost', onRole: (e) => { const t = s.team.slice(); t[i] = { ...m, role: e.target.value }; this.setState({ team: t }); this.note('Rôle mis à jour'); }, toggle: () => { const t = s.team.slice(); t[i] = { ...m, status: m.status === 'Désactivé' ? 'Actif' : 'Désactivé' }; this.setState({ team: t }); this.note(m.name + (m.status === 'Désactivé' ? ' réactivé' : ' désactivé')); } })),
+      shop: { wa: C.wa, pay: C.pay, onWa: (e) => setC({ wa: e.target.value }), onPay: (e) => setC({ pay: e.target.value }), newZone: s.newZone, onZone: (e) => this.setState({ newZone: e.target.value }), addZone: () => { if (!s.newZone.trim()) return; setC({ zones: C.zones.concat([s.newZone.trim()]) }); this.setState({ newZone: '' }); }, zones: C.zones.map((z, i) => ({ name: z, remove: () => setC({ zones: C.zones.filter((_, j) => j !== i) }) })) },
+      rules: RD.map(([k, label, sub, min, max, unit]) => ({ label, sub, value: C.rules[k] + (unit ? ' ' + unit : ''), minus: () => setC({ rules: { ...C.rules, [k]: Math.max(min, C.rules[k] - 1) } }), plus: () => setC({ rules: { ...C.rules, [k]: Math.min(max, C.rules[k] + 1) } }) })),
+      resetRules: () => setC({ rules: this.defaults().rules }),
+      blk: { num: s.blk.num, why: s.blk.why, invalid: s.blk.num.replace(/\D/g, '').length < 8 || !s.blk.why.trim(), onNum: (e) => this.setState({ blk: { ...s.blk, num: e.target.value } }), onWhy: (e) => this.setState({ blk: { ...s.blk, why: e.target.value } }), add: () => { this.setState({ blocked: [{ num: s.blk.num.trim(), why: s.blk.why.trim(), when: 'à l’instant', kind: 'Manuel' }].concat(s.blocked), blk: { num: '', why: '' } }); this.note('Numéro bloqué'); } },
+      blocked: s.blocked.map((b, i) => ({ ...b, badge: b.kind === 'Automatique' ? 'badge st-attente' : 'badge st-livreur', idle: s.asking !== i, asking: s.asking === i, reason: s.reason, onReason: (e) => this.setState({ reason: e.target.value }), noReason: !s.reason.trim(), ask: () => this.setState({ asking: i, reason: '' }), cancel: () => this.setState({ asking: null }), unblock: () => { this.setState({ blocked: s.blocked.filter((_, j) => j !== i), asking: null }); this.note(b.num + ' débloqué'); } })),
+      noBlocked: s.blocked.length === 0,
+      words: C.words.map((w, i) => ({ w, remove: () => setC({ words: C.words.filter((_, j) => j !== i) }) })), newWord: s.newWord, onWord: (e) => this.setState({ newWord: e.target.value }), addWord: () => { if (!s.newWord.trim()) return; setC({ words: C.words.concat([s.newWord.trim().toLowerCase()]) }); this.setState({ newWord: '' }); },
+      mails: C.mails.map((m, i) => ({ m, only: C.mails.length === 1, remove: () => setC({ mails: C.mails.filter((_, j) => j !== i) }) })), newMail: s.newMail, onMail: (e) => this.setState({ newMail: e.target.value }), newMailCls: s.newMail && !okMail(s.newMail) ? 'input err' : 'input', mailInvalid: !okMail(s.newMail), addMail: () => { setC({ mails: C.mails.filter(m => okMail(m)).concat([s.newMail.trim()]) }); this.setState({ newMail: '' }); }
+    });
+  }
+}
+
+</script>
+</body>
+</html>

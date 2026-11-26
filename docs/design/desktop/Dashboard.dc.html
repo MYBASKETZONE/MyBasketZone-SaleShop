@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tableau de bord — Mybasketzone équipe</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+.shell{display:flex;flex-wrap:wrap;min-height:100vh;align-items:stretch}
+.side{flex:0 0 auto;background:var(--surface);border-right:1px solid var(--line);padding:16px 12px 16px;display:flex;flex-direction:column;gap:2px;transition:width 220ms cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.main{flex:999 1 560px;min-width:0;padding:16px 40px 56px;display:flex;flex-direction:column;gap:24px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3)}
+.crumb a{color:var(--ink-2);text-decoration:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.nav-item.mini{justify-content:center;padding:0}
+.grp{padding:14px 12px 6px;font-size:10px}
+.qrow{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 10px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background-color 150ms ease-out}
+.qrow:hover{background:var(--surface-2)}
+.qhead{display:flex;align-items:center;gap:8px;padding:12px 10px 4px}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.bento>*{grid-column:span 12 !important;grid-row:auto !important}}
+.float{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.pop{animation:popIn 180ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes popIn{from{transform:translateY(-6px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.pal-item{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font-size:13px;text-align:left;cursor:pointer;text-decoration:none}
+.pal-item:hover{background:var(--acid-tint)}
+.tile-link{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color 150ms ease-out,background-color 150ms ease-out}
+.tile-link:hover{border-color:var(--ink)}
+.hitcol{fill:transparent;cursor:crosshair}
+@media (prefers-reduced-motion:reduce){.pop{animation:fade 150ms ease-out both}}
+</style>
+</helmet>
+<div class="{{themeClass}}">
+<div class="shell">
+
+<!-- ============ BARRE LATÉRALE (identique sur toutes les pages) ============ -->
+<aside class="side" style="width:{{sideW}}" aria-label="Navigation">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;height:48px;padding:0 4px 0 6px;margin-bottom:8px">
+<a href="Dashboard.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)" aria-label="Mybasketzone — accueil">
+<span style="width:36px;height:36px;border-radius:10px;background:#111111;border:1px solid var(--line-2);color:#D4FF3A;display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg></span>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span style="display:flex;flex-direction:column;line-height:1;gap:3px"><span class="ov" style="font-size:9px;line-height:9px;letter-spacing:.34em">My</span><span style="font-family:Unbounded,sans-serif;font-weight:600;font-size:14px;line-height:14px">BASKET</span><span class="ov" style="font-size:9px;line-height:9px;letter-spacing:.34em">Zone</span></span></sc-if>
+</a>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-ghost btn-sm btn-icon" onClick="{{toggleSide}}" aria-label="Replier la barre latérale"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{collapsed}}" hint-placeholder-val="{{false}}"><button type="button" class="nav-item mini" style="border:0;background:transparent;cursor:pointer;width:100%" onClick="{{toggleSide}}" aria-label="Déplier la barre latérale"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg></button></sc-if>
+<button type="button" class="{{navSearchCls}}" style="border:1px solid var(--line-2);background:var(--surface-2);cursor:pointer;width:100%;margin-bottom:6px" onClick="{{openPalette}}" aria-label="Rechercher partout">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span style="flex:1;text-align:left;color:var(--ink-3)">Rechercher…</span><span class="kbd">⌘K</span></sc-if>
+</button>
+
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span class="ov grp">Activité</span></sc-if>
+<a class="{{nav.dashboard}}" href="Dashboard.dc.html" aria-current="{{cur.dashboard}}" title="Tableau de bord"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"></rect><rect x="13" y="3" width="8" height="6" rx="2"></rect><rect x="13" y="11" width="8" height="10" rx="2"></rect><rect x="3" y="15" width="8" height="6" rx="2"></rect></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Tableau de bord</span></sc-if></a>
+<sc-if value="{{show.commandes}}" hint-placeholder-val="{{true}}"><a class="{{nav.commandes}}" href="Commande.dc.html" aria-current="{{cur.commandes}}" title="Commandes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Commandes</span><span class="nav-count">4</span></sc-if></a></sc-if>
+<sc-if value="{{show.precommandes}}" hint-placeholder-val="{{true}}"><a class="{{nav.precommandes}}" href="Precommandes.dc.html" aria-current="{{cur.precommandes}}" title="Précommandes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path><path d="M12 13v3l2 1"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Précommandes</span></sc-if></a></sc-if>
+
+<sc-if value="{{showCatalogue}}" hint-placeholder-val="{{true}}"><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span class="ov grp">Catalogue</span></sc-if></sc-if>
+<sc-if value="{{show.produits}}" hint-placeholder-val="{{true}}"><a class="{{nav.produits}}" href="Produits.dc.html" aria-current="{{cur.produits}}" title="Produits"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c0-2 .5-6 1.5-8l3 1 2.5 3 5 1.5c2.5.7 5 1.8 6 3.5v2H4a1 1 0 0 1-1-1z"></path><path d="M3 17.5h19M9 11l1.5-1.5M11.5 12.2 13 10.7"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Produits</span></sc-if></a></sc-if>
+<sc-if value="{{show.stock}}" hint-placeholder-val="{{true}}"><a class="{{nav.stock}}" href="Stock.dc.html" aria-current="{{cur.stock}}" title="Stock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16.5 9 5 9-5"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Stock</span></sc-if></a></sc-if>
+<sc-if value="{{show.promo}}" hint-placeholder-val="{{true}}"><a class="{{nav.promo}}" href="CodesPromo.dc.html" aria-current="{{cur.promo}}" title="Codes promo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Codes promo</span></sc-if></a></sc-if>
+<sc-if value="{{show.avis}}" hint-placeholder-val="{{true}}"><a class="{{nav.avis}}" href="Avis.dc.html" aria-current="{{cur.avis}}" title="Avis"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Avis</span><span class="nav-count">2</span></sc-if></a></sc-if>
+
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span class="ov grp">Finance</span></sc-if>
+<sc-if value="{{show.saisies}}" hint-placeholder-val="{{true}}"><a class="{{nav.saisies}}" href="Saisies.dc.html" aria-current="{{cur.saisies}}" title="Saisies hors plateforme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="m13.5 6.5 4 4"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Saisies hors plateforme</span></sc-if></a></sc-if>
+<sc-if value="{{show.rapports}}" hint-placeholder-val="{{true}}"><a class="{{nav.rapports}}" href="Rapports.dc.html" aria-current="{{cur.rapports}}" title="Rapports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-6M10 17V6M15 17v-4M20 17V9"></path><path d="M3 21h18"></path></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Rapports</span></sc-if></a></sc-if>
+
+<div style="flex:1;min-height:24px"></div>
+<sc-if value="{{show.parametres}}" hint-placeholder-val="{{true}}"><a class="{{nav.parametres}}" href="Parametres.dc.html" aria-current="{{cur.parametres}}" title="Paramètres"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span>Paramètres</span></sc-if></a></sc-if>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 6px 2px;margin-top:8px;border-top:1px solid var(--line)">
+<span style="width:36px;height:36px;border-radius:50%;background:var(--sunken);border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none">{{user.initials}}</span>
+<sc-if value="{{expanded}}" hint-placeholder-val="{{true}}"><span style="display:flex;flex-direction:column;min-width:0;flex:1"><strong style="font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{user.name}}</strong><span class="faint" style="font-size:12px">{{user.role}}</span></span><button type="button" class="btn btn-ghost btn-sm btn-icon" aria-label="Se déconnecter"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"></path></svg></button></sc-if>
+</div>
+</aside>
+
+<!-- ============ CONTENU ============ -->
+<main class="main">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px">
+<nav class="crumb" aria-label="Fil d’Ariane"><a href="Dashboard.dc.html">Accueil</a><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg><span style="color:var(--ink)" aria-current="page">Tableau de bord</span></nav>
+<div style="display:flex;align-items:center;gap:8px;position:relative">
+<button type="button" class="btn btn-secondary btn-sm" onClick="{{openPalette}}" style="width:280px;justify-content:flex-start;color:var(--ink-3)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="flex:1;text-align:left">Commande, numéro, produit…</span><span class="kbd">⌘K</span></button>
+<button type="button" class="btn btn-ghost btn-sm btn-icon" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"></path></svg></button>
+<button type="button" class="btn btn-ghost btn-sm btn-icon" onClick="{{toggleNotif}}" aria-label="Notifications, 3 nouvelles" style="position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="position:absolute;top:5px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--signal);border:2px solid var(--bg)"></span></button>
+<sc-if value="{{notifOpen}}" hint-placeholder-val="{{false}}">
+<div class="float pop" style="position:absolute;right:0;top:44px;width:360px;z-index:30;padding:8px">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px"><strong style="font-weight:600">Notifications</strong><button type="button" class="btn btn-ghost btn-sm">Tout marquer lu</button></div>
+<a class="qrow" href="Commande.dc.html"><span class="feed-dot sig" style="margin-top:0"></span><span style="display:flex;flex-direction:column;flex:1"><span>Nouvelle commande <strong style="font-weight:600">MBZ-1457</strong> · précommande</span><span class="faint" style="font-size:12px">Il y a 4 min</span></span></a>
+<a class="qrow" href="#"><span class="feed-dot sig" style="margin-top:0"></span><span style="display:flex;flex-direction:column;flex:1"><span>Stock bas · Samba OG EU 38</span><span class="faint" style="font-size:12px">Il y a 34 min</span></span></a>
+<a class="qrow" href="#"><span class="feed-dot" style="margin-top:0"></span><span style="display:flex;flex-direction:column;flex:1"><span>Numéro bloqué · +229 01 61 •• •• 07</span><span class="faint" style="font-size:12px">Il y a 3 h · 2 réservations expirées</span></span></a>
+<div style="margin:8px 4px 4px;padding:12px;border-radius:12px;background:var(--sunken);display:flex;align-items:center;gap:12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg><span style="flex:1;font-size:13px">Recevoir ces alertes sur cet ordinateur</span><button type="button" class="btn btn-primary btn-sm">Activer</button></div>
+</div>
+</sc-if>
+</div>
+</div>
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:6px"><span class="ov">Samedi 21 novembre 2026 · {{clock}}</span><h1 class="disp" style="margin:0;font-size:28px;line-height:34px">Tableau de bord</h1></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="position:relative">
+<div class="seg" role="group" aria-label="Période">
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="4"><button type="button" class="{{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.label}}</button></sc-for>
+</div>
+<sc-if value="{{persoOpen}}" hint-placeholder-val="{{false}}">
+<div class="float pop" role="dialog" aria-label="Période personnalisée" style="position:absolute;top:46px;left:0;width:360px;z-index:30;padding:16px;display:flex;flex-direction:column;gap:12px">
+<strong style="font-weight:600">Période personnalisée</strong>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="lbl" for="pp-from">Du</label><input id="pp-from" class="input" type="date" min="2026-10-23" max="2026-11-21" value="{{cd.from}}" onChange="{{cd.onFrom}}" style="height:40px"></div><div><label class="lbl" for="pp-to">Au</label><input id="pp-to" class="input" type="date" min="2026-10-23" max="2026-11-21" value="{{cd.to}}" onChange="{{cd.onTo}}" style="height:40px"></div></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{cd.presets}}" as="pr" hint-placeholder-count="3"><button type="button" class="pill" style="height:28px;font-size:12px" onClick="{{pr.pick}}">{{pr.label}}</button></sc-for></div>
+<sc-if value="{{cd.err}}" hint-placeholder-val="{{false}}"><span class="err-t">{{cd.err}}</span></sc-if>
+<sc-if value="{{cd.ok}}" hint-placeholder-val="{{true}}"><span class="faint" style="font-size:12px">{{cd.preview}}</span></sc-if>
+<div style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn btn-ghost btn-sm" onClick="{{cd.cancel}}">Annuler</button><button type="button" class="btn btn-primary btn-sm" onClick="{{cd.apply}}" disabled="{{cd.invalid}}">Appliquer</button></div>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}"><a class="btn btn-secondary btn-sm" href="Rapports.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-6M10 17V6M15 17v-4M20 17V9"></path><path d="M3 21h18"></path></svg>Rapports</a><a class="btn btn-secondary btn-sm" href="Parametres.dc.html"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Paramètres</a></sc-if>
+</div>
+</header>
+
+<!-- ============ ERREUR ============ -->
+<sc-if value="{{st.error}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding:20px;display:flex;align-items:center;gap:16px;background:var(--danger-tint);border-color:transparent">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--danger);width:24px;height:24px"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17.5v.01"></path></svg>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">Les chiffres n’ont pas pu être chargés</strong><span class="muted" style="font-size:13px">La base de données se réveille après une période d’inactivité. Réessayez dans quelques secondes — rien n’est perdu.</span></div>
+<button type="button" class="btn btn-secondary" onClick="{{retry}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>Réessayer</button>
+</div>
+</sc-if>
+
+<!-- ============ CHARGEMENT ============ -->
+<sc-if value="{{st.loading}}" hint-placeholder-val="{{false}}">
+<div class="bento" aria-busy="true" aria-label="Chargement du tableau de bord">
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:14px;height:180px"><span class="skel" style="height:12px;width:40%"></span><span class="skel" style="height:40px;width:70%"></span><span class="skel" style="height:40px"></span></div>
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:14px;height:180px"><span class="skel" style="height:12px;width:40%"></span><span class="skel" style="height:40px;width:60%"></span><span class="skel" style="height:40px"></span></div>
+<div class="card" style="grid-column:span 2;padding:24px;display:flex;flex-direction:column;gap:14px;height:180px"><span class="skel" style="height:12px;width:60%"></span><span class="skel" style="height:40px;width:50%"></span></div>
+<div class="card" style="grid-column:span 2;padding:24px;display:flex;flex-direction:column;gap:14px;height:180px"><span class="skel" style="height:12px;width:60%"></span><span class="skel" style="height:40px;width:50%"></span></div>
+<div class="card" style="grid-column:span 5;padding:24px;display:flex;flex-direction:column;gap:12px;height:420px"><span class="skel" style="height:12px;width:50%"></span><span class="skel" style="height:48px"></span><span class="skel" style="height:48px"></span><span class="skel" style="height:48px"></span><span class="skel" style="height:48px"></span></div>
+<div class="card" style="grid-column:span 7;padding:24px;display:flex;flex-direction:column;gap:14px;height:420px"><span class="skel" style="height:12px;width:30%"></span><span class="skel" style="flex:1"></span></div>
+</div>
+</sc-if>
+
+<!-- ============ VIDE ============ -->
+<sc-if value="{{st.empty}}" hint-placeholder-val="{{false}}">
+<div class="card" style="padding:72px 24px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center">
+<div style="position:relative;width:112px;height:112px"><svg viewBox="0 0 24 24" width="112" height="112" fill="none" stroke="currentColor" stroke-width=".55" aria-hidden="true" style="color:var(--line-2)"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg><svg viewBox="0 0 24 24" width="32" height="32" fill="#D4FF3A" stroke="#111111" stroke-width=".9" aria-hidden="true" style="position:absolute;right:-6px;top:6px"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg></div>
+<h2 style="margin:0;font-weight:600;font-size:20px">Aucune vente sur cette période</h2>
+<p style="margin:0;max-width:440px" class="muted">Les chiffres apparaîtront dès la première commande payée ou la première vente saisie hors plateforme.</p>
+<div style="display:flex;gap:8px"><a class="btn btn-primary" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Saisir une vente hors plateforme</a><button type="button" class="btn btn-secondary" onClick="{{pick30}}">Voir les 30 derniers jours</button></div>
+</div>
+</sc-if>
+
+<!-- ============ DONNÉES ============ -->
+<sc-if value="{{st.data}}" hint-placeholder-val="{{true}}">
+<div class="bento">
+
+<!-- KPI finance (Admin, Comptabilité) -->
+<sc-if value="{{showFinance}}" hint-placeholder-val="{{true}}">
+<div class="card" style="grid-column:span 3;padding:24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="ov">Chiffre d’affaires</span><sc-if value="{{k.deltaUp}}" hint-placeholder-val="{{true}}"><span class="badge" style="background:var(--acid);color:#111111;height:22px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>{{k.caDelta}}</span></sc-if><sc-if value="{{k.deltaDown}}" hint-placeholder-val="{{false}}"><span class="badge" style="background:var(--sunken);height:22px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8"></path></svg>{{k.caDelta}}</span></sc-if></div>
+<div style="display:flex;align-items:baseline;gap:8px"><span class="disp" style="font-size:34px;line-height:48px;letter-spacing:-.02em;white-space:nowrap">{{k.ca}}</span><span class="faint">FCFA</span></div>
+<svg viewBox="0 0 300 44" width="100%" height="44" role="img" aria-label="Tendance du chiffre d’affaires"><polyline points="{{spark.ca}}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="{{spark.caEndX}}" cy="{{spark.caEndY}}" r="3.5" fill="#D4FF3A" stroke="currentColor" stroke-width="1.5"></circle></svg>
+<span class="faint" style="font-size:12px">{{k.caPrev}}</span>
+<span style="font-size:12px;display:flex;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--line)"><span class="muted">{{k.bestLbl}}</span><strong style="font-weight:600">{{k.best}}</strong></span>
+</div>
+<div class="card" style="grid-column:span 3;padding:24px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="ov">Bénéfice net</span><span class="badge st-payee" style="height:22px">Marge {{k.marge}}</span></div>
+<div style="display:flex;align-items:baseline;gap:8px"><span class="disp" style="font-size:34px;line-height:48px;letter-spacing:-.02em;white-space:nowrap">{{k.ben}}</span><span class="faint">FCFA</span></div>
+<svg viewBox="0 0 300 44" width="100%" height="44" role="img" aria-label="Tendance du bénéfice"><polyline points="{{spark.ben}}" fill="none" stroke="var(--olive)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>
+<span class="faint" style="font-size:12px">Prix de vente − remise − prix de revient, corrigé des remboursements</span>
+</div>
+<div class="card" style="grid-column:span 3;padding:24px;display:flex;flex-direction:column;gap:8px">
+<span class="ov">Paires vendues</span><span class="disp" style="font-size:40px;line-height:48px">{{k.paires}}</span><span class="faint" style="font-size:12px;margin-top:auto">dont {{k.hors}} hors plateforme</span>
+</div>
+<div class="card" style="grid-column:span 3;padding:24px;display:flex;flex-direction:column;gap:8px">
+<span class="ov">Remboursements</span><span class="disp" style="font-size:40px;line-height:48px;color:var(--danger);white-space:nowrap">{{k.remb}}</span><span class="faint" style="font-size:12px;margin-top:auto">{{k.rembN}}</span>
+</div>
+</sc-if>
+
+<!-- KPI opérationnels (Chargé du flow) -->
+<sc-if value="{{isFlow}}" hint-placeholder-val="{{false}}">
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="ov">Commandes en cours</span><span class="disp" style="font-size:40px;line-height:48px">{{k.encours}}</span><span class="faint" style="font-size:12px">4 en attente de paiement · 2 payées à expédier</span></div>
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="ov">Paires vendues</span><span class="disp" style="font-size:40px;line-height:48px">{{k.paires}}</span><span class="faint" style="font-size:12px">dont {{k.hors}} hors plateforme</span></div>
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:8px"><span class="ov">Pointures en stock bas</span><span class="disp" style="font-size:40px;line-height:48px;color:var(--signal-ink)">3</span><span class="faint" style="font-size:12px">2 paires ou moins · 1 rupture</span></div>
+</sc-if>
+
+<!-- À TRAITER MAINTENANT (Admin, Flow) -->
+<sc-if value="{{showQueue}}" hint-placeholder-val="{{true}}">
+<div class="card" style="grid-column:span 5;grid-row:span {{queueRows}};padding:12px 12px 16px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 10px 4px"><div style="display:flex;flex-direction:column;gap:2px"><span class="ov">À traiter maintenant</span><strong style="font-weight:600;font-size:18px;line-height:24px">12 éléments</strong></div><a class="btn btn-ghost btn-sm" href="Commande.dc.html">Toutes les commandes<svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+
+<div class="qhead"><span class="faint" style="font-size:12px;font-weight:600">En attente de paiement</span><span class="faint" style="font-size:12px">· 4</span></div>
+<sc-for list="{{pending}}" as="o" hint-placeholder-count="4">
+<a class="qrow" href="Commande.dc.html">
+<span class="{{o.timerCls}}" style="min-width:72px;justify-content:center"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>{{o.left}}</span>
+<span style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="display:flex;gap:8px;align-items:center;min-width:0"><strong style="font-weight:600;white-space:nowrap;flex:none">{{o.ref}}</strong><span class="muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{o.name}}</span></span><span class="faint" style="font-size:12px">{{o.meta}}</span></span>
+<sc-if value="{{o.verified}}" hint-placeholder-val="{{false}}"><span class="badge badge-verif" style="height:22px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Vérifié</span></sc-if>
+<sc-if value="{{o.toVerify}}" hint-placeholder-val="{{true}}"><span class="badge st-livreur" style="height:22px">Contact à vérifier</span></sc-if>
+</a>
+</sc-for>
+
+<div class="qhead" style="border-top:1px solid var(--line);margin-top:6px;padding-top:14px"><span class="faint" style="font-size:12px;font-weight:600">Remises au livreur depuis plus de 3 jours</span><span class="faint" style="font-size:12px">· 1</span></div>
+<a class="qrow" href="Commande.dc.html"><span class="badge st-attente" style="background:transparent;border-color:var(--signal);min-width:72px;justify-content:center">4 jours</span><span style="display:flex;flex-direction:column;flex:1"><span style="display:flex;gap:8px"><strong style="font-weight:600">MBZ-6638</strong><span class="muted">Ulrich Kpadé</span></span><span class="faint" style="font-size:12px">Air Force 1 ’07 · EU 43 · Akpakpa</span></span><span class="btn btn-secondary btn-sm">Relancer</span></a>
+
+<div class="qhead" style="border-top:1px solid var(--line);margin-top:6px;padding-top:14px"><span class="faint" style="font-size:12px;font-weight:600">Stock bas</span><span class="faint" style="font-size:12px">· 3</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;padding:4px 10px 8px">
+<a href="#" class="pill" style="border-color:var(--signal);color:var(--signal-ink);text-decoration:none">Samba OG · EU 38 <strong>1</strong></a>
+<a href="#" class="pill" style="border-color:var(--signal);color:var(--signal-ink);text-decoration:none">Dunk Low · EU 39 <strong>2</strong></a>
+<a href="#" class="pill" style="background:var(--signal-tint);border-color:transparent;color:var(--signal-ink);text-decoration:none">Campus 00s · EU 42 <strong>0</strong></a>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 4px 0;border-top:1px solid var(--line);margin-top:6px">
+<sc-if value="{{show.avis}}" hint-placeholder-val="{{true}}"><a class="qrow" href="#" style="align-items:flex-start;flex-direction:column;gap:2px;padding:12px 10px"><span class="faint" style="font-size:12px;font-weight:600">Avis en attente · 2</span><span style="font-size:13px">1 numéro détecté, 1 mot interdit</span></a></sc-if>
+<a class="qrow" href="#" style="align-items:flex-start;flex-direction:column;gap:2px;padding:12px 10px"><span class="faint" style="font-size:12px;font-weight:600">Numéros bloqués · 1</span><span style="font-size:13px">+229 01 61 •• •• 07 · il y a 3 h</span></a>
+</div>
+</div>
+</sc-if>
+
+<!-- Saisies récentes (Comptabilité, à la place de la file) -->
+<sc-if value="{{isCompta}}" hint-placeholder-val="{{false}}">
+<div class="card" style="grid-column:span 5;grid-row:span 2;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;flex-direction:column;gap:2px"><span class="ov">Saisies hors plateforme</span><strong style="font-weight:600;font-size:18px">Cette semaine</strong></div><a class="btn btn-primary btn-sm" href="#"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nouvelle saisie</a></div>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)"><span class="badge st-payee">Vente</span><span style="flex:1;display:flex;flex-direction:column"><span>Dunk Low Panda · EU 41</span><span class="faint" style="font-size:12px">WhatsApp · Ruth A. · ven. 18:40</span></span><strong style="font-weight:600">65 000</strong></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)"><span class="badge st-payee">Vente</span><span style="flex:1;display:flex;flex-direction:column"><span>Chuck 70 Hi · EU 40</span><span class="faint" style="font-size:12px">Boutique · Ruth A. · jeu. 12:15</span></span><strong style="font-weight:600">45 000</strong></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)"><span class="badge st-livreur">Correction</span><span style="flex:1;display:flex;flex-direction:column"><span>Frais de transport oubliés · lot 12</span><span class="faint" style="font-size:12px">Vous · mer. 09:02</span></span><strong style="font-weight:600;color:var(--danger)">− 12 000</strong></div>
+<div style="display:flex;align-items:center;gap:12px;min-height:56px"><span class="badge st-annulee">Remboursement</span><span style="flex:1;display:flex;flex-direction:column"><span>MBZ-3390 · annulation client</span><span class="faint" style="font-size:12px">Ruth A. · mar. 16:30</span></span><strong style="font-weight:600;color:var(--danger)">− 65 000</strong></div>
+</div>
+</div>
+</sc-if>
+
+<!-- Commandes par statut -->
+<div class="card" style="grid-column:span {{statSpan}};padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="ov">Commandes · {{periodLabel}}</span><strong style="font-weight:600">{{k.totalCmd}} au total</strong></div>
+<div style="display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;background:var(--surface)">
+<span style="flex:{{k.final}};background:var(--acid);border:1px solid var(--olive);border-radius:999px 0 0 999px"></span>
+<span style="flex:{{k.encours}};background:var(--ink)"></span>
+<span style="flex:{{k.interr}};background:var(--line-2)"></span>
+<span style="flex:{{k.annulFlex}};background:var(--danger);border-radius:0 999px 999px 0"></span>
+</div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:6px;font-size:12px" class="muted"><span style="width:8px;height:8px;border-radius:2px;background:var(--acid);border:1px solid var(--olive)"></span>Finalisées</span><strong class="disp" style="font-size:22px;line-height:30px">{{k.final}}</strong></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:6px;font-size:12px" class="muted"><span style="width:8px;height:8px;border-radius:2px;background:var(--ink)"></span>En cours</span><strong class="disp" style="font-size:22px;line-height:30px">{{k.encours}}</strong></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:6px;font-size:12px" class="muted"><span style="width:8px;height:8px;border-radius:2px;background:var(--line-2)"></span>Interrompues</span><strong class="disp" style="font-size:22px;line-height:30px">{{k.interr}}</strong></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="display:flex;align-items:center;gap:6px;font-size:12px" class="muted"><span style="width:8px;height:8px;border-radius:2px;background:var(--danger)"></span>Annulées</span><strong class="disp" style="font-size:22px;line-height:30px">{{k.annul}}</strong></div>
+</div>
+</div>
+
+<!-- Objectif -->
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}">
+<div class="card" style="grid-column:span 3;padding:20px 24px;display:flex;flex-direction:column;gap:10px;background:#111111;color:#F2EFE8;border-color:#111111">
+<span class="ov" style="color:#C2BDB3">Objectif · 3 mois</span>
+<div style="display:flex;align-items:baseline;gap:6px"><span class="disp" style="font-size:34px;line-height:40px;color:#D4FF3A">23</span><span style="color:#C2BDB3">/ 100 commandes</span></div>
+<div style="height:8px;border-radius:999px;background:#2C2B28;overflow:hidden"><span style="display:block;width:23%;height:100%;background:#D4FF3A"></span></div>
+<span style="font-size:12px;color:#C2BDB3">Depuis le lancement · 77 restantes</span>
+</div>
+</sc-if>
+
+<!-- Raccourcis -->
+<sc-if value="{{isAdmin}}" hint-placeholder-val="{{true}}">
+<div style="grid-column:span 7;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<a class="tile-link" href="Rapports.dc.html"><span style="display:flex;justify-content:space-between;align-items:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-6M10 17V6M15 17v-4M20 17V9"></path><path d="M3 21h18"></path></svg><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span><strong style="font-weight:600;margin-top:8px">Rapports</strong><span class="faint" style="font-size:13px">CA et bénéfice jour par jour · rapport du dimanche</span></a>
+<a class="tile-link" href="Parametres.dc.html"><span style="display:flex;justify-content:space-between;align-items:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span><strong style="font-weight:600;margin-top:8px">Paramètres</strong><span class="faint" style="font-size:13px">Équipe, réservation 12 h, numéros bloqués</span></a>
+</div>
+</sc-if>
+<sc-if value="{{isCompta}}" hint-placeholder-val="{{false}}">
+<a class="tile-link" href="Rapports.dc.html" style="grid-column:span 7"><span style="display:flex;justify-content:space-between;align-items:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-6M10 17V6M15 17v-4M20 17V9"></path><path d="M3 21h18"></path></svg><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span><strong style="font-weight:600;margin-top:8px">Rapport du dimanche</strong><span class="faint" style="font-size:13px">Prochain envoi : dim. 22 nov. · les remboursements apparaissent à la date de l’annulation</span></a>
+</sc-if>
+
+<!-- Fil d'activité -->
+<div class="card" style="grid-column:span {{feedSpan}};padding:20px 24px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="ov">Activité de l’équipe</span><span class="faint" style="font-size:12px">Aujourd’hui</span></div>
+<sc-for list="{{feed}}" as="f" hint-placeholder-count="5">
+<div style="display:flex;gap:12px"><span class="{{f.dot}}"></span><span style="flex:1;display:flex;flex-direction:column"><span>{{f.text}}</span><span class="faint" style="font-size:12px">{{f.meta}}</span></span></div>
+</sc-for>
+</div>
+
+</div>
+</sc-if>
+</main>
+</div>
+
+<!-- ============ PALETTE ⌘K ============ -->
+<sc-if value="{{palOpen}}" hint-placeholder-val="{{false}}">
+<button type="button" aria-label="Fermer la recherche" onClick="{{closePalette}}" style="position:fixed;inset:0;background:transparent;border:0;z-index:40;cursor:default"></button>
+<div class="float pop" role="dialog" aria-label="Rechercher et aller à" style="position:fixed;top:88px;left:50%;margin-left:-320px;width:640px;z-index:41;overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:0 16px;height:56px;border-bottom:1px solid var(--line)">
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<input autoFocus="{{true}}" aria-label="Rechercher" placeholder="Référence, numéro WhatsApp, produit, page…" value="{{palQ}}" onChange="{{onPalQ}}" onKeyDown="{{onPalKey}}" style="flex:1;height:52px;border:0;background:transparent;font-size:15px;color:var(--ink);outline:none">
+<span class="kbd">Échap</span>
+</div>
+<div style="max-height:420px;overflow-y:auto;padding:8px">
+<sc-for list="{{palGroups}}" as="g" hint-placeholder-count="3">
+<div class="ov" style="padding:10px 10px 4px;font-size:10px">{{g.title}}</div>
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="2">
+<a class="pal-item" href="{{it.href}}"><span style="color:var(--ink-3);display:flex">
+<sc-if value="{{it.isOrder}}" hint-placeholder-val="{{true}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></sc-if>
+<sc-if value="{{it.isProduct}}" hint-placeholder-val="{{false}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c0-2 .5-6 1.5-8l3 1 2.5 3 5 1.5c2.5.7 5 1.8 6 3.5v2H4a1 1 0 0 1-1-1z"></path><path d="M3 17.5h19"></path></svg></sc-if>
+<sc-if value="{{it.isPage}}" hint-placeholder-val="{{false}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></sc-if>
+<sc-if value="{{it.isAction}}" hint-placeholder-val="{{false}}"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if>
+</span><strong style="font-weight:600">{{it.title}}</strong><span class="faint" style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{it.sub}}</span><sc-if value="{{it.badge}}" hint-placeholder-val="{{false}}"><span class="{{it.badgeCls}}" style="height:20px;font-size:11px">{{it.badge}}</span></sc-if></a>
+</sc-for>
+</sc-for>
+<sc-if value="{{palEmpty}}" hint-placeholder-val="{{false}}"><div style="padding:32px;text-align:center" class="muted">Aucun résultat pour « {{palQ}} ». Essayez une référence (MBZ-…) ou les derniers chiffres d’un numéro.</div></sc-if>
+</div>
+<div style="display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px" class="faint"><span>Tapez « 4821 » ou « 97 12 » pour retrouver une commande</span></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["Administrateur","Chargé du flow","Comptabilité"],"default":"Administrateur","section":"Prototype"},"etat":{"editor":"enum","options":["Données","Chargement","Vide","Erreur"],"default":"Données","section":"Prototype"},"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier","section":"Prototype"},"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  fmt(n) { const neg = n < 0; return (neg ? '− ' : '') + Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  F(n) { return this.fmt(n) + ' FCFA'; }
+  shell(active) {
+    const c = this;
+  const s = c.state || {}, role = c.props.role || 'Administrateur';
+  const isAdmin = role === 'Administrateur', isFlow = role === 'Chargé du flow', isCompta = role === 'Comptabilité';
+  const theme = s.theme || (c.props.theme === 'Encre' ? 'ink' : 'paper');
+  const exp = !s.collapsed;
+  const show = { dashboard: true, commandes: isAdmin || isFlow, precommandes: isAdmin || isFlow, produits: isAdmin, stock: isAdmin || isFlow, promo: isAdmin, avis: isAdmin, saisies: true, rapports: isAdmin || isCompta, parametres: isAdmin };
+  const keys = ['dashboard', 'commandes', 'precommandes', 'produits', 'stock', 'promo', 'avis', 'saisies', 'rapports', 'parametres'];
+  const nav = {}, cur = {};
+  keys.forEach(k => { nav[k] = 'nav-item' + (k === active ? ' on' : '') + (exp ? '' : ' mini'); cur[k] = k === active ? 'page' : null; });
+  const users = { 'Administrateur': ['WO', 'Wesley O.'], 'Chargé du flow': ['RA', 'Ruth Akpo'], 'Comptabilité': ['CH', 'Carine Houénou'] };
+  const q = (s.palQ || '').toLowerCase().replace(/\s+/g, '');
+  const all = [
+    { g: 'Commandes', title: 'MBZ-4821', sub: 'Fifamè Dossou · +229 01 97 12 45 80', href: 'Commande.dc.html', isOrder: true, badge: 'En attente', badgeCls: 'badge st-attente', need: 'commandes' },
+    { g: 'Commandes', title: 'MBZ-7305', sub: 'Rodrigue Houngbédji · +229 01 66 30 21 14', href: 'Commande.dc.html', isOrder: true, badge: 'En attente', badgeCls: 'badge st-attente', need: 'commandes' },
+    { g: 'Commandes', title: 'MBZ-2196', sub: 'Aïcha Bello · +229 01 94 08 77 31', href: 'Commande.dc.html', isOrder: true, badge: 'Payée', badgeCls: 'badge st-payee', need: 'commandes' },
+    { g: 'Produits', title: 'Nike Dunk Low Panda', sub: '26 paires · 65 000 FCFA', href: 'Produits.dc.html', isProduct: true, need: 'stock' },
+    { g: 'Produits', title: 'Adidas Campus 00s Grey', sub: '15 paires · 68 000 FCFA', href: 'Produits.dc.html', isProduct: true, need: 'stock' },
+    { g: 'Produits', title: 'Adidas Samba OG', sub: 'Stock bas EU 38 · 70 000 FCFA', href: 'Stock.dc.html', isProduct: true, need: 'stock' },
+    { g: 'Aller à', title: 'Tableau de bord', sub: '', href: 'Dashboard.dc.html', isPage: true, need: 'dashboard' },
+    { g: 'Aller à', title: 'Commandes', sub: '', href: 'Commande.dc.html', isPage: true, need: 'commandes' },
+    { g: 'Aller à', title: 'Précommandes', sub: 'Campagnes, arrivages', href: 'Precommandes.dc.html', isPage: true, need: 'precommandes' },
+    { g: 'Aller à', title: 'Stock', sub: 'Carte de chaleur produit × pointure', href: 'Stock.dc.html', isPage: true, need: 'stock' },
+    { g: 'Aller à', title: 'Codes promo', sub: '', href: 'CodesPromo.dc.html', isPage: true, need: 'promo' },
+    { g: 'Aller à', title: 'Avis', sub: '2 en attente', href: 'Avis.dc.html', isPage: true, need: 'avis' },
+    { g: 'Aller à', title: 'Rapports', sub: 'CA et bénéfice par jour, rapport du dimanche', href: 'Rapports.dc.html', isPage: true, need: 'rapports' },
+    { g: 'Aller à', title: 'Paramètres', sub: 'Équipe, règles, numéros bloqués', href: 'Parametres.dc.html', isPage: true, need: 'parametres' },
+    { g: 'Actions', title: 'Nouvelle vente hors plateforme', sub: 'WhatsApp, Instagram, boutique', href: 'Saisies.dc.html', isAction: true, need: 'saisies' },
+    { g: 'Actions', title: 'Nouveau produit', sub: '', href: 'Produits.dc.html', isAction: true, need: 'produits' },
+    { g: 'Actions', title: 'Nouvelle campagne de précommande', sub: '', href: 'Precommandes.dc.html', isAction: true, need: 'promo' }
+  ].filter(it => show[it.need]).filter(it => !q || (it.title + it.sub).toLowerCase().replace(/\s+/g, '').includes(q));
+  const groups = [];
+  all.forEach(it => { let g = groups.find(x => x.title === it.g); if (!g) { g = { title: it.g, items: [] }; groups.push(g); } g.items.push({ isOrder: !!it.isOrder, isProduct: !!it.isProduct, isPage: !!it.isPage, isAction: !!it.isAction, badge: it.badge || '', badgeCls: it.badgeCls || '', title: it.title, sub: it.sub, href: it.href }); });
+  return {
+    role, isAdmin, isFlow, isCompta, themeName: theme,
+    themeClass: 'root t-' + theme, toggleTheme: () => c.setState({ theme: theme === 'ink' ? 'paper' : 'ink' }),
+    sideW: exp ? '256px' : '76px', expanded: exp, collapsed: !exp, toggleSide: () => c.setState({ collapsed: !s.collapsed }),
+    navSearchCls: exp ? 'nav-item' : 'nav-item mini', nav, cur, show, showCatalogue: show.produits || show.stock || show.promo || show.avis,
+    user: { initials: users[role][0], name: users[role][1], role },
+    palOpen: !!s.pal, openPalette: () => c.setState({ pal: true, palQ: '' }), closePalette: () => c.setState({ pal: false }),
+    palQ: s.palQ || '', onPalQ: (e) => c.setState({ palQ: e.target.value }), onPalKey: (e) => { if (e.key === 'Escape') c.setState({ pal: false }); },
+    palGroups: groups, palEmpty: groups.length === 0
+  };
+}
+
+  constructor(props) {
+    super(props);
+    this.state = { period: '7j', theme: null, collapsed: false, pal: false, q: '', notif: false, hover: -1, t: 0, anim: 1, from: null, etat: null };
+  }
+  componentDidMount() {
+    this._tick = setInterval(() => this.setState({ t: this.state.t + 1 }), 1000);
+  }
+  componentWillUnmount() { clearInterval(this._tick); if (this._raf) cancelAnimationFrame(this._raf); }
+  fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  data() {
+    return {
+      jour: { label: 'Aujourd’hui', ca: 173000, caPrev: 160000, ben: 46600, paires: 3, hors: 1, remb: 0, rembN: 0, encours: 6, final: 2, interr: 1, annul: 0, x: ['08 h', '10 h', '12 h', '14 h'], caS: [0, 45000, 60000, 68000], benS: [0, 12000, 16200, 18400], title: 'Aujourd’hui, par tranche de 2 h', prevLbl: 'vs 160 000 FCFA samedi dernier à la même heure', delta: '+8 %' },
+      '7j': { label: '7 jours', ca: 1245000, caPrev: 1112000, ben: 342600, paires: 19, hors: 4, remb: 65000, rembN: 1, encours: 6, final: 14, interr: 4, annul: 1, x: ['Dim 15', 'Lun 16', 'Mar 17', 'Mer 18', 'Jeu 19', 'Ven 20', 'Sam 21'], caS: [128000, 210000, 95000, 260000, 143000, 236000, 173000], benS: [34000, 58000, 26000, 72000, 40000, 66000, 46600], title: '7 derniers jours, par jour', prevLbl: 'vs 1 112 000 FCFA les 7 jours précédents', delta: '+12 %' },
+      '30j': { label: '30 jours', ca: 3960000, caPrev: 3270000, ben: 1088000, paires: 61, hors: 11, remb: 112000, rembN: 2, encours: 6, final: 52, interr: 11, annul: 2, x: ['Sem. 44', 'Sem. 45', 'Sem. 46', 'Sem. 47'], caS: [690000, 1045000, 980000, 1245000], benS: [186000, 289000, 270400, 342600], title: '30 derniers jours, par semaine', prevLbl: 'vs 3 270 000 FCFA les 30 jours précédents', delta: '+21 %' },
+      perso: this.customRange(this.state.custom || { from: '2026-11-12', to: '2026-11-18' })
+    };
+  }
+  days() {
+    const out = [], base = Date.UTC(2026, 9, 23), J = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+    const D7 = { ca: [128000, 210000, 95000, 260000, 143000, 236000, 173000], ben: [34000, 58000, 26000, 72000, 40000, 66000, 46600], p: [2, 3, 1, 4, 2, 4, 3], it: [1, 0, 1, 0, 1, 0, 1], an: [0, 0, 1, 0, 0, 0, 0], rb: [0, 0, 65000, 0, 0, 0, 0] };
+    for (let i = 0; i < 30; i++) {
+      const dt = new Date(base + i * 86400000), k = i - 23; let ca, ben, p, it, an, rb;
+      if (k >= 0) { ca = D7.ca[k]; ben = D7.ben[k]; p = D7.p[k]; it = D7.it[k]; an = D7.an[k]; rb = D7.rb[k]; }
+      else { ca = 60000 + ((i * 7919) % 17) * 10000; ben = Math.round(ca * 0.27 / 100) * 100; p = Math.max(1, Math.round(ca / 62000)); it = i % 5 === 0 ? 1 : 0; an = i === 9 ? 1 : 0; rb = i === 9 ? 47000 : 0; }
+      out.push({ iso: dt.toISOString().slice(0, 10), lbl: J[dt.getUTCDay()] + ' ' + dt.getUTCDate(), day: dt.getUTCDate(), mon: dt.getUTCMonth(), ca, ben, p, it, an, rb });
+    }
+    return out;
+  }
+  customRange(c) {
+    const all = this.days(), sel = all.filter(d => d.iso >= c.from && d.iso <= c.to);
+    if (!sel.length) return null;
+    const M = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    const fd = (d) => d.day + (d.day === 1 ? 'er' : '') + ' ' + M[d.mon];
+    const sum = (a, k) => a.reduce((x, d) => x + d[k], 0);
+    const i0 = all.indexOf(sel[0]), n = sel.length, prev = i0 - n >= 0 ? all.slice(i0 - n, i0) : null;
+    const ca = sum(sel, 'ca'), ben = sum(sel, 'ben'), paires = sum(sel, 'p'), remb = sum(sel, 'rb'), rembN = sum(sel, 'an');
+    let x, caS, benS;
+    if (n <= 14) { x = sel.map(d => d.lbl); caS = sel.map(d => d.ca); benS = sel.map(d => d.ben); }
+    else { x = []; caS = []; benS = []; for (let j = 0; j < n; j += 7) { const ch = sel.slice(j, j + 7); x.push('Sem. du ' + ch[0].day); caS.push(sum(ch, 'ca')); benS.push(sum(ch, 'ben')); } }
+    const caPrev = prev ? sum(prev, 'ca') : 0, pc = caPrev ? Math.round((ca - caPrev) / caPrev * 100) : null;
+    const a = sel[0], b = sel[n - 1];
+    const short = a.mon === b.mon ? (a.day === b.day ? fd(a) : a.day + (a.day === 1 ? 'er' : '') + ' – ' + fd(b)) : fd(a) + ' – ' + fd(b);
+    return { label: short, short, ca, caPrev, ben, paires, hors: Math.round(paires * 0.2), remb, rembN, encours: 6, final: Math.round(paires * 0.75), interr: sum(sel, 'it'), annul: rembN, x, caS, benS,
+      title: 'Du ' + fd(a) + ' au ' + fd(b) + (n <= 14 ? ', par jour' : ', par semaine'), prevLbl: caPrev ? 'vs ' + this.fmt(caPrev) + ' FCFA sur les ' + n + ' jours précédents' : 'Pas de période précédente comparable', delta: pc === null ? '—' : (pc >= 0 ? '+' : '−') + Math.abs(pc) + ' %' };
+  }
+  checkRange(c) {
+    if (!c.from || !c.to) return 'Choisissez les deux dates.';
+    if (c.from > c.to) return 'La date de début doit précéder la date de fin.';
+    if (c.from < '2026-10-23' || c.to > '2026-11-21') return 'Données disponibles du 23 oct. au 21 nov. 2026.';
+    return '';
+  }
+  pickPeriod(id) {
+    if (id === 'perso' && !this._applying) { this.setState({ persoOpen: !this.state.persoOpen, cdraft: null }); return; }
+    const cur = this.data()[this.state.period];
+    this.setState({ period: id, from: { ca: cur.ca, ben: cur.ben, paires: cur.paires }, anim: 0, hover: -1 });
+    if (this._raf) cancelAnimationFrame(this._raf);
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    if (reduce) { this.setState({ anim: 1 }); return; }
+    const t0 = performance.now();
+    const step = (t) => { const p = Math.min(1, (t - t0) / 700); this.setState({ anim: 1 - Math.pow(1 - p, 3) }); if (p < 1) this._raf = requestAnimationFrame(step); };
+    this._raf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const s = this.state, D = this.data(), d = D[s.period];
+    const role = this.props.role || 'Administrateur';
+    const isAdmin = role === 'Administrateur', isFlow = role === 'Chargé du flow', isCompta = role === 'Comptabilité';
+    const theme = s.theme || (this.props.theme === 'Encre' ? 'ink' : 'paper');
+    const etat = s.etat || this.props.etat || 'Données';
+    const show = {
+      commandes: isAdmin || isFlow, precommandes: isAdmin || isFlow, produits: isAdmin, stock: isAdmin || isFlow, promo: isAdmin, avis: isAdmin,
+      saisies: true, rapports: isAdmin || isCompta, parametres: isAdmin
+    };
+    const exp = !s.collapsed;
+    const navCls = (k) => 'nav-item' + (k === 'dashboard' ? ' on' : '') + (exp ? '' : ' mini');
+    const nav = {}; ['dashboard', 'commandes', 'precommandes', 'produits', 'stock', 'promo', 'avis', 'saisies', 'rapports', 'parametres'].forEach(k => nav[k] = navCls(k));
+    const users = { 'Administrateur': ['WO', 'Wesley O.'], 'Chargé du flow': ['RA', 'Ruth Akpo'], 'Comptabilité': ['CH', 'Carine Houénou'] };
+    // KPI animés
+    const a = s.anim, f = s.from;
+    const lerp = (k) => f ? f[k] + (d[k] - f[k]) * a : d[k];
+    const k = {
+      ca: this.fmt(lerp('ca')), ben: this.fmt(lerp('ben')), paires: Math.round(lerp('paires')), hors: d.hors,
+      deltaUp: d.delta[0] === '+', deltaDown: d.delta[0] === '−', caDelta: d.delta, caPrev: d.prevLbl, bestLbl: d.x.length > 1 ? (s.period === '30j' || /^Sem\./.test(d.x[0]) ? 'Meilleure semaine' : (s.period === 'jour' ? 'Meilleur créneau' : 'Meilleur jour')) + ' · ' + d.x[d.caS.indexOf(Math.max(...d.caS))] : '', best: this.fmt(Math.max(...d.caS)) + ' FCFA', marge: Math.round(d.ben / d.ca * 100) + ' %',
+      remb: d.remb ? '− ' + this.fmt(d.remb) : '0', rembN: d.rembN ? d.rembN + (d.rembN > 1 ? ' annulations après paiement' : ' annulation après paiement') : 'Aucune annulation payée',
+      encours: d.encours, final: d.final, interr: d.interr, annul: d.annul, annulFlex: Math.max(d.annul, 0.0001), totalCmd: d.encours + d.final + d.interr + d.annul
+    };
+    // Sparklines
+    const sp = (arr) => { const max = Math.max(...arr) || 1, n = arr.length; return arr.map((v, i) => [ (n === 1 ? 300 : i * 300 / (n - 1)), 40 - v / max * 34 ]); };
+    const caSp = sp(d.caS), benSp = sp(d.benS);
+    const spark = { ca: caSp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), ben: benSp.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), caEndX: caSp[caSp.length - 1][0], caEndY: caSp[caSp.length - 1][1] };
+    // Courbe principale
+    const maxV = Math.max(...d.caS);
+    const stepV = maxV > 1000000 ? 500000 : (maxV > 200000 ? 100000 : 25000);
+    const top = Math.ceil(maxV / stepV) * stepV || stepV;
+    const X0 = 72, X1 = 696, Y0 = 208, Y1 = 20, n = d.x.length;
+    const xAt = (i) => n === 1 ? (X0 + X1) / 2 : X0 + i * (X1 - X0) / (n - 1);
+    const yAt = (v) => Y0 - v / top * (Y0 - Y1);
+    const short = (v) => v >= 1000000 ? (v / 1000000).toString().replace('.', ',') + ' M' : (v / 1000) + ' k';
+    const grid = []; for (let v = 0; v <= top; v += stepV) grid.push({ y: yAt(v), ty: yAt(v) + 4, label: short(v) });
+    const caPts = d.caS.map((v, i) => xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).join(' ');
+    const benPts = d.benS.map((v, i) => xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).join(' ');
+    const benArea = 'M' + xAt(0) + ',' + Y0 + ' L' + d.benS.map((v, i) => xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).join(' L') + ' L' + xAt(n - 1) + ',' + Y0 + ' Z';
+    const hw = n === 1 ? 600 : (X1 - X0) / (n - 1);
+    const pts = d.x.map((label, i) => ({ x: xAt(i), caY: yAt(d.caS[i]), label, r: s.hover === i ? 5 : 3.5, guide: s.hover === i ? 'var(--line-2)' : 'transparent', hx: xAt(i) - hw / 2, hw, enter: () => this.setState({ hover: i }) }));
+    const hi = s.hover;
+    const chart = {
+      leave: () => this.setState({ hover: -1 }),
+      title: d.title, grid, caPts, benPts, benArea, pts,
+      aria: 'Courbe du chiffre d’affaires et du bénéfice, ' + d.title,
+      hasTip: hi >= 0 && hi < n,
+      tip: hi >= 0 && hi < n ? { label: d.x[hi], ca: this.fmt(d.caS[hi]) + ' FCFA', ben: this.fmt(d.benS[hi]) + ' FCFA' } : { label: '', ca: '', ben: '' },
+      tipLeft: hi >= 0 ? Math.min(Math.max(xAt(hi) / 720 * 100 - 12, 0), 70).toFixed(1) + '%' : '0'
+    };
+    // File d'attente (minuteurs en direct)
+    const fmtLeft = (sec) => { if (sec <= 0) return 'Expirée'; const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), ss = sec % 60; return h >= 1 ? h + ' h ' + String(m).padStart(2, '0') : String(m).padStart(2, '0') + ':' + String(ss).padStart(2, '0'); };
+    const pendDefs = [
+      ['MBZ-7305', 'Rodrigue Houngbédji', 'Jordan 1 Low · EU 44 · 85 000 FCFA', 2298, true],
+      ['MBZ-4821', 'Fifamè Dossou', '2 paires · 126 200 FCFA · Fidjrossè', 24138, false],
+      ['MBZ-8810', 'Sèna Ahouansou', 'Air Force 1 ’07 · EU 41 · 60 000 FCFA', 32700, false],
+      ['MBZ-1457', 'Kévin Adjovi', 'Précommande · Samba OG · EU 40 · 70 000 FCFA', 43000, true]
+    ];
+    const pending = pendDefs.map(([ref, name, meta, sec, verified]) => { const left = sec - s.t; return { ref, name, meta, verified, toVerify: !verified, left: fmtLeft(left), timerCls: left <= 0 ? 'timer timer-exp' : (left < 3600 ? 'timer timer-urgent' : 'timer') }; });
+    const feed = (isCompta ? [
+      ['acid', 'Rapport hebdomadaire du 15 nov. envoyé', '20:00 dim. · Système'],
+      ['', 'Carine H. a saisi une correction de − 12 000 FCFA', 'mer. 09:02 · Comptabilité'],
+      ['sig', 'MBZ-3390 annulée · remboursement de 65 000 FCFA', 'mar. 16:30 · Ruth A.'],
+      ['', 'Vente hors plateforme · Chuck 70 Hi EU 40', 'jeu. 12:15 · Ruth A.']
+    ] : [
+      ['acid', 'Ruth A. a validé le paiement de MBZ-2196 · 72 000 FCFA', '14:21 · Chargé du flow'],
+      ['', 'Kévin Adjovi a validé la précommande MBZ-1457', '14:28 · Client'],
+      ['sig', 'Stock bas · Samba OG EU 38, 1 paire', '13:58 · Système'],
+      ['', 'Ruth A. a remis MBZ-5580 au livreur', '12:40 · Chargé du flow'],
+      ['', 'Fifamè Dossou a validé MBZ-4821', '09:14 · Client']
+    ]).map(([dot, text, meta]) => ({ dot: 'feed-dot' + (dot ? ' ' + dot : ''), text, meta }));
+    // Palette
+    const q = (s.q || '').toLowerCase().replace(/\s+/g, '');
+    const all = [
+      { g: 'Commandes', title: 'MBZ-4821', sub: 'Fifamè Dossou · +229 01 97 12 45 80', href: 'Commande.dc.html', isOrder: true, badge: 'En attente', badgeCls: 'badge st-attente' },
+      { g: 'Commandes', title: 'MBZ-7305', sub: 'Rodrigue Houngbédji · +229 01 66 30 21 14', href: 'Commande.dc.html', isOrder: true, badge: 'En attente', badgeCls: 'badge st-attente' },
+      { g: 'Commandes', title: 'MBZ-2196', sub: 'Aïcha Bello · +229 01 94 08 77 31', href: 'Commande.dc.html', isOrder: true, badge: 'Payée', badgeCls: 'badge st-payee' },
+      { g: 'Commandes', title: 'MBZ-6638', sub: 'Ulrich Kpadé · +229 01 52 19 63 02', href: 'Commande.dc.html', isOrder: true, badge: 'Remise au livreur', badgeCls: 'badge st-livreur' },
+      { g: 'Produits', title: 'Nike Dunk Low Panda', sub: '26 paires · 65 000 FCFA', href: '#', isProduct: true },
+      { g: 'Produits', title: 'Adidas Campus 00s Grey', sub: '15 paires · 68 000 FCFA', href: '#', isProduct: true },
+      { g: 'Produits', title: 'Adidas Samba OG', sub: 'Stock bas EU 38 · 70 000 FCFA', href: '#', isProduct: true },
+      { g: 'Aller à', title: 'Commandes', sub: '', href: 'Commande.dc.html', isPage: true, need: 'commandes' },
+      { g: 'Aller à', title: 'Rapports', sub: 'Rapport du dimanche, historique', href: '#', isPage: true, need: 'rapports' },
+      { g: 'Aller à', title: 'Paramètres', sub: 'Équipe, règles, numéros bloqués', href: '#', isPage: true, need: 'parametres' },
+      { g: 'Aller à', title: 'Stock', sub: 'Carte de chaleur produit × pointure', href: '#', isPage: true, need: 'stock' },
+      { g: 'Actions', title: 'Nouvelle vente hors plateforme', sub: 'WhatsApp, Instagram, boutique', href: '#', isAction: true, need: 'saisies' },
+      { g: 'Actions', title: 'Nouveau produit', sub: '', href: '#', isAction: true, need: 'produits' }
+    ].filter(it => (!it.need || show[it.need]) && (it.g !== 'Commandes' || show.commandes) && (it.g !== 'Produits' || show.produits || show.stock))
+     .filter(it => !q || (it.title + it.sub).toLowerCase().replace(/\s+/g, '').includes(q));
+    const groups = []; all.forEach(it => { let g = groups.find(x => x.title === it.g); if (!g) { g = { title: it.g, items: [] }; groups.push(g); } g.items.push({ isOrder: !!it.isOrder, isProduct: !!it.isProduct, isPage: !!it.isPage, isAction: !!it.isAction, badge: it.badge || '', badgeCls: it.badgeCls || '', title: it.title, sub: it.sub, href: it.href }); });
+    const hh = 14 + Math.floor((32 * 60 + s.t) / 3600), mm = Math.floor(((32 * 60 + s.t) % 3600) / 60);
+    return {
+      themeClass: 'root t-' + theme, themeLabel: theme === 'ink' ? 'Passer en thème Papier' : 'Passer en thème Encre',
+      toggleTheme: () => this.setState({ theme: theme === 'ink' ? 'paper' : 'ink' }),
+      sideW: exp ? '256px' : '76px', expanded: exp, collapsed: !exp, toggleSide: () => this.setState({ collapsed: !s.collapsed }),
+      navSearchCls: exp ? 'nav-item' : 'nav-item mini',
+      nav, show, showCatalogue: show.produits || show.stock || show.promo || show.avis,
+      user: { initials: users[role][0], name: users[role][1], role },
+      isAdmin, isFlow, isCompta, showFinance: !isFlow, showQueue: !isCompta,
+      statSpan: isAdmin ? 4 : 7, feedSpan: 7, queueRows: isAdmin ? 3 : 2,
+      clock: String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0'),
+
+      persoOpen: !!s.persoOpen, cd: (() => { const c = s.cdraft || s.custom || { from: '2026-11-12', to: '2026-11-18' }; const err = this.checkRange(c); const r = err ? null : this.customRange(c); return { from: c.from, to: c.to, err, ok: !err, invalid: !!err, preview: r ? r.title.replace(/, par (jour|semaine)$/, '') + ' · ' + this.fmt(r.ca) + ' FCFA' : '',
+        onFrom: (e) => this.setState({ cdraft: { ...c, from: e.target.value } }), onTo: (e) => this.setState({ cdraft: { ...c, to: e.target.value } }),
+        presets: [['Semaine dernière', '2026-11-08', '2026-11-14'], ['14 derniers jours', '2026-11-08', '2026-11-21'], ['Novembre', '2026-11-01', '2026-11-21']].map(([label, from, to]) => ({ label, pick: () => this.setState({ cdraft: { from, to } }) })),
+        cancel: () => this.setState({ persoOpen: false, cdraft: null }), apply: () => { if (err) return; this.setState({ custom: c, persoOpen: false, cdraft: null }); this._applying = true; this.pickPeriod('perso'); this._applying = false; } }; })(),
+      periods: [['jour', 'Aujourd’hui'], ['7j', '7 jours'], ['30j', '30 jours'], ['perso', s.period === 'perso' ? (D.perso ? D.perso.short : 'Personnalisée…') : 'Personnalisée…']].map(([id, label]) => ({ label, on: s.period === id, cls: s.period === id ? 'on' : '', pick: () => this.pickPeriod(id) })),
+      periodLabel: d.label.toLowerCase(), pick30: () => { this.setState({ etat: 'Données' }); this.pickPeriod('30j'); },
+      st: { data: etat === 'Données', loading: etat === 'Chargement', empty: etat === 'Vide', error: etat === 'Erreur' },
+      retry: () => { this.setState({ etat: 'Chargement' }); setTimeout(() => this.setState({ etat: 'Données' }), 900); },
+      k, spark, chart, pending, feed,
+      palOpen: s.pal, openPalette: () => this.setState({ pal: true, q: '', notif: false }), closePalette: () => this.setState({ pal: false }),
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }), onPalKey: (e) => { if (e.key === 'Escape') this.setState({ pal: false }); },
+      palGroups: groups, palEmpty: groups.length === 0,
+      notifOpen: s.notif, toggleNotif: () => this.setState({ notif: !s.notif }),
+      ...(({ palOpen, openPalette, closePalette, palQ, onPalQ, onPalKey, palGroups, palEmpty, cur }) => ({ palOpen, openPalette, closePalette, palQ, onPalQ, onPalKey, palGroups, palEmpty, cur }))(this.shell('dashboard'))
+    };
+  }
+}
+</script>
+</body>
+</html>

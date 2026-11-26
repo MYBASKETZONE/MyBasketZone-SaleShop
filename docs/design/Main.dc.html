@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ATELIER — système de design du back-office Mybasketzone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@300;400&amp;family=Unbounded:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-paper{--bg:#F2EFE8;--surface:#FFFFFF;--surface-2:#F8F6F1;--sunken:#ECE8DF;--ink:#111111;--ink-2:#4A4741;--ink-3:#6B675F;--line:#E2DDD2;--line-2:#CFC8BA;--btn-bg:#111111;--btn-fg:#FFFFFF;--btn-hover:#2B2B2B;--nav-on-bg:#111111;--nav-on-fg:#FFFFFF;--nav-on-icon:#D4FF3A;--acid:#D4FF3A;--acid-tint:#EEFBB8;--olive:#5E7A00;--signal:#FF5A1F;--signal-ink:#B53A0C;--signal-tint:#FFE9DF;--danger:#B42318;--danger-bg:#B42318;--danger-fg:#FFFFFF;--danger-tint:#FCE7E4;--toast-bg:#111111;--toast-fg:#FFFFFF;--toast-accent:#D4FF3A;--shadow:0 1px 2px rgba(17,17,17,.06),0 12px 32px rgba(17,17,17,.10);--hm0:#F4F1EA;--hm1:#E9F8B0;--hm2:#CBEB5A;--hm3:#A3C620;--hm1-fg:#111111}
+.t-ink{--bg:#111111;--surface:#1B1B1B;--surface-2:#212121;--sunken:#161616;--ink:#F2EFE8;--ink-2:#C2BDB3;--ink-3:#9A958B;--line:#2C2B28;--line-2:#403E3A;--btn-bg:#F2EFE8;--btn-fg:#111111;--btn-hover:#FFFFFF;--nav-on-bg:#D4FF3A;--nav-on-fg:#111111;--nav-on-icon:#111111;--acid:#D4FF3A;--acid-tint:#2A3305;--olive:#C6EE3A;--signal:#FF5A1F;--signal-ink:#FF9B73;--signal-tint:#36190D;--danger:#FF8A7D;--danger-bg:#FF8A7D;--danger-fg:#111111;--danger-tint:#3A1513;--toast-bg:#F2EFE8;--toast-fg:#111111;--toast-accent:#4A6000;--shadow:0 1px 2px rgba(0,0,0,.5),0 16px 40px rgba(0,0,0,.55);--hm0:#202020;--hm1:#3E4A12;--hm2:#9DBF1F;--hm3:#C6EE3A;--hm1-fg:#F2EFE8}
+.root{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px;line-height:20px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background-color 220ms ease-out,color 220ms ease-out}
+.root *,.root *::before,.root *::after{box-sizing:border-box}
+.root button,.root input,.root select{font-family:inherit}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i-sm{width:16px;height:16px}
+.ov{font-family:Montserrat,Inter,sans-serif;font-weight:300;font-size:11px;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.disp{font-family:Unbounded,Inter,sans-serif;font-weight:500;letter-spacing:-.01em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.muted{color:var(--ink-2)}
+.faint{color:var(--ink-3)}
+.h2{font-family:Unbounded,Inter,sans-serif;font-weight:500;font-size:24px;line-height:32px;margin:0}
+.h3{font-weight:600;font-size:15px;line-height:20px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:12px;font-weight:500;font-size:14px;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background-color 150ms ease-out,border-color 150ms ease-out,transform 150ms ease-out}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
+.btn-primary:hover{background:var(--btn-hover)}
+.btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn-secondary:hover{background:var(--surface-2);border-color:var(--ink-3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--sunken)}
+.btn-danger{background:var(--danger-bg);color:var(--danger-fg)}
+.btn-danger-ghost{background:transparent;color:var(--danger);border-color:var(--line-2)}
+.btn-danger-ghost:hover{background:var(--danger-tint)}
+.btn-acid{background:var(--acid);color:#111111}
+.btn-sm{height:32px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn-lg{height:48px;padding:0 20px;font-size:15px}
+.btn-icon{width:40px;padding:0}
+.btn-sm.btn-icon{width:32px}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none}
+.root :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font-weight:500;font-size:12px;line-height:1;white-space:nowrap;border:1px solid transparent}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.st-attente{background:var(--signal-tint);color:var(--signal-ink)}
+.st-attente .dot{background:var(--signal)}
+.st-payee{background:var(--acid-tint);color:var(--ink)}
+.st-payee .dot{background:var(--olive)}
+.st-livreur{background:var(--sunken);color:var(--ink);border-color:var(--line)}
+.st-livree{background:var(--btn-bg);color:var(--btn-fg)}
+.st-livree .dot{background:var(--acid)}
+.st-interrompue{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2)}
+.st-annulee{background:var(--danger-tint);color:var(--danger)}
+.st-echange{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.st-fournisseur{background:var(--sunken);color:var(--ink-2);border-color:var(--line)}
+.st-fournisseur .dot{background:transparent;border:1.5px solid currentColor}
+.st-arrivee{background:var(--surface);color:var(--ink);border-color:var(--ink)}
+.badge-verif{background:var(--acid);color:#111111}
+.timer{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:8px;font-weight:600;font-size:12px;line-height:1;background:var(--sunken);color:var(--ink);white-space:nowrap}
+.timer-urgent{background:var(--signal);color:#111111}
+.timer-exp{background:transparent;color:var(--ink-3);text-decoration:line-through}
+.seg{display:inline-flex;padding:3px;gap:2px;background:var(--sunken);border:1px solid var(--line);border-radius:12px}
+.seg button{height:30px;padding:0 12px;border:0;background:transparent;border-radius:9px;font-weight:500;font-size:13px;color:var(--ink-2);cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;transition:background-color 180ms ease-out,color 180ms ease-out,border-color 180ms ease-out}
+.pill:hover{border-color:var(--ink-3)}
+.pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.pill .n{font-size:12px;opacity:.72}
+.input{height:44px;width:100%;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);padding:0 14px;font-size:14px;color:var(--ink);transition:border-color 150ms ease-out,box-shadow 150ms ease-out}
+.input::placeholder{color:var(--ink-3)}
+.input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)}
+.input.err{border-color:var(--danger)}
+.lbl{display:block;font-weight:500;font-size:13px;margin-bottom:6px}
+.hint{font-size:12px;line-height:16px;color:var(--ink-3)}
+.err-t{font-size:12px;line-height:16px;color:var(--danger)}
+.kbd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border:1px solid var(--line-2);border-radius:6px;font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface)}
+.nav-item{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:12px;color:var(--ink-2);font-weight:500;font-size:14px;text-decoration:none;transition:background-color 150ms ease-out,color 150ms ease-out}
+.nav-item:hover{background:var(--sunken);color:var(--ink)}
+.nav-item.on{background:var(--nav-on-bg);color:var(--nav-on-fg)}
+.nav-item.on .i{color:var(--nav-on-icon)}
+.nav-count{margin-left:auto;font-size:12px;font-weight:600;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--signal);color:#111111;display:inline-flex;align-items:center;justify-content:center}
+.swatch{height:104px;border-radius:12px;border:1px solid var(--line)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{text-align:left;font-weight:500;font-size:12px;color:var(--ink-3);padding:0 12px;height:36px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.tbl td{padding:0 12px;height:52px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--surface);transition:height 180ms ease-out}
+.tbl.compact td{height:36px}
+.tbl tr.sel td{background:var(--acid-tint)}
+.tbl .fix{position:sticky;left:0;z-index:1;border-right:1px solid var(--line)}
+.r{text-align:right}
+.cell{height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid transparent}
+.h0{background:var(--hm0);color:var(--ink-3)}
+.h1{background:var(--hm1);color:var(--hm1-fg)}
+.h2c{background:var(--hm2);color:#111111}
+.h3c{background:var(--hm3);color:#111111}
+.hlow{background:var(--surface);color:var(--signal-ink);border-color:var(--signal)}
+.hout{background:var(--signal-tint);color:var(--signal-ink)}
+.toast{display:flex;align-items:center;gap:16px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);font-size:14px;animation:toastIn 200ms ease-out both}
+.toast .undo{height:32px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:var(--toast-accent);font-weight:600;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.toast .undo:hover{background:rgba(127,127,127,.18)}
+.skel{border-radius:8px;background:linear-gradient(90deg,var(--sunken) 0%,var(--surface-2) 50%,var(--sunken) 100%);background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+.feed-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line-2);background:var(--ink-3);flex:none;margin-top:5px}
+.feed-dot.acid{background:var(--acid);box-shadow:0 0 0 1px var(--olive)}
+.feed-dot.sig{background:var(--signal);box-shadow:0 0 0 1px var(--signal-ink)}
+.step-n{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface);flex:none}
+.step-n.done{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step-n.cur{background:var(--acid);color:#111111;border-color:#111111}
+.demo-stage{position:relative;height:200px;border-radius:12px;background:var(--sunken);border:1px solid var(--line);overflow:hidden}
+.demo-panel{position:absolute;top:12px;right:12px;bottom:12px;width:180px;border-radius:12px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:14px}
+.slideA{animation:panelA 220ms cubic-bezier(.2,.8,.2,1) both}
+.slideB{animation:panelB 220ms cubic-bezier(.2,.8,.2,1) both}
+.flashA{animation:flashA 900ms ease-out both}
+.flashB{animation:flashB 900ms ease-out both}
+.kanA{animation:kanA 220ms cubic-bezier(.2,.8,.2,1) both}
+.kanB{animation:kanB 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelA{from{transform:translateX(110%)}to{transform:none}}
+@keyframes panelB{from{transform:translateX(110%)}to{transform:none}}
+@keyframes flashA{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes flashB{0%{background-color:var(--acid)}100%{background-color:var(--surface)}}
+@keyframes kanA{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes kanB{from{transform:translateY(-56px)}to{transform:none}}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.slideA,.slideB,.kanA,.kanB,.toast{animation:fade 150ms ease-out both}.flashA,.flashB{animation:none}.skel{animation:none}.btn:active{transform:none}}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width:1440px;padding:80px 80px 120px;display:flex;flex-direction:column;gap:96px">
+
+<!-- EN-TÊTE -->
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+<div style="display:flex;flex-direction:column;gap:24px;max-width:860px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:44px;height:44px;border-radius:12px;background:#111111;border:1px solid var(--line-2);color:#D4FF3A;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg></span>
+<span class="ov" style="letter-spacing:.32em">My · Basket · Zone</span>
+</div>
+<div class="ov">Système de design · Back-office équipe · v1 · 21 nov. 2026</div>
+<h1 class="disp" style="margin:0;font-size:72px;line-height:76px;letter-spacing:-.03em">Atelier</h1>
+<p style="margin:0;font-size:18px;line-height:28px;color:var(--ink-2);max-width:720px;text-wrap:pretty">Un outil de travail : encre sur papier, bordures fines, chiffres alignés. L’acide reste rare — il signale ce qui est sélectionné, réussi ou mis en avant. L’orange ne sert qu’à l’urgence, le rouge qu’à ce qui détruit.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+<span class="ov">Thème</span>
+<div class="seg" role="group" aria-label="Thème">
+<button type="button" class="{{segPaper}}" onClick="{{setPaper}}">Papier</button>
+<button type="button" class="{{segInk}}" onClick="{{setInk}}">Encre</button>
+</div>
+</div>
+</header>
+
+<!-- 01 COULEURS -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">01 — Couleurs</span><h2 class="h2">Couleurs</h2></div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="background:#F2EFE8"></div><div style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">Papier</strong><span class="faint">#F2EFE8 · fond</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="background:#FFFFFF"></div><div style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">Surface</strong><span class="faint">#FFFFFF · cartes, champs</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="background:#111111"></div><div style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">Encre</strong><span class="faint">#111111 · texte, action principale</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="background:#D4FF3A"></div><div style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">Acide</strong><span class="faint">#D4FF3A · sélection, succès, focus</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="background:#FF5A1F"></div><div style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">Signal</strong><span class="faint">#FF5A1F · minuteurs, stock bas</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="background:#B42318"></div><div style="display:flex;flex-direction:column;gap:2px"><strong style="font-weight:600">Rouge</strong><span class="faint">#B42318 · destructif</span></div></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="height:56px;background:#4A4741"></div><span class="faint">#4A4741 · texte secondaire</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="height:56px;background:#6B675F"></div><span class="faint">#6B675F · texte tertiaire</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="height:56px;background:#CFC8BA"></div><span class="faint">#CFC8BA · bordure forte</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="height:56px;background:#E2DDD2"></div><span class="faint">#E2DDD2 · bordure</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="height:56px;background:#ECE8DF"></div><span class="faint">#ECE8DF · creux, pistes</span></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="swatch" style="height:56px;display:flex;overflow:hidden"><span style="flex:1;background:#111111"></span><span style="flex:1;background:#1B1B1B"></span><span style="flex:1;background:#2C2B28"></span></div><span class="faint">Encre : #111111 · #1B1B1B · #2C2B28</span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:8px;align-items:center"><span class="badge badge-verif"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Contact vérifié</span><span class="badge" style="background:#111111;color:#D4FF3A">Acide sur encre</span></div>
+<p style="margin:0" class="muted">L’acide se pose en <strong style="color:var(--ink)">fond</strong> avec un texte encre, ou en trait sur encre. Jamais en texte sur papier : 1,2:1, illisible.</p>
+</div>
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:8px;align-items:center"><span class="timer timer-urgent"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>0 h 38</span><span class="badge st-attente"><span class="dot"></span>En attente de paiement</span></div>
+<p style="margin:0" class="muted">Orange plein + texte encre pour ce qui expire bientôt. En texte, on passe au ton foncé #B53A0C (5,4:1).</p>
+</div>
+<div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:8px;align-items:center"><button type="button" class="btn btn-sm btn-danger">Supprimer</button><button type="button" class="btn btn-sm btn-danger-ghost">Annuler la commande</button></div>
+<p style="margin:0" class="muted">Le rouge est réservé aux actions qui détruisent ou annulent. Toujours précédées d’une confirmation qui dit ce qui va changer.</p>
+</div>
+</div>
+</section>
+
+<!-- 02 TYPOGRAPHIE -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">02 — Typographie</span><h2 class="h2">Typographie</h2></div>
+<div style="display:grid;grid-template-columns:5fr 7fr;gap:16px">
+<div class="card" style="padding:28px;display:flex;flex-direction:column;gap:20px">
+<span class="ov">Unbounded 500 · titres de page, gros chiffres</span>
+<div class="disp" style="font-size:56px;line-height:60px;letter-spacing:-.03em">1 245 000</div>
+<div class="disp" style="font-size:28px;line-height:34px">Tableau de bord</div>
+<p style="margin:0" class="faint">Jamais dans un paragraphe, un bouton ou un tableau.</p>
+<div style="height:1px;background:var(--line)"></div>
+<span class="ov">Montserrat Light · sur-titres, labels de section</span>
+<div style="font-family:Montserrat,sans-serif;font-weight:300;font-size:22px;letter-spacing:.32em;text-transform:uppercase">My · Zone</div>
+<div class="ov">À traiter maintenant · Samedi 21 novembre</div>
+</div>
+<div class="card" style="padding:8px 28px">
+<div style="display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:16px;min-height:72px;border-bottom:1px solid var(--line)"><span class="faint">KPI · Unbounded</span><span class="disp" style="font-size:34px;line-height:40px">126 200</span><span class="faint">34 / 40</span></div>
+<div style="display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:16px;min-height:64px;border-bottom:1px solid var(--line)"><span class="faint">Titre de page</span><span class="disp" style="font-size:28px;line-height:34px">Commandes</span><span class="faint">28 / 34</span></div>
+<div style="display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:16px;min-height:56px;border-bottom:1px solid var(--line)"><span class="faint">Section · Inter 600</span><span style="font-weight:600;font-size:18px;line-height:24px">Articles de la commande</span><span class="faint">18 / 24</span></div>
+<div style="display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:16px;min-height:52px;border-bottom:1px solid var(--line)"><span class="faint">Titre de carte</span><span style="font-weight:600;font-size:15px;line-height:20px">Client</span><span class="faint">15 / 20</span></div>
+<div style="display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:16px;min-height:52px;border-bottom:1px solid var(--line)"><span class="faint">Corps · Inter 400</span><span>Réservation de 12 h, temps de réponse inclus.</span><span class="faint">14 / 20</span></div>
+<div style="display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:16px;min-height:52px;border-bottom:1px solid var(--line)"><span class="faint">Petit</span><span style="font-size:13px;line-height:18px" class="muted">Validée aujourd’hui à 09:14 · expire à 21:14</span><span class="faint">13 / 18</span></div>
+<div style="display:grid;grid-template-columns:200px 1fr 120px;align-items:center;gap:16px;min-height:52px"><span class="faint">Chiffres tabulaires</span><span style="display:flex;flex-direction:column;align-items:flex-end;width:160px;font-weight:500"><span>65 000 FCFA</span><span>8 000 FCFA</span><span>133 000 FCFA</span></span><span class="faint">tnum partout</span></div>
+</div>
+</div>
+</section>
+
+<!-- 03 FORMES -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">03 — Espace &amp; formes</span><h2 class="h2">Grille de 8, bordures de 1 px</h2></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<div class="card" style="padding:24px;display:flex;flex-direction:column;gap:12px">
+<span class="ov">Espacements</span>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:4px;height:16px;background:var(--ink)"></span><span class="faint">4 · icône ↔ texte serré</span></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:8px;height:16px;background:var(--ink)"></span><span class="faint">8 · dans un composant</span></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:16px;height:16px;background:var(--ink)"></span><span class="faint">16 · entre éléments d’une carte</span></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:24px;height:16px;background:var(--ink)"></span><span class="faint">24 · padding de carte</span></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:32px;height:16px;background:var(--ink)"></span><span class="faint">32 · entre blocs</span></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:48px;height:16px;background:var(--ink)"></span><span class="faint">48 · marges de page</span></div>
+</div>
+<div class="card" style="padding:24px;display:flex;flex-direction:column;gap:16px">
+<span class="ov">Rayons</span>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<div style="display:flex;flex-direction:column;gap:8px;align-items:center"><span style="width:56px;height:56px;border:1px solid var(--ink);border-radius:8px"></span><span class="faint">8 · cellule</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:center"><span style="width:56px;height:56px;border:1px solid var(--ink);border-radius:12px"></span><span class="faint">12 · contrôle</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:center"><span style="width:56px;height:56px;border:1px solid var(--ink);border-radius:16px"></span><span class="faint">16 · carte</span></div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:center"><span style="width:56px;height:56px;border:1px solid var(--ink);border-radius:999px"></span><span class="faint">pastille</span></div>
+</div>
+</div>
+<div class="card" style="padding:24px;display:flex;flex-direction:column;gap:16px">
+<span class="ov">Élévation</span>
+<div style="display:flex;gap:16px">
+<div style="flex:1;height:96px;border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:12px;display:flex;align-items:flex-end"><span class="faint">Posé · bordure seule</span></div>
+<div style="flex:1;height:96px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:12px;display:flex;align-items:flex-end"><span class="faint">Flottant · menus, panneaux</span></div>
+</div>
+<p style="margin:0" class="faint">Pas de flou, pas de transparence : un panneau ouvert reste opaque, sans voile derrière lui.</p>
+</div>
+</div>
+</section>
+
+<!-- 04 MOUVEMENT -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div style="display:flex;flex-direction:column;gap:8px"><span class="ov">04 — Mouvement</span><h2 class="h2">Sobre et rapide</h2></div><button type="button" class="btn btn-secondary" onClick="{{replay}}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>Rejouer les animations</button></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div class="demo-stage"><div class="demo-panel {{slideCls}}" style="display:flex;flex-direction:column;gap:8px"><strong style="font-size:13px">Annuler la commande</strong><span class="skel" style="height:10px;width:80%"></span><span class="skel" style="height:10px;width:60%"></span><span style="margin-top:auto;height:28px;border-radius:8px;background:var(--btn-bg)"></span></div></div>
+<strong style="font-weight:600">Panneau · 220 ms</strong><span class="faint">Glisse depuis la droite, ease-out (.2, .8, .2, 1).</span>
+</div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div class="demo-stage" style="display:flex;flex-direction:column;gap:8px;padding:16px">
+<div class="{{kanCls}}" style="height:48px;border-radius:10px;background:var(--surface);border:1px solid var(--ink);display:flex;align-items:center;gap:8px;padding:0 12px"><span class="badge st-payee"><span class="dot"></span>Payée</span><span style="font-size:13px;font-weight:600">MBZ-2196</span></div>
+<div style="height:48px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 12px"><span class="badge st-payee"><span class="dot"></span>Payée</span><span style="font-size:13px" class="muted">MBZ-9042</span></div>
+<div style="height:48px;border-radius:10px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 12px"><span class="badge st-payee"><span class="dot"></span>Payée</span><span style="font-size:13px" class="muted">MBZ-5580</span></div>
+</div>
+<strong style="font-weight:600">Kanban · 220 ms</strong><span class="faint">La carte déposée prend sa place, les autres glissent.</span>
+</div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div class="demo-stage" style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;background:var(--surface)"><span class="ov">Chiffre d’affaires</span><span class="disp" style="font-size:36px;line-height:44px">{{counter}}</span><span class="faint">FCFA</span></div>
+<strong style="font-weight:600">Compteur · 700 ms</strong><span class="faint">Les KPI défilent jusqu’à leur valeur au changement de période.</span>
+</div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<div class="demo-stage" style="display:flex;align-items:center;padding:16px"><div class="{{flashCls}}" style="width:100%;border-radius:12px;border:1px solid var(--line);padding:14px;display:flex;justify-content:space-between;align-items:center"><span style="font-weight:600;font-size:13px">MBZ-4821</span><span class="badge badge-verif"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Contact vérifié</span></div></div>
+<strong style="font-weight:600">Confirmation · 900 ms</strong><span class="faint">Bref surlignage acide sur l’élément modifié.</span>
+</div>
+</div>
+<div class="card" style="padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+<div style="padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px"><span class="ov">Rapide</span><strong class="disp" style="font-size:22px">150 ms</strong><span class="faint">Survol, pression, focus</span></div>
+<div style="padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px"><span class="ov">Standard</span><strong class="disp" style="font-size:22px">180 ms</strong><span class="faint">Segments, pastilles, densité</span></div>
+<div style="padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:4px"><span class="ov">Ample</span><strong class="disp" style="font-size:22px">220 ms</strong><span class="faint">Panneaux, Kanban, toasts</span></div>
+<div style="padding:20px;display:flex;flex-direction:column;gap:4px"><span class="ov">Mouvement réduit</span><strong class="disp" style="font-size:22px">Fondu</strong><span class="faint">150 ms, aucun déplacement</span></div>
+</div>
+</section>
+
+<!-- 05 COMPOSANTS -->
+<section style="display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px"><span class="ov">05 — Composants</span><h2 class="h2">Composants</h2></div>
+
+<div style="display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px">
+
+<!-- Boutons -->
+<div class="card" style="grid-column:span 7;padding:24px;display:flex;flex-direction:column;gap:20px">
+<h3 class="h3">Boutons</h3>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<button type="button" class="btn btn-primary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Valider le paiement</button>
+<button type="button" class="btn btn-secondary"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copier le message</button>
+<button type="button" class="btn btn-ghost">Libérer la paire</button>
+<button type="button" class="btn btn-danger">Confirmer l’annulation</button>
+<button type="button" class="btn btn-secondary btn-icon" aria-label="Plus d’actions"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+<button type="button" class="btn btn-primary btn-lg">48 · mobile</button>
+<button type="button" class="btn btn-primary">40 · défaut</button>
+<button type="button" class="btn btn-primary btn-sm">32 · dense</button>
+<button type="button" class="btn btn-primary" disabled="disabled">Désactivé</button>
+<button type="button" class="btn btn-primary" style="gap:10px"><span style="width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin 700ms linear infinite"></span>Validation…</button>
+</div>
+<p style="margin:0" class="faint">Une seule action principale encre par vue. Un élément interdit au rôle est masqué, jamais grisé ; « Désactivé » sert seulement quand une condition manque (ex. produit sans photo).</p>
+</div>
+
+<!-- Statuts -->
+<div class="card" style="grid-column:span 5;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h3 class="h3">Statuts de commande</h3>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span class="badge st-attente"><span class="dot"></span>En attente de paiement</span>
+<span class="badge st-payee"><span class="dot"></span>Payée</span>
+<span class="badge st-livreur"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>Remise au livreur</span>
+<span class="badge st-livree"><span class="dot"></span>Livrée</span>
+<span class="badge st-interrompue">Interrompue</span>
+<span class="badge st-annulee"><span class="dot"></span>Annulée</span>
+<span class="badge st-echange"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg>Échange</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="ov">Précommande, en plus</span><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="badge st-fournisseur"><span class="dot"></span>Commandée chez le fournisseur</span><span class="badge st-arrivee"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7.5 9-4.5 9 4.5v9L12 21l-9-4.5z"></path><path d="m3 7.5 9 4.5 9-4.5M12 12v9"></path></svg>Arrivée en boutique</span></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="ov">Badges sur une commande en attente</span><div style="display:flex;flex-wrap:wrap;gap:8px"><span class="badge badge-verif"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg>Contact vérifié</span><span class="badge st-livreur">Précommande</span><span class="badge st-attente" style="background:transparent;border-color:var(--signal)">Livreur &gt; 3 j</span></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span class="ov">Minuteur de réservation</span><div style="display:flex;gap:8px"><span class="timer"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>6 h 42</span><span class="timer timer-urgent"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>0 h 38</span><span class="timer timer-exp">Expirée 09:20</span></div><span class="faint" style="font-size:12px">Orange sous 1 h restante. Seuil réglable dans Paramètres › Règles.</span></div>
+</div>
+
+<!-- Frise -->
+<div class="card" style="grid-column:span 12;padding:24px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 class="h3">Frise de statut</h3><span class="faint">Seules les transitions autorisées sont proposées à la suite.</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 1.2fr;gap:0;align-items:start">
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center"><span class="step-n done"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg></span><span style="flex:1;height:2px;background:var(--ink)"></span></div><div style="display:flex;flex-direction:column"><strong style="font-weight:600;font-size:13px">En attente de paiement</strong><span class="faint" style="font-size:12px">Sam. 09:14 · client</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center"><span class="step-n done"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg></span><span style="flex:1;height:2px;background:var(--ink)"></span></div><div style="display:flex;flex-direction:column"><strong style="font-weight:600;font-size:13px">Payée</strong><span class="faint" style="font-size:12px">Sam. 11:02 · Ruth A.</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center"><span class="step-n cur">3</span><span style="flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line-2) 0 6px,transparent 6px 10px)"></span></div><div style="display:flex;flex-direction:column"><strong style="font-weight:600;font-size:13px">Remise au livreur</strong><span class="faint" style="font-size:12px">Étape actuelle</span></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center"><span class="step-n">4</span><span style="flex:1"></span></div><div style="display:flex;flex-direction:column"><strong style="font-weight:600;font-size:13px" class="muted">Livrée</strong><span class="faint" style="font-size:12px">Personnel ou client</span></div></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding-left:24px;border-left:1px solid var(--line)"><span class="ov">Sorties possibles</span><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="badge st-interrompue">Interrompue · avant paiement</span><span class="badge st-annulee"><span class="dot"></span>Annulée · après paiement</span><span class="badge st-echange">Échange</span></div></div>
+</div>
+</div>
+
+<!-- Segments + pastilles -->
+<div class="card" style="grid-column:span 6;padding:24px;display:flex;flex-direction:column;gap:20px">
+<h3 class="h3">Contrôles segmentés &amp; pastilles de filtre</h3>
+<div class="seg" role="group" aria-label="Période" style="align-self:flex-start">
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="4"><button type="button" class="{{p.cls}}" onClick="{{p.pick}}">{{p.label}}</button></sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{pills}}" as="p" hint-placeholder-count="5"><button type="button" class="{{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}">{{p.label}}<span class="n">{{p.n}}</span></button></sc-for>
+<button type="button" class="pill" style="border-style:dashed;color:var(--ink-2)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Filtre</button>
+</div>
+<p style="margin:0" class="faint">Pastille active = encre pleine. Le compteur suit la recherche en cours.</p>
+</div>
+
+<!-- Champs -->
+<div class="card" style="grid-column:span 6;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-content:start">
+<h3 class="h3" style="grid-column:span 2">Champs</h3>
+<div><label class="lbl" for="ds-num">Numéro WhatsApp</label><input id="ds-num" class="input" value="+229 01 96 12 34 56"><span class="hint">Format international, vérifié à la réception du message.</span></div>
+<div><label class="lbl" for="ds-amt">Montant remboursé</label><div style="position:relative"><input id="ds-amt" class="input" value="126 200" style="padding-right:64px;font-weight:600"><span class="faint" style="position:absolute;right:14px;top:12px;font-size:13px">FCFA</span></div><span class="hint">De 0 à 126 200 FCFA (total payé).</span></div>
+<div><label class="lbl" for="ds-err">Prix d’achat</label><input id="ds-err" class="input err" value="" placeholder="Ex. 38 000" aria-invalid="true" aria-describedby="ds-err-t"><span id="ds-err-t" class="err-t">Obligatoire pour calculer la marge.</span></div>
+<div><label class="lbl" for="ds-search">Recherche</label><div style="position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;left:12px;top:12px;color:var(--ink-3)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="ds-search" class="input" placeholder="Référence, numéro, produit…" style="padding-left:40px;padding-right:56px"><span class="kbd" style="position:absolute;right:12px;top:12px">⌘K</span></div></div>
+</div>
+
+<!-- KPI -->
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="ov">Chiffre d’affaires</span><span class="badge" style="background:var(--acid);color:#111111;height:22px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>+12 %</span></div>
+<div style="display:flex;align-items:baseline;gap:8px"><span class="disp" style="font-size:34px;line-height:40px">1 245 000</span><span class="faint">FCFA</span></div>
+<svg viewBox="0 0 280 48" width="100%" height="48" role="img" aria-label="Tendance du chiffre d’affaires sur 7 jours, en hausse"><polyline points="0,38 46,34 93,40 140,26 186,30 233,16 280,10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline><circle cx="280" cy="10" r="3.5" fill="#D4FF3A" stroke="currentColor" stroke-width="1.5"></circle></svg>
+<span class="faint" style="font-size:12px">vs 1 112 000 FCFA les 7 jours précédents</span>
+</div>
+
+<!-- Toast -->
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h3 class="h3">Toast avec « Annuler »</h3>
+<div style="min-height:48px"><sc-if value="{{toastShown}}" hint-placeholder-val="{{true}}"><div class="toast"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--toast-accent)"><path d="m5 12.5 4.5 4.5L19 7"></path></svg><span style="flex:1">Paire libérée · Dunk Low EU 42</span><button type="button" class="undo" onClick="{{hideToast}}">Annuler</button></div></sc-if></div>
+<button type="button" class="btn btn-secondary btn-sm" style="align-self:flex-start" onClick="{{showToast}}">Afficher à nouveau</button>
+<p style="margin:0" class="faint">6 s à l’écran. « Annuler » sur toute action réversible ; les actions définitives passent par une confirmation.</p>
+</div>
+
+<!-- Fil d'activité -->
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:14px">
+<h3 class="h3">Fil d’activité</h3>
+<div style="display:flex;gap:12px"><span class="feed-dot acid"></span><div style="display:flex;flex-direction:column"><span><strong style="font-weight:600">Ruth A.</strong> a validé le paiement de MBZ-2196</span><span class="faint" style="font-size:12px">14:21 · Chargé du flow</span></div></div>
+<div style="display:flex;gap:12px"><span class="feed-dot sig"></span><div style="display:flex;flex-direction:column"><span>Stock bas · Samba OG EU 38 (1 paire)</span><span class="faint" style="font-size:12px">13:58 · Système</span></div></div>
+<div style="display:flex;gap:12px"><span class="feed-dot"></span><div style="display:flex;flex-direction:column"><span><strong style="font-weight:600">Fifamè D.</strong> a validé MBZ-4821</span><span class="faint" style="font-size:12px">09:14 · Client</span></div></div>
+</div>
+
+<!-- Matrice pointures -->
+<div class="card" style="grid-column:span 7;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 class="h3">Matrice pointures × quantités</h3><div style="display:flex;gap:12px;align-items:center;font-size:12px" class="faint"><span style="display:flex;gap:6px;align-items:center"><span class="cell hout" style="width:16px;height:16px"></span>Rupture</span><span style="display:flex;gap:6px;align-items:center"><span class="cell hlow" style="width:16px;height:16px"></span>≤ 2</span><span style="display:flex;gap:6px;align-items:center"><span class="cell h3c" style="width:16px;height:16px"></span>Fort</span></div></div>
+<div style="display:grid;grid-template-columns:150px repeat(8,minmax(0,1fr));gap:6px;align-items:center">
+<span></span><span class="faint r" style="text-align:center;font-size:12px">38</span><span class="faint" style="text-align:center;font-size:12px">39</span><span class="faint" style="text-align:center;font-size:12px">40</span><span class="faint" style="text-align:center;font-size:12px">41</span><span class="faint" style="text-align:center;font-size:12px">42</span><span class="faint" style="text-align:center;font-size:12px">43</span><span class="faint" style="text-align:center;font-size:12px">44</span><span class="faint" style="text-align:center;font-size:12px">45</span>
+<span style="font-weight:500;font-size:13px">Nike Dunk Low Panda</span><span class="cell hout">0</span><span class="cell hlow">2</span><span class="cell h2c">4</span><span class="cell h3c">6</span><span class="cell h2c">5</span><span class="cell h1">3</span><span class="cell hlow">1</span><span class="cell h0">—</span>
+<span style="font-weight:500;font-size:13px">Adidas Campus 00s</span><span class="cell hlow">1</span><span class="cell h1">3</span><span class="cell h1">3</span><span class="cell h2c">4</span><span class="cell hout">0</span><span class="cell hlow">2</span><span class="cell h0">—</span><span class="cell h0">—</span>
+<span style="font-weight:500;font-size:13px">New Balance 550</span><span class="cell h0">—</span><span class="cell hlow">2</span><span class="cell h1">3</span><span class="cell h3c">7</span><span class="cell h3c">6</span><span class="cell h2c">4</span><span class="cell h1">3</span><span class="cell hlow">1</span>
+<span style="font-weight:500;font-size:13px">Saisie</span><input class="input" aria-label="Quantité EU 38" value="0" style="height:40px;padding:0;text-align:center;font-weight:600"><input class="input" aria-label="Quantité EU 39" value="2" style="height:40px;padding:0;text-align:center;font-weight:600"><input class="input" aria-label="Quantité EU 40" value="4" style="height:40px;padding:0;text-align:center;font-weight:600;border-color:var(--ink);box-shadow:0 0 0 3px var(--acid)"><input class="input" aria-label="Quantité EU 41" value="6" style="height:40px;padding:0;text-align:center;font-weight:600"><input class="input" aria-label="Quantité EU 42" value="5" style="height:40px;padding:0;text-align:center;font-weight:600"><input class="input" aria-label="Quantité EU 43" value="3" style="height:40px;padding:0;text-align:center;font-weight:600"><input class="input" aria-label="Quantité EU 44" value="1" style="height:40px;padding:0;text-align:center;font-weight:600"><input class="input" aria-label="Quantité EU 45" value="" placeholder="—" style="height:40px;padding:0;text-align:center;font-weight:600"></div>
+<p style="margin:0" class="faint">Lecture : carte de chaleur (stock disponible = stock − réservations valides − vendues). Édition : même grille en champs, tabulation de gauche à droite.</p>
+</div>
+
+<!-- Palette ⌘K -->
+<div class="card" style="grid-column:span 5;padding:24px;display:flex;flex-direction:column;gap:16px;background:var(--sunken)">
+<h3 class="h3">Palette de commandes</h3>
+<div style="background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden">
+<div style="display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;border-bottom:1px solid var(--line)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--ink-3)"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="flex:1">97 12<span style="display:inline-block;width:1px;height:18px;background:var(--ink);vertical-align:middle;margin-left:1px"></span></span><span class="kbd">Échap</span></div>
+<div style="padding:8px">
+<div class="ov" style="padding:8px 8px 4px;font-size:10px">Commandes</div>
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px;height:40px;border-radius:10px;background:var(--acid-tint)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg><strong style="font-weight:600;font-size:13px">MBZ-4821</strong><span class="faint" style="font-size:13px">Fifamè Dossou · +229 01 97 12…</span><span class="badge st-attente" style="margin-left:auto;height:20px;font-size:11px">En attente</span></div>
+<div class="ov" style="padding:12px 8px 4px;font-size:10px">Aller à</div>
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px;height:36px;border-radius:10px;font-size:13px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17v-6M10 17V6M15 17v-4M20 17V9"></path></svg>Rapports<span class="kbd" style="margin-left:auto">G R</span></div>
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px;height:36px;border-radius:10px;font-size:13px"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>Paramètres<span class="kbd" style="margin-left:auto">G P</span></div>
+</div>
+</div>
+</div>
+
+<!-- Tableau de données -->
+<div class="card" style="grid-column:span 12;padding:24px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+<h3 class="h3">Tableau de données</h3>
+<div style="display:flex;gap:12px;align-items:center"><span class="faint" style="font-size:13px">Densité</span><div class="seg" role="group" aria-label="Densité"><button type="button" class="{{densConfort}}" onClick="{{setConfort}}">Confort</button><button type="button" class="{{densCompact}}" onClick="{{setCompact}}">Compacte</button></div></div>
+</div>
+<div style="position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden">
+<div style="overflow-x:auto">
+<table class="{{tblCls}}" style="min-width:1400px">
+<thead><tr><th class="fix" style="width:220px"><span style="display:flex;align-items:center;gap:12px"><input type="checkbox" aria-label="Tout sélectionner" checked="{{allSel}}" onChange="{{toggleAll}}">Produit</span></th><th>Marque</th><th>Catégorie</th><th>Visibilité</th><th class="r">Stock</th><th class="r">Prix de vente</th><th class="r">Prix de revient</th><th class="r">Marge</th><th>Pointures en rupture</th><th>Modifié</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="row" hint-placeholder-count="4">
+<tr class="{{row.cls}}">
+<td class="fix"><span style="display:flex;align-items:center;gap:12px"><input type="checkbox" aria-label="Sélectionner {{row.name}}" checked="{{row.checked}}" onChange="{{row.toggle}}"><span style="width:32px;height:32px;border-radius:8px;background:var(--sunken);display:flex;align-items:center;justify-content:center;color:var(--ink-3)"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c0-2 .5-6 1.5-8l3 1 2.5 3 5 1.5c2.5.7 5 1.8 6 3.5v2H4a1 1 0 0 1-1-1z"></path><path d="M3 17.5h19"></path></svg></span><strong style="font-weight:600">{{row.name}}</strong></span></td>
+<td>{{row.brand}}</td><td class="muted">{{row.cat}}</td><td><span class="{{row.visCls}}">{{row.vis}}</span></td><td class="r">{{row.stock}}</td><td class="r">{{row.price}}</td><td class="r muted">{{row.cost}}</td><td class="r" style="font-weight:600">{{row.margin}}</td><td class="muted">{{row.out}}</td><td class="faint">{{row.mod}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{true}}">
+<div style="position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:48px;padding:0 8px 0 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow);animation:toastIn 200ms ease-out both">
+<strong style="font-weight:600;font-size:13px;margin-right:8px">{{selLabel}}</strong>
+<button type="button" class="btn btn-sm" style="background:transparent;color:inherit;border-color:rgba(127,127,127,.4)">Masquer</button>
+<button type="button" class="btn btn-sm" style="background:transparent;color:inherit;border-color:rgba(127,127,127,.4)">Exporter</button>
+<button type="button" class="btn btn-sm btn-acid">Modifier le prix</button>
+</div>
+</sc-if>
+</div>
+<p style="margin:0" class="faint">Colonne Produit figée au défilement horizontal · sélection multiple → barre d’actions groupées flottante · 52 px en confort, 36 px en compact.</p>
+</div>
+
+<!-- Assistant en étapes -->
+<div class="card" style="grid-column:span 7;padding:24px;display:flex;flex-direction:column;gap:20px">
+<h3 class="h3">Assistant en étapes · import initial</h3>
+<div style="display:flex;align-items:center;gap:12px">
+<span style="display:flex;align-items:center;gap:8px"><span class="step-n done"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg></span><span style="font-size:13px">Fichier</span></span><span style="flex:1;height:1px;background:var(--ink)"></span>
+<span style="display:flex;align-items:center;gap:8px"><span class="step-n done"><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"></path></svg></span><span style="font-size:13px">Colonnes</span></span><span style="flex:1;height:1px;background:var(--ink)"></span>
+<span style="display:flex;align-items:center;gap:8px"><span class="step-n cur">3</span><strong style="font-size:13px;font-weight:600">Erreurs</strong></span><span style="flex:1;height:1px;background:var(--line-2)"></span>
+<span style="display:flex;align-items:center;gap:8px"><span class="step-n">4</span><span style="font-size:13px" class="muted">Doublons</span></span><span style="flex:1;height:1px;background:var(--line-2)"></span>
+<span style="display:flex;align-items:center;gap:8px"><span class="step-n">5</span><span style="font-size:13px" class="muted">Confirmation</span></span>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--line)"><span class="faint">3 lignes à corriger avant de continuer</span><div style="display:flex;gap:8px"><button type="button" class="btn btn-ghost">Retour</button><button type="button" class="btn btn-primary" disabled="disabled">Continuer</button></div></div>
+</div>
+
+<!-- Panneau latéral -->
+<div class="card" style="grid-column:span 5;padding:24px;display:flex;flex-direction:column;gap:16px;background:var(--sunken)">
+<h3 class="h3">Panneau latéral</h3>
+<div style="display:flex;gap:12px;height:160px">
+<div style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="skel" style="height:36px"></span><span class="skel" style="height:36px"></span><span class="skel" style="height:36px"></span></div>
+<div style="width:200px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:13px">Édition rapide</strong><svg class="i i-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></div><span class="skel" style="height:10px;width:70%"></span><span class="skel" style="height:10px;width:50%"></span><span style="margin-top:auto;height:32px;border-radius:10px;background:var(--btn-bg)"></span></div>
+</div>
+<p style="margin:0" class="faint">480 px, opaque, sans voile. La liste reste lisible et cliquable à gauche.</p>
+</div>
+
+<!-- États -->
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center">
+<span class="ov" style="align-self:flex-start">État vide</span>
+<div style="position:relative;width:96px;height:96px;margin-top:8px"><svg viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true" style="color:var(--line-2)"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg><svg viewBox="0 0 24 24" width="28" height="28" fill="#D4FF3A" stroke="#111111" stroke-width=".9" aria-hidden="true" style="position:absolute;right:-4px;top:4px"><path d="M12 1c.6 6.4 4.6 10.4 11 11-6.4.6-10.4 4.6-11 11-.6-6.4-4.6-10.4-11-11C7.4 11.4 11.4 7.4 12 1z"></path></svg></div>
+<strong style="font-weight:600;font-size:16px">Rien à traiter</strong>
+<span class="muted" style="max-width:260px">Toutes les commandes en attente ont été traitées. Les nouvelles apparaîtront ici.</span>
+</div>
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:14px">
+<span class="ov">Chargement</span>
+<span class="skel" style="height:12px;width:40%"></span>
+<span class="skel" style="height:36px;width:70%"></span>
+<span class="skel" style="height:48px"></span>
+<div style="display:flex;gap:8px"><span class="skel" style="height:56px;flex:1"></span><span class="skel" style="height:56px;flex:1"></span></div>
+<span class="faint" style="font-size:12px">Squelettes à la forme exacte du contenu — pas de spinner pleine page.</span>
+</div>
+<div class="card" style="grid-column:span 4;padding:24px;display:flex;flex-direction:column;gap:14px">
+<span class="ov">Erreur</span>
+<div style="display:flex;gap:12px;padding:14px;border-radius:12px;background:var(--danger-tint);color:var(--ink)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--danger)"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17.5v.01"></path></svg><div style="display:flex;flex-direction:column;gap:4px"><strong style="font-weight:600">Chargement impossible</strong><span class="muted" style="font-size:13px">La base se réveille parfois après une pause. Vos données ne sont pas perdues.</span></div></div>
+<button type="button" class="btn btn-secondary" style="align-self:flex-start"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>Réessayer</button>
+</div>
+
+<!-- Navigation -->
+<div class="card" style="grid-column:span 5;padding:24px;display:flex;flex-direction:column;gap:12px">
+<h3 class="h3">Navigation · barre latérale</h3>
+<div style="display:flex;flex-direction:column;gap:2px;width:248px">
+<span class="ov" style="padding:8px 12px 4px;font-size:10px">Activité</span>
+<a class="nav-item" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"></rect><rect x="13" y="3" width="8" height="6" rx="2"></rect><rect x="13" y="11" width="8" height="10" rx="2"></rect><rect x="3" y="15" width="8" height="6" rx="2"></rect></svg>Tableau de bord</a>
+<a class="nav-item on" href="#" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg>Commandes<span class="nav-count">6</span></a>
+<a class="nav-item" href="#"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18"></path><path d="M12 13v3l2 1"></path></svg>Précommandes</a>
+</div>
+<p style="margin:0" class="faint">Actif = encre pleine, icône acide. Le compteur orange n’apparaît que s’il y a de l’urgent.</p>
+</div>
+<div class="card" style="grid-column:span 7;padding:24px;display:flex;gap:32px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:12px;flex:1">
+<h3 class="h3">Navigation · mobile</h3>
+<p style="margin:0" class="faint">Barre d’onglets basse, identique partout : Accueil, Commandes, Stock, Plus. Le bouton flottant change selon la page (nouvelle vente sur l’accueil, recherche sur les commandes). Safe area iOS respectée sous la barre.</p>
+</div>
+<div style="width:390px;border:1px solid var(--line);border-radius:20px 20px 0 0;overflow:hidden;background:var(--bg);position:relative;height:150px">
+<button type="button" aria-label="Nouvelle vente hors plateforme" style="position:absolute;right:16px;top:8px;width:56px;height:56px;border-radius:18px;border:0;background:var(--acid);color:#111111;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><path d="M12 5v14M5 12h14"></path></svg></button>
+<nav style="position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 8px 26px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))" aria-label="Navigation principale">
+<a href="#" aria-current="page" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);text-decoration:none;font-size:11px;font-weight:600"><span style="width:48px;height:28px;border-radius:999px;background:var(--nav-on-bg);color:var(--nav-on-icon);display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg></span>Accueil</a>
+<a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500;position:relative"><span style="width:48px;height:28px;display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>Commandes<span style="position:absolute;top:0;left:54%;min-width:18px;height:18px;border-radius:999px;background:var(--signal);color:#111111;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px">6</span></a>
+<a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500"><span style="width:48px;height:28px;display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"></path><path d="m3 12 9 5 9-5"></path><path d="m3 16.5 9 5 9-5"></path></svg></span>Stock</a>
+<a href="#" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500"><span style="width:48px;height:28px;display:flex;align-items:center;justify-content:center"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>Plus</a>
+</nav>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer style="display:flex;justify-content:space-between;padding-top:24px;border-top:1px solid var(--line)" class="faint"><span>Inter · Unbounded · Montserrat — Google Fonts</span><span>Logo : emplacement provisoire, à remplacer par le logo réduit officiel</span></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Papier","Encre"],"default":"Papier"},"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null, period: '7j', pills: { attente: true, verif: false, pre: false, payees: false, livreur: false }, density: 'confort', sel: { a: true, b: false, c: true, d: false }, replay: 0, toast: true, counter: 1245000 };
+  }
+  componentWillUnmount() { if (this._raf) cancelAnimationFrame(this._raf); }
+  fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  runCounter() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    const target = 1245000;
+    if (reduce) { this.setState({ counter: target }); return; }
+    const t0 = performance.now();
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / 700);
+      const e = 1 - Math.pow(1 - p, 3);
+      this.setState({ counter: target * e });
+      if (p < 1) this._raf = requestAnimationFrame(step);
+    };
+    this._raf = requestAnimationFrame(step);
+  }
+  renderVals() {
+    const s = this.state;
+    const theme = s.theme || (this.props.theme === 'Encre' ? 'ink' : 'paper');
+    const periods = [['jour', 'Aujourd’hui'], ['7j', '7 jours'], ['30j', '30 jours'], ['perso', 'Personnalisée']].map(([id, label]) => ({ label, cls: s.period === id ? 'on' : '', pick: () => this.setState({ period: id }) }));
+    const pillDefs = [['attente', 'En attente', 4], ['verif', 'Contact à vérifier', 2], ['payees', 'Payées', 3], ['pre', 'Précommande', 1], ['livreur', 'Livreur > 3 j', 1]];
+    const pills = pillDefs.map(([id, label, n]) => ({ label, n, on: !!s.pills[id], cls: s.pills[id] ? 'pill on' : 'pill', pick: () => this.setState({ pills: { ...s.pills, [id]: !s.pills[id] } }) }));
+    const rowDefs = [
+      ['a', 'Dunk Low Panda', 'Nike', 'Street', 'Visible', 26, '65 000', '42 500', '22 500', 'EU 38'],
+      ['b', 'Campus 00s Grey', 'Adidas', 'Street', 'Visible', 15, '68 000', '45 500', '22 500', 'EU 42'],
+      ['c', '550 White Green', 'New Balance', 'Classique', 'Masqué', 26, '72 000', '49 000', '23 000', '—'],
+      ['d', 'Chuck 70 Hi', 'Converse', 'Classique', 'Sans photo', 9, '45 000', '29 500', '15 500', 'EU 40, 41']
+    ];
+    const rows = rowDefs.map(([id, name, brand, cat, vis, stock, price, cost, margin, out]) => ({
+      name, brand, cat, vis, stock, price: price + ' FCFA', cost: cost + ' FCFA', margin: margin + ' FCFA', out, mod: 'Aujourd’hui',
+      visCls: vis === 'Visible' ? 'badge st-payee' : (vis === 'Masqué' ? 'badge st-livreur' : 'badge st-attente'),
+      checked: !!s.sel[id], cls: s.sel[id] ? 'sel' : '',
+      toggle: () => this.setState({ sel: { ...s.sel, [id]: !s.sel[id] } })
+    }));
+    const selCount = Object.values(s.sel).filter(Boolean).length;
+    const allSel = selCount === rowDefs.length;
+    return {
+      themeClass: 'root t-' + theme,
+      segPaper: theme === 'paper' ? 'on' : '', segInk: theme === 'ink' ? 'on' : '',
+      setPaper: () => this.setState({ theme: 'paper' }), setInk: () => this.setState({ theme: 'ink' }),
+      periods, pills, rows,
+      tblCls: s.density === 'compact' ? 'tbl compact' : 'tbl',
+      densConfort: s.density === 'confort' ? 'on' : '', densCompact: s.density === 'compact' ? 'on' : '',
+      setConfort: () => this.setState({ density: 'confort' }), setCompact: () => this.setState({ density: 'compact' }),
+      hasSel: selCount > 0, selLabel: selCount + (selCount > 1 ? ' produits sélectionnés' : ' produit sélectionné'),
+      allSel, toggleAll: () => { const v = !allSel; this.setState({ sel: { a: v, b: v, c: v, d: v } }); },
+      slideCls: s.replay % 2 ? 'slideA' : 'slideB', flashCls: s.replay % 2 ? 'flashA' : 'flashB', kanCls: s.replay % 2 ? 'kanA' : 'kanB',
+      counter: this.fmt(s.counter),
+      replay: () => { this.setState({ replay: s.replay + 1, toast: true }); this.runCounter(); },
+      toastShown: s.toast, hideToast: () => this.setState({ toast: false }), showToast: () => this.setState({ toast: true })
+    };
+  }
+}
+</script>
+</body>
+</html>
