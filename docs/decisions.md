@@ -4,7 +4,8 @@ Ce fichier complète `cahier-des-charges.md` (CdC v2 du 17 nov. 2026).
 **En cas de conflit, ce fichier prévaut.** Sources : réunion du 22 nov. 2026 (Wesley, Andy ATOHOUN)
 et revue de la maquette ATELIER (20 → 22 nov. 2026).
 
-Chaque décision indique l'écran de maquette qui la montre (`docs/design/…`).
+Chaque décision indique l'écran de maquette du back-office qui la montre (`docs/design/back-office/…`).
+Le site client suit la maquette « Torn » V2 (`docs/design/client/`).
 
 ---
 
@@ -14,8 +15,9 @@ Chaque décision indique l'écran de maquette qui la montre (`docs/design/…`).
   règle à la main, en conversation WhatsApp avec le client. Le back-office n'a ni section ni paramètre
   « zones ».
 - Les frais de livraison restent hors du chiffre d'affaires et du bénéfice (CdC §2).
-- ⚠️ Le formulaire de commande client du CdC (§4.2) demandait une « zone de livraison » : voir les
-  points ouverts.
+- **Formulaire de commande client : pas de champ « zone de livraison »** (décision de Wesley, 22 nov.).
+  Le client saisit prénom, nom et numéro WhatsApp ; tout ce qui concerne la livraison se règle avec le
+  personnel sur WhatsApp. La maquette client est à jour (`docs/design/client/…/V2Commande`, `D2Commande`).
 
 ## 2. Produits et pointures
 
@@ -130,12 +132,219 @@ Chaque décision indique l'écran de maquette qui la montre (`docs/design/…`).
 - Thème clair (« papier ») et sombre (« Encre »). Palette de la maquette conservée **pour l'instant** :
   Andy a des réserves sur les couleurs, un ajustement reste possible plus tard.
 
+## 11. Site client (maquette « Torn » V2)
+
+Source : brief de mise à jour de la maquette (21 nov. 2026) et échanges avec Wesley.
+→ `docs/design/client/`
+
+- **Site purement web** : pas d'installation, pas de mode hors ligne, pas d'invitation « Installer l'app »
+  côté client.
+- **Palette V2.1 imposée** : primaire `#243734`, fond `#F5F5F5`, texte `#000000`, texte secondaire
+  `#5A5A5A`, menu mobile `#111827`, et les jetons dérivés de `docs/design/client/styles/`. Aucune autre
+  couleur côté client.
+- **Chaque coloris est un produit distinct** (ex. Samba OG blanche et Samba OG rose = deux fiches, deux
+  prix). Pas de sélecteur de couleur : un bloc « Autres coloris » renvoie vers les fiches sœurs.
+- **Une précommande et des paires en stock ne peuvent pas être dans la même commande.** Le panier
+  l'explique et propose « Commander d'abord la précommande » ou « Retirer ». Plusieurs modèles d'une
+  même campagne peuvent être commandés ensemble (3 paires max).
+- Bouton WhatsApp : fond primaire, pictogramme officiel en `#25D366`.
+
+### Site client : réalisation (30 nov.)
+
+Choix faits en codant, **par défaut** (à corriger ici si Wesley en décide autrement) :
+
+- **Adresses** (en français) : `/` accueil, `/catalogue` (filtres dans l'adresse : `categorie`, `marque`, `min`, `max`,
+  `pointure`, `dispo`, `tri`, `q`), `/produit/[slug]`, `/panier`, `/commande`, `/confirmation/[lien]`,
+  `/suivi` (lien perdu) et `/suivi/[lien]`.
+- **Catalogue en cache, réservations en direct** : le catalogue et les fiches sont mis en cache (étiquette
+  `catalog`, règle 9) ; les paires réservées se lisent à chaque affichage, une réservation expirée cesse donc de
+  compter dès son heure. Le paiement d'une commande (qui change `sold`) devra appeler `invalidateCatalog()`.
+- **Étiquettes des cartes** (une seule, par priorité) : *Épuisée* (rien de disponible, rien de réservé) >
+  *Réservée* (tout est réservé, peut se libérer) > *Plus que N* (N paires au total, N ≤ seuil de stock bas) >
+  *Nouveau* (produit ajouté depuis moins de 14 jours). Les produits épuisés restent visibles (« Masquer » reste
+  la décision du personnel). *Précommande* viendra avec les précommandes.
+- **Autres coloris** = fiches liées par la même fiche d'origine (duplication d'un produit depuis le back-office).
+- **Panier** : cookie `mbz-cart` (httpOnly, 1 an, seul le hash est en base), 3 paires au maximum, ajout verrouillé
+  (jamais plus de 3). Il ne réserve rien. Cookie `mbz-device` = identifiant d'appareil de la limite « 3 commandes
+  / 24 h ». L'adresse IP n'est jamais stockée en clair (empreinte).
+- **Numéro WhatsApp du client** : indicatif +229 fixe ; 10 chiffres commençant par `01` (nouvelle numérotation).
+  Un numéro à 8 chiffres est refusé avec un message, pas converti.
+- **Numéro WhatsApp de la boutique** : colonne `settings.shop_whatsapp_e164` (à saisir dans Paramètres, écran à
+  venir) ; à défaut la variable `SHOP_WHATSAPP_E164`. Sans numéro, les boutons WhatsApp sont masqués.
+- **Pied de page** : seuls les liens qui existent sont affichés. Instagram, TikTok, Guide des tailles, CGV et
+  Confidentialité n'y sont pas tant que leurs adresses ou pages n'existent pas (CGV : point ouvert).
+- **Suivi** : au-delà de « en attente de paiement », la maquette ne dessine rien ; la même frise (Commande
+  validée → Paiement → Remise au livreur → Livrée) est prolongée. « J'ai reçu ma commande » devient actif une fois
+  la commande remise au livreur (`delivered_by` reste vide). Une réservation expirée s'affiche « Interrompue » dès
+  son heure, sans attendre le cron ; « Recommencer les mêmes paires » les remet dans le panier si elles sont libres.
+### Commandes, back-office : réalisation (1er déc.)
+
+Écran `/admin/orders` (liste + détail ; sur mobile, la liste puis le détail en plein écran). Choix par défaut :
+
+- **Paiement validé** : en une transaction, les paires deviennent vendues (`sold` + 1, `order_items` → vendue),
+  le journal reçoit une écriture « vente » (chiffre d'affaires = total payé ; bénéfice = total − prix de revient)
+  et le catalogue public est invalidé. Aucune double comptabilisation : un second clic est refusé.
+- **Paiement tardif** : si la réservation a expiré (même avant que le cron l'ait enregistrée « Interrompue »), le
+  paiement n'est accepté que si les paires sont **encore libres** ; sinon il est refusé et il faut rembourser ou
+  proposer un échange. Une libération faite à la main ne se « paie » pas : le client doit recommander.
+- **Libérer une paire** : une paire d'une commande en attente retourne en stock ; les montants de la commande sont
+  recalculés. La dernière paire libérée interrompt la commande (motif « manuel »).
+- **Annulation après paiement** (statuts Payée, Remise au livreur, Livrée) : motif (client, échange impossible,
+  autre + précision), montant remboursé de 0 au total payé, paires récupérées une par une. Écriture « remboursement »
+  datée d'aujourd'hui : chiffre d'affaires − remboursement ; bénéfice − remboursement + prix de revient des paires
+  récupérées (qui retournent en stock). Les rapports déjà envoyés ne changent pas.
+- **« Contact vérifié »** : badge activable/désactivable sur une commande en attente, avec l'auteur ; le numéro se
+  corrige depuis la fiche client (l'ancien reste dans l'historique).
+- **Droits** : traiter une commande = `orders.process` (Administrateur et Chargé du flow), annuler = `orders.cancel` ;
+  prix de revient, marge et bénéfice ne sont affichés qu'à l'Administrateur.
+- **Message de réponse** : le texte des moyens de paiement vient de Paramètres > Boutique ; tant qu'il est vide, le
+  message porte la mention « [à compléter dans Paramètres] ».
+
+### Kanban, précommande, Paramètres, notifications (1er déc.)
+
+- **Vue Kanban** (écran Commandes, bascule Liste / Kanban, à partir de 900 px : la maquette mobile n'en a pas) : colonnes
+  En attente · Payées · Précommande en cours · Remise au livreur · Livrées. Les commandes interrompues ou annulées n'y
+  figurent pas (elles restent dans la liste, filtre « Clôturées »). Une précommande **payée** est dans « Précommande en
+  cours » tant qu'elle n'est pas remise au livreur. Un clic sur une carte ouvre la commande dans la vue Liste.
+- **Badge et filtre « Précommande »** : une commande est une précommande si l'une de ses paires vient d'un quota. Le
+  filtre garde celles qui ne sont ni livrées, ni annulées, ni interrompues.
+- **Paramètres** (Administrateur, droit `settings.manage`) : sections **Boutique** (numéro WhatsApp, moyens de paiement) et
+  **Règles de réservation** (durée, paires par numéro, commandes par appareil / 24 h, expirations avant signalement,
+  seuil de stock bas). Équipe, numéros bloqués, mots interdits et e-mail du rapport viendront avec leurs fonctions.
+  Le texte des moyens de paiement est repris tel quel dans le message de réponse WhatsApp. Le journal d'audit garde
+  qu'il a changé, jamais son contenu (il peut contenir un numéro de compte). Le minuteur « orange sous 1 h », le délai
+  de grâce de précommande et le nombre de paires par commande (3) de la maquette ne sont pas des réglages : ce sont
+  des constantes du code.
+- **Notifications de nouvelle commande** : Web Push (clés VAPID `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`,
+  à recopier dans Netlify), envoyées après la réponse au client (`after`) à l'Administrateur et au Chargé du flow ; un
+  échec d'envoi n'empêche jamais la commande. Contenu : référence, nombre de paires, montant, sans nom ni numéro (écran de
+  verrouillage). Activation depuis « Installer l'app et les notifications » ; un appareil qui change de compte est
+  rattaché au dernier connecté. Service worker minimal `public/sw.js` (notifications seulement, pas de cache hors
+  ligne). Nouvelle dépendance : `web-push`. Les alertes « stock bas » et « nouvel avis » et les préférences par type
+  de la maquette viendront avec leurs événements ; les notifications ne marchent que sur HTTPS (ou localhost) et, sur
+  iPhone, que si l'app est ajoutée à l'écran d'accueil.
+
+### Échange (1er déc.)
+
+Panneau « Échange… » du détail d'une commande payée (statuts Payée, Remise au livreur, Livrée ; droit `orders.exchange`,
+donc Administrateur et Chargé du flow). Choix par défaut, à corriger si besoin :
+
+- **Déroulé** : paire rendue (parmi les paires vendues) → modèle et pointure de la nouvelle paire (produits visibles,
+  stock disponible en direct) → récapitulatif avec l'écart de prix et les deux mouvements de stock. En une transaction :
+  l'ancienne paire passe « échangée » et retourne en stock, la nouvelle est vendue (ligne liée à l'ancienne), les deux
+  pointures sont verrouillées dans l'ordre des ids. Une paire issue d'un échange peut être échangée à son tour.
+- **Écart de prix** = prix actuel de la nouvelle paire − ce que le client avait payé pour l'ancienne. Positif : le client
+  règle l'écart sur WhatsApp ; négatif : à lui rembourser. Écriture « ajustement d'échange » au journal : chiffre
+  d'affaires + écart ; bénéfice + écart − (revient de la nouvelle − revient de l'ancienne). Aucune écriture si les deux
+  sont nuls.
+- **Total de la commande** : il suit l'échange (sous-total, remise et total bougent de l'écart), pour rester égal à ce
+  que le client a payé ; le plafond d'un remboursement ultérieur est donc le nouveau total. L'écran affiche « Total payé »
+  et « Dont écart d'échange ».
+- **Remise** : une remise accordée sur l'ancienne paire ne se reporte pas sur la nouvelle (pas de code promo livré pour
+  l'instant). À confirmer quand les codes promo seront codés.
+- **Pas de statut « Échange »** : le statut de la commande ne change pas (le schéma n'a pas cette valeur) ; la commande
+  porte un badge « Échange enregistré » et l'historique garde la ligne. La maquette dessine aussi une étape « Échange »
+  dans la frise : non reprise.
+- **Précommandes** : une paire de précommande ne s'échange pas ici (CdC §6.4 : au cas par cas, puis annulation).
+- **« Échange impossible → annuler »** ouvre le panneau d'annulation avec le motif « échange impossible ».
+- **Affichage** : le panneau s'ouvre en ligne dans le détail, comme celui d'annulation, et non en tiroir fixe comme sur la
+  maquette. Les deux panneaux sont à passer en tiroir ensemble si on veut coller à la maquette.
+- Côté client, la page de suivi ne montre plus la paire échangée.
+
+- **Pas encore faits côté client** : code promo dans le panier, précommandes, avis (note et indication de taille sur les
+  fiches), recherche plein écran, Guide des tailles, CGV, Confidentialité, 404 personnalisée, QR code de la
+  confirmation desktop.
+
+### Précommandes : fondations (1er déc.)
+
+Fait : règles pures (`src/lib/rules/preorder.ts`) et couche base de données (`src/db/queries/preorders.ts`), testées.
+Pas encore d'écran, de réservation de quota ni de paiement de paire en précommande.
+
+- **Phase d'une campagne** calculée à l'instant T, jamais stockée : brouillon · à venir · en cours · délai de grâce
+  (fin + 12 h, plus aucune nouvelle réservation) · terminée · clôturée. La clôture manuelle (`closed`) est définitive.
+- **Expiration d'une réservation de précommande** = la durée habituelle, sans jamais dépasser fin de campagne + 12 h.
+- **Quota restant** d'une pointure = quota − réservées (commandes en attente non expirées) − payées. Une réservation
+  expirée cesse de compter dès son heure, comme pour le stock (règle 4).
+- **Liste d'achat fournisseur** : uniquement les paires payées, une ligne par modèle, une colonne par pointure.
+- **Création** : toujours en brouillon (invisible côté client) ; publier ≠ créer ; publier puis clôturer, jamais de retour
+  en arrière. Les modèles sont des produits existants non archivés ; « Nouveau modèle pour cette précommande » (fiche
+  masquée, sans stock) viendra avec l'assistant en 5 étapes. Chaque création, publication et clôture va au journal d'audit.
+- **Arrivage** (maquette) : égal → les commandes passent « Arrivée en boutique » ; surplus → stock normal au prix du catalogue (décision du 2 déc.) ; manquant →
+  clients à contacter sur WhatsApp, puis échange ou annulation depuis la commande.
+
+Reste à faire : voir « Précommandes : réservation, paiement, arrivage, côté client » plus bas.
+
+### Précommandes : écran et statuts (2 déc.)
+
+- **Deux statuts de commande ajoutés** (migration 0007) : « Commandée chez le fournisseur » puis « Arrivée en boutique ».
+  Parcours d'une précommande : payée → commandée chez le fournisseur → arrivée en boutique → remise au livreur → livrée.
+  Pas de raccourci : une précommande payée ne peut pas être remise au livreur, une vente en stock n'a pas ces deux étapes.
+  Chaque passage garde son auteur et sa date (historique + colonnes `supplier_ordered_at`, `arrived_at`). La frise du
+  suivi client et celle du back-office passent de 4 à 6 étapes pour une précommande. L'annulation et le remboursement
+  restent possibles à tous ces statuts ; l'échange ne l'est pas pour une paire de précommande.
+- **Écran Précommandes** (`/admin/preorders`) : liste en trois onglets (en cours, brouillons, terminées), détail d'une
+  campagne (Suivi : payées, réservées, restantes, CA prévu, barres par pointure ; Liste d'achat avec export CSV ;
+  Annonce à copier), publication et clôture réservées à l'Administrateur. Le Chargé du flow voit les campagnes sans
+  voir le prix de revient ni créer ou publier. Onglet « Arrivage » : pas encore construit (reste à trancher : l'arrivage partiel, point ouvert).
+- **Assistant de création en 5 étapes** (Produits → Frais → Dates → Quotas → Options) ; on ne continue pas sans nom, sans
+  modèle avec prix valides, sans dates cohérentes, ni sans quota (≥ 1) pour chaque pointure cochée. La campagne est créée
+  en **brouillon**. Dates saisies en heure du Bénin (UTC+1).
+- **Frais de campagne** : table dédiée `preorder_campaign_fees` (communs à tous les modèles de la campagne), et non
+  `cost_lines` : les frais d'un produit servent à sa vente normale et ne doivent pas bouger parce qu'une campagne existe.
+- **Nouveau modèle** : fiche produit masquée, sans stock ni photo, avec marque, **catégorie**, prix du catalogue (celui
+  qui est barré à côté du prix de précommande) et prix d'achat ; les photos s'ajoutent ensuite depuis Produits.
+- **Codes promo** : case « autoriser » enregistrée sur la campagne ; elle prendra effet avec les codes promo.
+- **Conditions de précommande** : le champ existe en base mais l'assistant n'en saisit pas (le texte est défini dans les
+  CGV, selon la maquette).
+- **Lien d'annonce** : `/precommande/[adresse]`, qui n'existera qu'avec le côté client.
+
+### Précommandes : réservation, paiement, arrivage, côté client (2 déc.)
+
+- **Réservation contre un quota** (`reserveQuotaPairsInTx`) : mêmes garanties que le stock. Verrou des quotas dans l'ordre
+  des ids, paires restantes calculées après le verrou (quota − payées − réservées non expirées), puis insertion
+  conditionnelle de chaque paire. Une commande ne porte que sur **une campagne** ; campagne non ouverte (brouillon, à
+  venir, terminée, clôturée) = indisponible. Expiration = durée habituelle, plafonnée à fin de campagne + 12 h. Les limites
+  anti-abus comptent les paires de précommande.
+- **Paiement** : consomme le quota (pas de ligne `product_sizes`) et inscrit la vente au journal, revient compris
+  (achat de la campagne + frais de la campagne). Un paiement tardif est refusé si le quota a été repris.
+- **Annulation après paiement** d'une paire de précommande :
+  - avant « Commandée chez le fournisseur » : rien n'a été acheté, le **prix de revient revient toujours** (aucune perte) et
+    le quota se libère ;
+  - ensuite, c'est le choix du personnel (« récupérée » ou non) ; une paire récupérée **déjà en boutique** (pointée à
+    l'arrivage, ou commande « Arrivée » et suivantes) devient du **stock normal** (mouvement « arrivage ») ; une paire
+    récupérée **pas encore arrivée** libère son quota et reviendra comme surplus au pointage.
+- **« Commande fournisseur passée »** (onglet Liste d'achat, droit `preorders.receive`) : passe toutes les commandes payées de la
+  campagne « Commandée chez le fournisseur », seulement quand la campagne est terminée (fin + 12 h de grâce) ou clôturée.
+- **Pointage de l'arrivage** (onglet Arrivage) : par pointure, les paires reçues servent d'abord les commandes **payées depuis le
+  plus longtemps** ; une commande passe « Arrivée en boutique » quand **toutes** ses paires sont arrivées ; les paires en trop
+  entrent en **stock normal au prix du catalogue** (la pointure est créée si besoin ; une fiche masquée le reste) ; les
+  commandes pas (ou partiellement) servies restent « Commandée chez le fournisseur » (client à contacter, échange ou
+  annulation). Plusieurs pointages successifs sont possibles : une paire déjà pointée (`order_items.received_at`) n'est
+  jamais recomptée.
+- **Côté client** : `/precommandes` (campagnes en cours et à venir ; vide : renvoi vers la chaîne WhatsApp, pas de « Me
+  prévenir »), `/precommande/[adresse]` (prix de précommande avec le prix du catalogue barré, pointures avec « Plus que N »
+  sous 3 paires, « Complet » ; un brouillon n'existe pas pour le client). Le panier peut contenir précommande et stock
+  (3 paires au total) ; **la commande se fait par lot** : stock, ou une campagne. Un panier mixte explique la règle et propose
+  « Commander d'abord la précommande » / « Commander les paires en stock » ; le lot commandé quitte le panier, le reste est
+  conservé. La commande d'une précommande exige l'acceptation des conditions (rappel court ; texte complet dans les CGV,
+  page à venir). « Recommencer les mêmes paires » remet aussi une précommande dans le panier si la campagne est ouverte.
+- **Pas encore fait** : codes promo sur précommande (case déjà enregistrée sur la campagne), photos d'un nouveau modèle
+  depuis l'assistant, message WhatsApp de confirmation spécifique à la précommande, page CGV.
+
 ---
 
 ## Points ouverts (ne pas trancher seul : demander)
 
-- [ ] **Zone de livraison dans le formulaire client** : le CdC §4.2 la demande, mais les zones ont été
-      retirées du back-office. Champ libre, champ supprimé, ou gardé pour information seulement ?
+- [x] ~~Zone de livraison dans le formulaire client~~ : **supprimée** (Wesley, 22 nov.), voir §1.
+- [x] ~~**Précommande : statuts « Commandée chez le fournisseur » et « Arrivée en boutique »**~~ : **ajoutés** comme deux
+      statuts de commande (Wesley, 2 déc.), voir « Précommandes : écran et statuts ».
+- [x] ~~**Précommande : devenir du surplus à l'arrivage**~~ : **stock normal, au prix de vente classique du catalogue**
+      (Wesley, 2 déc.). Le prix de précommande ne s'applique qu'aux paires réservées pendant la campagne.
+- [x] ~~**Précommande : arrivage partiel**~~ : les commandes **payées depuis le plus longtemps** sont servies en premier,
+      les autres restent « Commandée chez le fournisseur », client contacté sur WhatsApp (Wesley, 2 déc.).
+- [x] ~~**Précommande : « Nouveau modèle »**~~ : la catégorie est **obligatoire** (Wesley, 2 déc.).
+- [ ] **Guide d'installation iPhone** (`docs/design/client/Installer.dc.html`) : le site client ne
+      s'installe pas (§11). Le guide sert-il au personnel pour installer le back-office, ou est-il retiré ?
 - [ ] **Pointure maximale** : 50 retenu ; 51 a été mentionné en réunion.
 - [ ] **Plage de pointures par défaut** dans Paramètres (ex. 38–46 pré-cochées à la création d'un
       produit) : proposée, pas décidée.

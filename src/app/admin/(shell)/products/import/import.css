@@ -1,0 +1,26 @@
+.imp{display:flex;flex-direction:column;gap:16px}
+.imp .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.imp .stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.imp .stepper .ln{flex:1;min-width:24px;height:1px;background:var(--line-2)}
+.imp .stepper .ln.done{background:var(--ink)}
+.imp .stp{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);white-space:nowrap}
+.imp .stp.cur{color:var(--ink);font-weight:600}
+.imp .map-row{display:grid;grid-template-columns:1.1fr 32px 1fr 1.2fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.imp .opt{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-size:13px;cursor:pointer;font-family:inherit}
+.imp .opt.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.imp .drop{border:1.5px dashed var(--line-2);border-radius:16px;background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;transition:border-color 150ms ease-out,background-color 150ms ease-out;font-family:inherit}
+.imp .drop:hover,.imp .drop.over{border-color:var(--ink);background:var(--acid-tint)}
+.imp .banner{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;font-size:13px}
+.imp .pop{animation:impPop 180ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes impPop{from{transform:translateY(-6px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.imp .err-card{display:grid;grid-template-columns:80px 1fr 260px auto;gap:16px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line)}
+.imp .sum-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.imp .dup-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.imp .toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60}
+@media (max-width:899px){
+  .imp .map-row{grid-template-columns:1fr;gap:6px}
+  .imp .map-row>svg{display:none}
+  .imp .err-card{grid-template-columns:1fr}
+  .imp .sum-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .imp .dup-grid{grid-template-columns:1fr}
+}

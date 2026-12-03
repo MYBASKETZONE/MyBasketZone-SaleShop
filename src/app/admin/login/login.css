@@ -1,0 +1,54 @@
+/*
+ * Connexion du personnel — reprise de docs/design/desktop/Connexion.dc.html (volet de marque + formulaire)
+ * et docs/design/mobile/Acces.dc.html (écran mobile). Règles .brand / .formside / .form / .link / .screen de la
+ * maquette, préfixées .login-* pour ne pas fuiter dans le reste de l'application.
+ * Bascule desktop / mobile à 900 px, comme la coque du back-office.
+ */
+.login{display:flex;min-height:100dvh;background:var(--bg);color:var(--ink)}
+.login-brand{flex:1 1 480px;background:#111111;color:#F2EFE8;padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:48px;position:relative;overflow:hidden}
+.login-formside{flex:1 1 520px;display:flex;align-items:center;justify-content:center;padding:56px 32px}
+.login-form{width:100%;max-width:400px;display:flex;flex-direction:column;gap:22px;animation:login-rise 220ms cubic-bezier(.2,.8,.2,1) both}
+.login-fields{display:flex;flex-direction:column;gap:22px}
+.login-form .input{height:48px}
+.login-eye{position:absolute;right:6px;top:8px}
+.link{background:transparent;border:0;padding:0;color:var(--ink);font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit}
+a.link{display:inline-block}
+.login-alert{display:flex;gap:10px;padding:12px 14px;border-radius:12px;background:var(--danger-tint);font-size:14px}
+.login-spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin 700ms linear infinite}
+@keyframes login-rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.login-form{animation:fade 150ms ease-out both}.login-spin{animation-duration:1.6s}}
+
+/* Volet de marque (toujours sombre, quel que soit le thème) */
+.login-mark{display:flex;align-items:center;gap:14px}
+.login-mark-box{width:48px;height:48px;border-radius:14px;border:1px solid #2C2B28;color:#D4FF3A;display:flex;align-items:center;justify-content:center}
+.login-wordmark{display:flex;flex-direction:column;gap:4px;line-height:1}
+.login-wordmark .a{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:300;font-size:11px;letter-spacing:.34em;color:#C2BDB3}
+.login-wordmark .b{font-family:var(--font-unbounded),Unbounded,sans-serif;font-weight:600;font-size:18px}
+.login-pitch{display:flex;flex-direction:column;gap:16px;max-width:460px}
+.login-pitch .over{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:300;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#C2BDB3}
+.login-pitch h1{margin:0;font-family:var(--font-unbounded),Unbounded,sans-serif;font-weight:500;font-size:44px;line-height:52px;letter-spacing:-.02em}
+.login-pitch p{margin:0;color:#C2BDB3;font-size:16px;line-height:25px}
+.login-star{position:absolute;right:-120px;bottom:-120px}
+.login-foot{font-size:12px;color:#9A958B;position:relative}
+
+/* Mobile (< 900 px) : pas de volet de marque, écran unique */
+.only-m{display:none}
+@media (max-width:899px){
+  .only-d{display:none !important}
+  .only-m{display:flex}
+  .login{flex-direction:column}
+  .login-brand{display:none}
+  .login-formside{flex:1;align-items:stretch;justify-content:stretch;padding:calc(env(safe-area-inset-top,0px) + 24px) 24px calc(env(safe-area-inset-bottom,0px) + 24px)}
+  .login-form{max-width:none;flex:1;gap:24px}
+  .login-fields{gap:16px}
+  .login-form .input{font-size:16px}
+  .login-eye{width:44px;height:44px;right:2px;top:2px}
+  .login-actions{margin-top:auto}
+}
+.login-actions{display:flex;flex-direction:column;gap:12px}
+.login-head-d{display:flex;flex-direction:column;gap:6px}
+.login-head-m{flex-direction:column;gap:20px;padding-top:24px}
+.login-forgot-m{align-self:flex-start}
+.login-note{margin:0;text-align:center}
+.login-note-d{font-size:13px}
+.login-note-m{font-size:12px;justify-content:center}

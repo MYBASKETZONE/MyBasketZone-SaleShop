@@ -22,7 +22,8 @@ que le statut que le personnel enregistre.
 |---|---|---|
 | `docs/cahier-des-charges.md` | Le CdC v2 : périmètre, rôles, règles métier, stack, exigences | Référence |
 | `docs/decisions.md` | Décisions prises **après** le CdC (réunion du 22 nov., revue de maquette). **Prévaut sur le CdC en cas de conflit.** | Avant toute fonctionnalité |
-| `docs/design/` | Maquette ATELIER : CSS des tokens et composants, un fichier par écran (desktop + mobile) | Avant tout écran |
+| `docs/design/back-office/` | Maquette **ATELIER** du back-office : CSS des tokens et composants, un fichier et une capture par écran | Avant tout écran du back-office |
+| `docs/design/client/` | Maquette **« Torn » V2 · Moderne déchiré** du site client (mobile + desktop). Voir son README | Avant tout écran client |
 
 En cas de doute sur une règle métier non tranchée dans ces documents : **demander**, ne pas inventer.
 Les points encore ouverts sont listés à la fin de `docs/decisions.md`.
@@ -64,12 +65,26 @@ Les points encore ouverts sont listés à la fin de `docs/decisions.md`.
 
 ## Design
 
-- Direction artistique **ATELIER**. Tokens et composants dans `docs/design/styles/` : les reprendre
+Deux directions artistiques distinctes, **à ne jamais mélanger** :
+- **Site client** : « Torn » V2 (papier déchiré), dans `docs/design/client/`. Commencer par son README,
+  puis `V2Systeme.dc.html`. Tokens et composants : `docs/design/client/styles/` ; bords déchirés :
+  `docs/design/client/torn/torn.ts` ; captures de référence : `docs/design/client/captures/`.
+  Ses styles vivent sous le groupe de routes client uniquement.
+- **Back-office** : ATELIER, dans `docs/design/back-office/`. Ses styles vivent sous `/admin` uniquement.
+
+Back-office (ATELIER) :
+
+- Tokens et composants dans `docs/design/back-office/styles/` : les reprendre
   tels quels (variables CSS, thèmes `.t-paper` clair et `.t-ink` sombre « Encre »).
-- Les fichiers `docs/design/**/*.dc.html` sont des **spécifications**, pas du code à importer.
+- Les fichiers `*.dc.html` (client comme back-office) sont des **spécifications**, pas du code à importer.
   Le haut du fichier est le gabarit HTML (`{{valeur}}`, `<sc-if>`, `<sc-for>`) ; la classe `Component`
   en bas contient les données de démo et la logique de l'écran (validations, transitions de statut,
   calculs). Reproduire la mise en page et la logique en composants React.
+- `docs/design/back-office/captures/{desktop,mobile}/<Écran>.png` : rendu de référence de chaque écran (desktop 1440 px,
+  mobile 390 px, thème clair, rôle Administrateur sauf Saisies). **Pour chaque écran codé, comparer
+  le rendu à sa capture** (même structure, espacements, couleurs, typo) avant de le considérer terminé.
+- Polices : Inter, Unbounded, Montserrat Light, chargées avec `next/font`. Ne pas laisser les styles
+  par défaut de create-next-app (globals.css, Tailwind preflight) écraser les tokens ATELIER.
 - Navigation identique partout : sidebar fixe sur desktop ; sur mobile, une tab bar
   Accueil / Commandes / Stock / Plus et un bouton + « Nouvelle vente ».
 - Langue de l'interface : français. Accessibilité : vrais `<button>`, labels sur les champs,

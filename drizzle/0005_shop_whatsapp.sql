@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "shop_whatsapp_e164" text;
