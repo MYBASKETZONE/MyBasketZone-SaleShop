@@ -1,0 +1,9 @@
+# Configuration de déploiement Netlify. Ce fichier prime sur les réglages de build de l'interface Netlify.
+# Application Next.js (App Router) : Netlify détecte Next et branche lui-même son adaptateur.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Même version majeure de Node que le poste de développement.
+  NODE_VERSION = "24"
