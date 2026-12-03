@@ -7,3 +7,8 @@
 [build.environment]
   # Même version majeure de Node que le poste de développement.
   NODE_VERSION = "24"
+
+# Adaptateur Next.js déclaré explicitement : sans lui, Netlify publie `.next` tel quel (toutes les pages en 404
+# et les fichiers internes du build exposés). Version fixée par package.json (devDependency).
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
