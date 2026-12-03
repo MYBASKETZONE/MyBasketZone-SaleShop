@@ -331,6 +331,12 @@ Reste à faire : voir « Précommandes : réservation, paiement, arrivage, côt�
 - **Pas encore fait** : codes promo sur précommande (case déjà enregistrée sur la campagne), photos d'un nouveau modèle
   depuis l'assistant, message WhatsApp de confirmation spécifique à la précommande, page CGV.
 
+### Connexion sur Netlify (3 déc.)
+
+En plus de `BETTER_AUTH_URL`, chaque déploiement Netlify accepte comme origines de connexion **ses propres adresses
+exactes** (`URL`, `DEPLOY_URL`, `DEPLOY_PRIME_URL`, lues au build) : les aperçus permettent ainsi de se connecter.
+Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la production tant qu'on n'en a pas une seconde.
+
 ---
 
 ## Points ouverts (ne pas trancher seul : demander)

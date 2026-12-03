@@ -5,6 +5,7 @@ import { admin } from "better-auth/plugins";
 
 import { getDb } from "@/db/client";
 import * as schema from "@/db/schema";
+import { extraTrustedOrigins } from "@/lib/rules/trusted-origins";
 
 /**
  * Personnel uniquement : pas d'inscription publique.
@@ -18,12 +19,12 @@ export const auth = betterAuth({
     disableSignUp: true,
     minPasswordLength: 10,
   },
-  // Test depuis un téléphone du même Wi-Fi (développement seulement) : Better Auth refuse toute
-  // origine autre que BETTER_AUTH_URL (« INVALID_ORIGIN »). En production, seule BETTER_AUTH_URL compte.
-  trustedOrigins:
-    process.env.NODE_ENV === "production"
-      ? []
-      : ["http://192.168.*.*:*", "http://10.*.*.*:*", "http://172.16.*.*:*"],
+  // Origines en plus de BETTER_AUTH_URL : réseau local en développement, adresses propres au déploiement sur
+  // Netlify (injectées au build par next.config.ts). Voir lib/rules/trusted-origins.
+  trustedOrigins: extraTrustedOrigins({
+    production: process.env.NODE_ENV === "production",
+    deployUrls: [process.env.NETLIFY_SITE_URL, process.env.NETLIFY_DEPLOY_URL, process.env.NETLIFY_DEPLOY_PRIME_URL],
+  }),
   plugins: [
     admin({ defaultRole: "flow", adminRoles: ["admin"] }),
     nextCookies(), // doit rester en dernier
