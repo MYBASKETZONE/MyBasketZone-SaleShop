@@ -384,6 +384,14 @@ Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la produ
 
 ---
 
+### Affichage optimiste (5 déc.)
+- Panier : quantité, retrait, prix, total, pastille de l'en-tête et choix de la paire remisée s'affichent dès le clic ;
+  le serveur confirme ensuite et son état remplace le provisoire (retour arrière avec le motif s'il refuse).
+  « Passer commande » reste inactif tant qu'une modification n'est pas enregistrée.
+- Même principe pour « Ajouter au panier » (stock et précommande) et le repère « Contact vérifié » du back-office.
+- **Jamais** d'affichage anticipé pour ce qui touche à l'argent ou au stock (paiement, annulation, échange,
+  arrivage, réservation, application d'un code promo) : on attend la réponse du serveur.
+
 ## Points ouverts (ne pas trancher seul : demander)
 
 - [x] ~~Zone de livraison dans le formulaire client~~ : **supprimée** (Wesley, 22 nov.), voir §1.

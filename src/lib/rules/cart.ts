@@ -115,3 +115,19 @@ export function orderPairKey(i: { id: string; productSizeId: string | null; quot
 export function pairLines(items: readonly { id: string; productSizeId: string | null; quotaId: string | null; unitPriceFcfa: number; state: string; productName: string; sizeX10: number }[]): string[] {
   return groupPairs(items, orderPairKey).map((g) => `${g.items[0].productName} · EU ${formatSize(g.items[0].sizeX10)}${g.quantity > 1 ? ` × ${g.quantity}` : ""}`);
 }
+
+/**
+ * Panier vu avec la quantité voulue pour une pointure, SANS attendre le serveur (affichage optimiste) :
+ * on retire les dernières paires, ou on ajoute des copies provisoires. Quantité 0 = ligne retirée.
+ */
+export function resizeLine<T extends { sourceId: string; itemId: string }>(lines: readonly T[], sourceId: string, quantity: number): T[] {
+  const same = lines.filter((l) => l.sourceId === sourceId);
+  if (same.length === 0 || quantity === same.length) return [...lines];
+  if (quantity < same.length) {
+    const dropped = new Set(same.slice(Math.max(0, quantity)).map((l) => l.itemId));
+    return lines.filter((l) => !dropped.has(l.itemId));
+  }
+  const copies = Array.from({ length: quantity - same.length }, (_, i) => ({ ...same[0], itemId: `provisoire-${sourceId}-${i}` }));
+  const after = lines.lastIndexOf(same[same.length - 1]) + 1;
+  return [...lines.slice(0, after), ...copies, ...lines.slice(after)];
+}

@@ -254,6 +254,31 @@ export async function addQuotaToCartInTx(
   return { ok: true, count: pairsInCart + quantity };
 }
 
+/**
+ * Amène une ligne du panier (une pointure, ou un quota) à la quantité voulue. Absolu et rejouable : plusieurs clics
+ * rapides ne se contredisent pas. Retirer est toujours permis ; ajouter repasse par les contrôles habituels
+ * (3 paires au maximum, disponible), sous le même verrou du panier.
+ */
+export async function setCartQuantityInTx(
+  tx: TxClient,
+  input: { tokenHash: string; sourceId: string; preorder: boolean; quantity: number },
+): Promise<AddToCartResult> {
+  const cart = (await tx.execute<{ id: string }>(sql`SELECT id FROM carts WHERE token_hash = ${input.tokenHash} FOR UPDATE`)).rows[0];
+  if (!cart) return { ok: false, reason: "invalid" };
+  const column = input.preorder ? sql`quota_id` : sql`product_size_id`;
+  const current = (await tx.execute<{ id: string }>(sql`SELECT id FROM cart_items WHERE cart_id = ${cart.id} AND ${column} = ${input.sourceId} ORDER BY created_at, id`)).rows;
+  if (current.length === 0) return { ok: false, reason: "invalid" };
+  if (input.quantity < current.length) {
+    const drop = current.slice(input.quantity).map((r) => r.id);
+    await tx.delete(cartItems).where(sql`${cartItems.id} IN (${sql.join(drop.map((id) => sql`${id}`), sql`, `)})`);
+  } else if (input.quantity > current.length) {
+    const base = { tokenHash: input.tokenHash, newTokenHash: async () => input.tokenHash, quantity: input.quantity - current.length };
+    return input.preorder ? addQuotaToCartInTx(tx, { ...base, quotaId: input.sourceId }) : addToCartInTx(tx, { ...base, productSizeId: input.sourceId });
+  }
+  const total = await tx.execute<{ n: number }>(sql`SELECT count(*)::int AS n FROM cart_items WHERE cart_id = ${cart.id}`);
+  return { ok: true, count: total.rows[0].n };
+}
+
 export async function removeCartItem(tokenHash: string | null, itemId: string): Promise<void> {
   if (!tokenHash || !UUID.test(itemId)) return;
   await withTransaction(async (tx) => {

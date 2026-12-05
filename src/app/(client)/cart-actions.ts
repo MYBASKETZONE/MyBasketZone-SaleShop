@@ -2,10 +2,12 @@
 
 import { refresh } from "next/cache";
 
-import { addQuotaToCart, addToCart, applyCartPromoInTx, chooseCartPromoItem, clearCartPromo, removeCartItem, removeCartItems } from "@/db/queries/cart";
+import { addQuotaToCart, addToCart, applyCartPromoInTx, chooseCartPromoItem, clearCartPromo, setCartQuantityInTx } from "@/db/queries/cart";
 import { withTransaction } from "@/db/client";
 import { createCartToken, readCartTokenHash } from "@/lib/client-cookies";
-import { ADD_TO_CART_MESSAGES, MAX_PAIRS_PER_ORDER, parseQuantity } from "@/lib/rules/cart";
+import { ADD_TO_CART_MESSAGES, parseQuantity } from "@/lib/rules/cart";
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type AddToCartActionResult = { ok: true; count: number } | { ok: false; message: string };
 
@@ -34,11 +36,6 @@ export async function addQuotaToCartAction(quotaId: unknown, quantity?: unknown)
   return { ok: true, count: result.count };
 }
 
-export async function removeFromCartAction(itemId: unknown): Promise<{ ok: true }> {
-  if (typeof itemId === "string") await removeCartItem(await readCartTokenHash(), itemId);
-  refresh();
-  return { ok: true };
-}
 
 /** Code promo saisi au panier : vérifié ici pour l'affichage, puis REVÉRIFIÉ sous verrou à la commande. */
 export async function applyPromoAction(code: unknown): Promise<{ ok: true } | { ok: false; message: string }> {
@@ -61,12 +58,17 @@ export async function removePromoAction(): Promise<void> {
   refresh();
 }
 
-/** Retire plusieurs paires du panier (toute une ligne « × 2 », ou l'excédent d'une pointure). */
-export async function removeLinesAction(itemIds: unknown): Promise<{ ok: true }> {
+/**
+ * Quantité voulue pour une ligne du panier (0 = retirer la ligne). Le panier se redessine tout de suite côté
+ * navigateur ; `refresh` renvoie ensuite l'état réel, qui remplace l'affichage provisoire (y compris en cas de refus).
+ */
+export async function setCartQuantityAction(sourceId: unknown, preorder: unknown, quantity: unknown): Promise<{ ok: true } | { ok: false; message: string }> {
   const tokenHash = await readCartTokenHash();
-  if (tokenHash && Array.isArray(itemIds) && itemIds.length <= MAX_PAIRS_PER_ORDER && itemIds.every((i) => typeof i === "string")) {
-    await withTransaction((tx) => removeCartItems(tx, tokenHash, itemIds as string[]));
+  const n = quantity === 0 ? 0 : parseQuantity(quantity);
+  if (!tokenHash || typeof sourceId !== "string" || !UUID.test(sourceId) || typeof preorder !== "boolean" || n === null) {
+    return { ok: false, message: ADD_TO_CART_MESSAGES.invalid };
   }
+  const r = await withTransaction((tx) => setCartQuantityInTx(tx, { tokenHash, sourceId, preorder, quantity: n }));
   refresh();
-  return { ok: true };
+  return r.ok ? { ok: true } : { ok: false, message: ADD_TO_CART_MESSAGES[r.reason] };
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { cartLineStatuses, cartLots, groupPairs, parseQuantity, pickLot, checkAddToCart, MAX_PAIRS_PER_ORDER } from "./cart";
+import { cartLineStatuses, cartLots, groupPairs, parseQuantity, pickLot, resizeLine, checkAddToCart, MAX_PAIRS_PER_ORDER } from "./cart";
 
 describe("checkAddToCart", () => {
   it("accepte tant qu'il reste de la place et des paires", () => {
@@ -65,5 +65,21 @@ describe("quantité par pointure", () => {
   it("groupPairs réunit les paires identiques, dans l'ordre de la première", () => {
     const g = groupPairs(["a", "b", "a", "c", "a"], (x) => x);
     expect(g.map((x) => [x.key, x.quantity])).toEqual([["a", 3], ["b", 1], ["c", 1]]);
+  });
+});
+
+describe("resizeLine (affichage optimiste)", () => {
+  const l = (itemId: string, sourceId: string) => ({ itemId, sourceId });
+  const cart = [l("1", "a"), l("2", "b"), l("3", "a")];
+  it("ajoute des paires provisoires à côté de la ligne, retire les dernières, ou vide la ligne", () => {
+    expect(resizeLine(cart, "a", 3).map((x) => x.itemId)).toEqual(["1", "2", "3", "provisoire-a-0"]);
+    expect(resizeLine(cart, "b", 2).map((x) => x.sourceId)).toEqual(["a", "b", "b", "a"]);
+    expect(resizeLine(cart, "a", 1).map((x) => x.itemId)).toEqual(["1", "2"]);
+    expect(resizeLine(cart, "a", 0).map((x) => x.itemId)).toEqual(["2"]);
+  });
+  it("sans changement ou pointure inconnue : même contenu, sans modifier l'original", () => {
+    expect(resizeLine(cart, "a", 2)).toEqual(cart);
+    expect(resizeLine(cart, "z", 3)).toEqual(cart);
+    expect(cart).toHaveLength(3);
   });
 });

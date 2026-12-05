@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useSyncExternalStore, useTransition } from "react";
+import { useOptimistic, useState, useSyncExternalStore, useTransition } from "react";
 
 import type { ExchangeProduct, OrderDetail, OrderListRow } from "@/db/queries/orders-admin";
 import { carriedDiscount, diffText, promoFollows } from "@/lib/rules/exchange";
@@ -190,6 +190,9 @@ type Confirm = null | { kind: "pay" | "supplier" | "arrived" | "handOver" | "del
 function Detail({ d, now, canProcess, canCancel, canExchange, exchangeOptions, canSeeCost, reservationHours, paymentInstructions }: { d: OrderDetail; now: Date; canProcess: boolean; canCancel: boolean; canExchange: boolean; exchangeOptions: ExchangeProduct[]; canSeeCost: boolean; reservationHours: number; paymentInstructions: string | null }) {
   const router = useRouter();
   const [pending, start] = useTransition();
+  // « Contact vérifié » se coche à l'instant (simple repère, sans effet sur l'argent ni le stock).
+  const [, startContact] = useTransition();
+  const [contactVerified, showContact] = useOptimistic(!!d.contactVerifiedAt);
   const [confirm, setConfirm] = useState<Confirm>(null);
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const [panel, setPanel] = useState<null | "cancel" | "exchange" | "phone">(null);
@@ -213,6 +216,17 @@ function Detail({ d, now, canProcess, canCancel, canExchange, exchangeOptions, c
         setMessage({ kind: "ok", text: success });
         router.refresh();
       } else setMessage({ kind: "error", text: r.message });
+    });
+  }
+
+  function toggleContact() {
+    const next = !contactVerified;
+    setMessage(null);
+    startContact(async () => {
+      showContact(next);
+      const r = await setContactVerifiedAction(d.id, next).catch(() => ({ ok: false as const, message: "Connexion impossible : la modification n’a pas pu être confirmée." }));
+      startContact(() => setMessage(r.ok ? { kind: "ok", text: next ? "Contact vérifié." : "« Contact vérifié » retiré." } : { kind: "error", text: r.message }));
+      if (r.ok) router.refresh();
     });
   }
 
@@ -260,7 +274,7 @@ function Detail({ d, now, canProcess, canCancel, canExchange, exchangeOptions, c
               <span className={BADGE[status]}><span className="dot" />{STATUS_LABEL[status]}</span>
               {d.isPreorder && <span className="badge st-livreur">Précommande</span>}
               {d.exchangeCount > 0 && <span className="badge st-echange">{d.exchangeCount > 1 ? `${d.exchangeCount} échanges` : "Échange enregistré"}</span>}
-              {status === "pending_payment" && d.contactVerifiedAt && <span className="badge badge-verif"><Icon name="check" small />Contact vérifié</span>}
+              {status === "pending_payment" && contactVerified && <span className="badge badge-verif"><Icon name="check" small />Contact vérifié</span>}
             </div>
             <span className="faint" style={{ fontSize: 13 }}>Validée le {formatDateTime(new Date(d.reservedAt))}{status === "pending_payment" ? ` · réservée ${reservationHours} h` : ""}</span>
           </div>
@@ -287,8 +301,8 @@ function Detail({ d, now, canProcess, canCancel, canExchange, exchangeOptions, c
             {canProcess && actions.handOver && <button type="button" className="btn btn-primary" disabled={pending} onClick={() => setConfirm({ kind: "handOver" })}>Remise au livreur</button>}
             {canProcess && actions.deliver && <button type="button" className="btn btn-primary" disabled={pending} onClick={() => setConfirm({ kind: "deliver" })}>Livrée</button>}
             {canProcess && actions.verifyContact && (
-              <button type="button" className="btn btn-secondary" aria-pressed={!!d.contactVerifiedAt} disabled={pending} onClick={() => run(() => setContactVerifiedAction(d.id, !d.contactVerifiedAt), d.contactVerifiedAt ? "« Contact vérifié » retiré." : "Contact vérifié.")}>
-                <Icon name="check" small />{d.contactVerifiedAt ? "Contact vérifié" : "Marquer le contact vérifié"}
+              <button type="button" className="btn btn-secondary" aria-pressed={contactVerified} disabled={pending} onClick={toggleContact}>
+                <Icon name="check" small />{contactVerified ? "Contact vérifié" : "Marquer le contact vérifié"}
               </button>
             )}
             {canProcess && status === "pending_payment" && <button type="button" className="btn btn-secondary" onClick={() => copy(reply, "Message copié.")}>Copier le message</button>}

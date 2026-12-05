@@ -2,7 +2,7 @@
 
 import { useState, useTransition } from "react";
 
-import { applyPromoAction, choosePromoPairAction, removePromoAction } from "../cart-actions";
+import { applyPromoAction } from "../cart-actions";
 
 export type PromoView = {
   code: string;
@@ -11,14 +11,23 @@ export type PromoView = {
   /** Motif de refus actuel (code expiré, aucune paire éligible…), sinon null. */
   problem: string | null;
   /** Paires sur lesquelles le code peut s'appliquer, avec la remise obtenue. */
-  choices: { itemId: string; label: string; discountLabel: string; selected: boolean }[];
+  choices: { itemId: string; label: string; discountLabel: string; discountFcfa: number; selected: boolean }[];
 };
 
 /**
  * Code promo du panier (maquette V2Panier) : un seul code, une seule paire remisée par commande.
  * Pas de <form> : le panier desktop est déjà un formulaire de commande, un second formulaire imbriqué serait invalide.
  */
-export function PromoBox({ promo }: { promo: PromoView | null }) {
+export function PromoBox({
+  promo,
+  onChoose,
+  onRemove,
+}: {
+  promo: PromoView | null;
+  /** Choix de la paire et retrait du code : l'affichage suit tout de suite (voir cart-view). */
+  onChoose: (itemId: string) => void;
+  onRemove: () => void;
+}) {
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -60,7 +69,7 @@ export function PromoBox({ promo }: { promo: PromoView | null }) {
         <>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
             <span style={{ font: "700 15px var(--font-body)", letterSpacing: ".04em" }}>{promo.code} · {promo.valueLabel}</span>
-            <button type="button" className="ulink" disabled={pending} onClick={() => start(() => removePromoAction())} style={{ minHeight: 44 }}>Retirer</button>
+            <button type="button" className="ulink" onClick={onRemove} style={{ minHeight: 44 }}>Retirer</button>
           </div>
           {promo.problem ? (
             <p role="alert" style={{ color: "var(--error)", font: "600 13.5px var(--font-body)" }}>{promo.problem}</p>
@@ -69,7 +78,7 @@ export function PromoBox({ promo }: { promo: PromoView | null }) {
               <legend style={{ fontSize: 13.5, color: "var(--text-2)", marginBottom: 6 }}>{promo.choices.length > 1 ? "Sur quelle paire ?" : "Appliqué sur"}</legend>
               {promo.choices.map((c) => (
                 <label key={c.itemId} style={{ display: "flex", alignItems: "center", gap: 12, minHeight: 48, padding: "8px 14px", borderRadius: 16, boxShadow: c.selected ? "inset 0 0 0 2px var(--primary)" : "inset 0 0 0 1px rgba(0,0,0,.14)", cursor: "pointer" }}>
-                  <input type="radio" name="promo-pair" checked={c.selected} disabled={pending} onChange={() => start(() => choosePromoPairAction(c.itemId))} style={{ width: 18, height: 18, accentColor: "var(--primary)", flex: "none" }} />
+                  <input type="radio" name="promo-pair" checked={c.selected} onChange={() => onChoose(c.itemId)} style={{ width: 18, height: 18, accentColor: "var(--primary)", flex: "none" }} />
                   <span style={{ flex: 1, fontSize: 14 }}>{c.label}</span>
                   <span style={{ font: "700 14px var(--font-body)", whiteSpace: "nowrap" }}>{c.discountLabel}</span>
                 </label>

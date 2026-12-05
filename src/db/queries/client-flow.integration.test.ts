@@ -7,7 +7,7 @@ import { eq } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 
 import { type TxClient, withTransaction } from "@/db/client";
-import { addToCartInTx, getCartLines } from "@/db/queries/cart";
+import { addToCartInTx, getCartLines, setCartQuantityInTx } from "@/db/queries/cart";
 import { confirmReceiptInTx } from "@/db/queries/order-delivery";
 import { reserveOrderInTx } from "@/db/queries/reservations";
 import { getTrackedOrder } from "@/db/queries/tracking";
@@ -169,6 +169,28 @@ describe("quantité au panier", () => {
       expect(await add(1)).toMatchObject({ ok: false, reason: "not_enough_stock" });
       expect(await add(2)).toMatchObject({ ok: false, reason: "over_limit" });
       expect((await getCartLines(token, tx)).map((l) => l.sourceId)).toEqual([productSizeId, productSizeId]);
+    });
+  });
+
+  it("fixe la quantité d'une ligne : monter, redescendre, rejouer, refuser au-delà du stock, retirer", async () => {
+    await inRollback(async (tx) => {
+      const seeded = await seed(tx, { sizes: [420, 430], stock: 2 });
+      const [a, b] = seeded.sizeIds;
+      const token = `q-${randomUUID()}`;
+      const newTokenHash = async () => token;
+      await addToCartInTx(tx, { tokenHash: null, newTokenHash, productSizeId: a });
+      await addToCartInTx(tx, { tokenHash: token, newTokenHash, productSizeId: b });
+      const set = (sourceId: string, quantity: number) => setCartQuantityInTx(tx, { tokenHash: token, sourceId, preorder: false, quantity });
+      expect(await set(a, 2)).toEqual({ ok: true, count: 3 });
+      expect(await set(a, 2)).toEqual({ ok: true, count: 3 });
+      expect(await set(b, 2)).toMatchObject({ ok: false, reason: "cart_full" });
+      expect(await set(a, 1)).toEqual({ ok: true, count: 2 });
+      expect(await set(a, 3)).toMatchObject({ ok: false, reason: "over_limit" });
+      expect(await set(a, 0)).toEqual({ ok: true, count: 1 });
+      expect(await set(a, 1)).toEqual({ ok: false, reason: "invalid" });
+      // Seule en cause désormais : la pointure n'a que 2 paires.
+      expect(await set(b, 3)).toMatchObject({ ok: false, reason: "not_enough_stock" });
+      expect((await getCartLines(token, tx)).map((l) => l.sourceId)).toEqual([b]);
     });
   });
 });

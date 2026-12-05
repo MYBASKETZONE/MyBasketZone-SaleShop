@@ -25,7 +25,7 @@ export function promoForLines(cartPromo: { promo: PromoCode; wantedItemId: strin
       ? groupPairs(e.choices.map((c) => ({ ...c, line: lines.find((l) => l.itemId === c.key)! })), (c) => c.line.sourceId).map((g) => {
           const { key, line, discountFcfa } = g.items[0];
           const same = lines.filter((l) => l.sourceId === line.sourceId).length;
-          return { itemId: key, label: `${line.name} · ${formatSize(line.sizeX10)}${same > 1 ? ` (1 paire sur ${same})` : ""}`, discountLabel: `−${formatFcfa(discountFcfa)}`, selected: line.sourceId === chosen };
+          return { itemId: key, label: `${line.name} · ${formatSize(line.sizeX10)}${same > 1 ? ` (1 paire sur ${same})` : ""}`, discountLabel: `−${formatFcfa(discountFcfa)}`, discountFcfa, selected: line.sourceId === chosen };
         })
       : [],
   };
