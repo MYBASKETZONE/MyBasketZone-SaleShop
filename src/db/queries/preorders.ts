@@ -57,6 +57,7 @@ export async function createCampaign(tx: TxClient, actorId: string, draft: Campa
   for (const m of draft.newModels) {
     const r = await createProduct(tx, actorId, {
       requestedHidden: true,
+      images: m.photos ?? [],
       draft: { name: m.name, brandId: m.brandId, categoryId: m.categoryId, salePriceFcfa: m.salePriceFcfa, purchasePriceFcfa: m.purchasePriceFcfa, fees: [], sizes: [] },
     });
     if (!r.ok) return { ok: false, reason: r.reason === "unknown_reference" ? "unknown_reference" : "invalid" };

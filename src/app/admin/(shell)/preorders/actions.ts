@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { withTransaction } from "@/db/client";
 import { markCampaignOrderedInTx, recordArrivalInTx, type ArrivalReport } from "@/db/queries/preorder-arrival";
 import { createCampaign, setCampaignStatus } from "@/db/queries/preorders";
+import { getCloudinaryConfig, isTrustedPhoto } from "@/lib/cloudinary";
 import { CAMPAIGN_ERROR_TEXT, type CampaignStatus } from "@/lib/rules/preorder";
 import { parseWizardState, toDraft } from "@/lib/rules/preorder-form";
 import { can } from "@/lib/rules/permissions";
@@ -26,6 +27,12 @@ export async function createCampaignAction(input: unknown): Promise<CampaignResu
   if (!session) return FORBIDDEN;
   const state = parseWizardState(input);
   if (!state) return { ok: false, message: "Données invalides. Rechargez la page et réessayez." };
+  // Seules les photos de NOTRE compte Cloudinary sont acceptées (le navigateur n'est pas fiable).
+  const photos = state.newModels.flatMap((m) => m.photos ?? []);
+  const cloud = getCloudinaryConfig();
+  if (photos.length > 0 && (!cloud || !photos.every((p) => isTrustedPhoto(p, cloud.cloudName)))) {
+    return { ok: false, message: "Une photo n’est pas reconnue. Retirez-la et envoyez-la à nouveau." };
+  }
   const result = await withTransaction((tx) => createCampaign(tx, session.user.id, toDraft(state)));
   if (!result.ok) {
     if (result.reason === "invalid") return { ok: false, message: CAMPAIGN_ERROR_TEXT[result.details?.[0] ?? "name_required"] };

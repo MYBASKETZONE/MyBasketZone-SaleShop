@@ -2,7 +2,8 @@
 export type ReserveFailure =
   | { reason: "phone_blocked" | "empty_order" | "order_too_large" | "device_limit" | "invalid_phone" | "invalid_name" | "unknown_size" | "mixed_order" | "mixed_campaigns" | "terms_required" }
   | { reason: "phone_limit"; remainingPairsForPhone?: number }
-  | { reason: "unavailable"; unavailableSizeIds: string[] };
+  | { reason: "unavailable"; unavailableSizeIds: string[] }
+  | { reason: "promo_refused"; message: string };
 
 export type FailureMessage = { field?: "phone"; message: string; unavailableSizeIds?: string[] };
 
@@ -24,6 +25,8 @@ export function failureMessage(failure: ReserveFailure, reservationHours: number
     }
     case "device_limit":
       return { message: "Trop de commandes depuis cet appareil : 3 commandes au maximum en 24 h. Réessayez demain, ou écrivez-nous." };
+    case "promo_refused":
+      return { message: `${failure.message} Retirez le code ou corrigez-le dans votre panier.` };
     case "phone_blocked":
       return { field: "phone", message: "Ce numéro ne peut pas réserver en ligne pour le moment. Écrivez-nous sur WhatsApp." };
     case "order_too_large":

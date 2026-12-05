@@ -100,13 +100,19 @@ export function replyMessage(input: {
   expiresAtLabel: string;
   trackingUrl: string;
   paymentInstructions?: string | null;
+  /** Précommande : campagne et date de fin (formatée). */
+  preorder?: { campaignName: string; endsLabel: string } | null;
 }): string {
   const amount = `${new Intl.NumberFormat("fr-FR").format(input.totalFcfa).replace(/[  ]/g, " ")} FCFA`;
+  const hello = input.preorder
+    ? `Bonjour ${input.firstName}, merci pour votre précommande ${input.reference} (${input.preorder.campaignName}) 🙌`
+    : `Bonjour ${input.firstName}, nous avons bien reçu votre commande ${input.reference}.`;
   return [
-    `Bonjour ${input.firstName}, nous avons bien reçu votre commande ${input.reference}.`,
+    hello,
     `Montant à régler : ${amount}${input.discountLabel ? ` (${input.discountLabel})` : ""}.`,
     `Moyens de paiement : ${input.paymentInstructions?.trim() || "[à compléter dans Paramètres]"}`,
     `Votre réservation est garantie jusqu’à ${input.expiresAtLabel}.`,
+    ...(input.preorder ? [`Dès le paiement reçu, votre paire sera commandée au fournisseur après la fin de la campagne (${input.preorder.endsLabel}). Nous vous écrirons dès son arrivée.`] : []),
     `Suivi de commande : ${input.trackingUrl}`,
   ].join("\n");
 }

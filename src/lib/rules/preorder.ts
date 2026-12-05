@@ -1,3 +1,4 @@
+import { MAX_PHOTOS } from "./photos";
 import { isValidSizeX10 } from "./sizes";
 
 /** Délai de grâce après la fin d'une campagne (CdC §5 : 12 h, valeur non modifiable dans Paramètres). */
@@ -71,6 +72,8 @@ export type NewModelDraft = {
   /** Prix du catalogue (celui qui est barré à côté du prix de précommande). */
   salePriceFcfa: number;
   purchasePriceFcfa: number;
+  /** Photos déjà envoyées au stockage (6 au plus), la première sert de vignette. */
+  photos?: { url: string; publicId: string; label: string | null }[];
 };
 
 export type CampaignDraft = {
@@ -138,7 +141,7 @@ export function validateCampaignDraft(d: CampaignDraft): CampaignDraftError[] {
     if (
       !m.name.trim() || !m.brandId || !m.categoryId ||
       !Number.isSafeInteger(m.salePriceFcfa) || m.salePriceFcfa <= 0 ||
-      !Number.isSafeInteger(m.purchasePriceFcfa) || m.purchasePriceFcfa < 0
+      !Number.isSafeInteger(m.purchasePriceFcfa) || m.purchasePriceFcfa < 0 || (m.photos?.length ?? 0) > MAX_PHOTOS
     ) errors.add("new_model_invalid");
   }
   if (keys.size !== d.newModels.length) errors.add("new_model_invalid");

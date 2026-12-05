@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 
 import { addToCartAction } from "../../cart-actions";
+import { useCartBump } from "../../_components/cart-count";
 import { IconBag, IconCheck, IconWhatsApp } from "../../_components/icons";
+import { QuantityPicker } from "../../_components/quantity-picker";
 
+import { MAX_PAIRS_PER_ORDER } from "@/lib/rules/cart";
 import type { SizeView } from "@/lib/rules/catalog";
 
 type Props = {
@@ -17,21 +20,24 @@ type Props = {
 /** Choix de la pointure et ajout au panier. Les pointures indisponibles ne sont pas sélectionnables. */
 export function BuyBox({ sizes, productName, whatsappHref }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [quantity, setQuantity] = useState(1);
   const [pending, startTransition] = useTransition();
-  const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  const [saved, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+  // Confirmation affichée dès le clic ; si le serveur refuse, elle est remplacée par la raison du refus.
+  const [message, announce] = useOptimistic(saved);
+  const bump = useCartBump();
   const selected = sizes.find((s) => s.id === selectedId) ?? null;
   const hasReserving = sizes.some((s) => s.reserving);
 
   function add() {
     if (!selected) return;
     setMessage(null);
+    const added = { kind: "ok" as const, text: `Ajoutée au panier : ${productName}, pointure ${selected.label}${quantity > 1 ? ` × ${quantity}` : ""}.` };
     startTransition(async () => {
-      const result = await addToCartAction(selected.id);
-      setMessage(
-        result.ok
-          ? { kind: "ok", text: `Ajoutée au panier : ${productName}, pointure ${selected.label}.` }
-          : { kind: "error", text: result.message },
-      );
+      announce(added);
+      bump(quantity);
+      const r = await addToCartAction(selected.id, quantity).catch(() => ({ ok: false as const, message: "Connexion impossible : vérifiez votre panier avant de réessayer." }));
+      startTransition(() => setMessage(r.ok ? added : { kind: "error", text: r.message }));
     });
   }
 
@@ -63,6 +69,7 @@ export function BuyBox({ sizes, productName, whatsappHref }: Props) {
                 }
                 onClick={() => {
                   setSelectedId(on ? null : s.id);
+                  setQuantity(1);
                   setMessage(null);
                 }}
               >
@@ -87,9 +94,16 @@ export function BuyBox({ sizes, productName, whatsappHref }: Props) {
             : "Choisissez votre pointure."}
       </p>
 
+      {selected && (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+          <span style={{ font: "700 15px var(--font-body)" }}>Quantité</span>
+          <QuantityPicker value={quantity} max={Math.min(selected.available, MAX_PAIRS_PER_ORDER)} label={`${productName}, pointure ${selected.label}`} busy={pending} onChange={(n) => { setQuantity(n); setMessage(null); }} />
+        </div>
+      )}
+
       <button type="button" className="btn btn-ink" disabled={!selected || pending} onClick={add} style={{ width: "100%", minHeight: 56 }}>
         <IconBag size={18} />
-        {pending ? "Ajout…" : selected ? `Ajouter au panier · Pointure ${selected.label}` : "Ajouter au panier"}
+        {pending ? "Ajoutée ✓" : selected ? `Ajouter au panier · ${quantity > 1 ? `${quantity} × ` : ""}Pointure ${selected.label}` : "Ajouter au panier"}
       </button>
 
       <div aria-live="polite">
@@ -114,7 +128,7 @@ export function BuyBox({ sizes, productName, whatsappHref }: Props) {
               {message.kind === "ok" && <IconCheck size={18} />}
               {message.text}
             </span>
-            {message.kind === "ok" && (
+            {message.kind === "ok" && !pending && (
               <Link href="/panier" className="ulink" style={{ minHeight: 32 }}>Voir le panier</Link>
             )}
           </div>

@@ -34,6 +34,7 @@ export type TrackedOrder = {
   arrivedAt: Date | null;
   /** Une paire au moins vient d'un quota de précommande : la frise ajoute fournisseur et arrivée. */
   isPreorder: boolean;
+  campaign: { name: string; endsAt: Date } | null;
   handedAt: Date | null;
   deliveredAt: Date | null;
   cancelledAt: Date | null;
@@ -65,6 +66,8 @@ export async function getTrackedOrder(token: string, client: Db | TxClient = get
     supplier_ordered_at: string | null;
     arrived_at: string | null;
     pre: boolean;
+    campaign_name: string | null;
+    campaign_ends_at: string | null;
     handed_at: string | null;
     delivered_at: string | null;
     cancelled_at: string | null;
@@ -76,6 +79,12 @@ export async function getTrackedOrder(token: string, client: Db | TxClient = get
     SELECT o.id, o.reference, o.status, o.first_name, o.last_name, c.phone_e164 AS phone,
            o.reserved_at, o.expires_at, o.paid_at, o.supplier_ordered_at, o.arrived_at, o.handed_at, o.delivered_at, o.cancelled_at,
            EXISTS (SELECT 1 FROM order_items oi WHERE oi.order_id = o.id AND oi.quota_id IS NOT NULL) AS pre,
+           (SELECT pc.name FROM order_items oi2 JOIN preorder_quotas q ON q.id = oi2.quota_id
+              JOIN preorder_campaign_products cp ON cp.id = q.campaign_product_id JOIN preorder_campaigns pc ON pc.id = cp.campaign_id
+              WHERE oi2.order_id = o.id LIMIT 1) AS campaign_name,
+           (SELECT pc.ends_at FROM order_items oi2 JOIN preorder_quotas q ON q.id = oi2.quota_id
+              JOIN preorder_campaign_products cp ON cp.id = q.campaign_product_id JOIN preorder_campaigns pc ON pc.id = cp.campaign_id
+              WHERE oi2.order_id = o.id LIMIT 1) AS campaign_ends_at,
            o.subtotal_fcfa AS subtotal, o.discount_fcfa AS discount, o.total_fcfa AS total,
            oc.refund_fcfa AS refund
     FROM orders o
@@ -119,6 +128,7 @@ export async function getTrackedOrder(token: string, client: Db | TxClient = get
     supplierOrderedAt: o.supplier_ordered_at ? new Date(o.supplier_ordered_at) : null,
     arrivedAt: o.arrived_at ? new Date(o.arrived_at) : null,
     isPreorder: o.pre,
+    campaign: o.campaign_name ? { name: o.campaign_name, endsAt: new Date(o.campaign_ends_at!) } : null,
     handedAt: o.handed_at ? new Date(o.handed_at) : null,
     deliveredAt: o.delivered_at ? new Date(o.delivered_at) : null,
     cancelledAt: o.cancelled_at ? new Date(o.cancelled_at) : null,

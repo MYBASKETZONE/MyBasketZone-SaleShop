@@ -83,7 +83,7 @@ export function MobileMenu({ categories, cartBadge, cartLabel, whatsappHref }: P
                 <IconClose size={22} />
               </button>
               <Link href="/" aria-label="Mybasketzone, accueil" style={{ display: "flex", minHeight: 44, alignItems: "center" }}>
-                <Wordmark color="#FFFFFF" />
+                <Wordmark tone="blanc" height={46} />
               </Link>
               <Link href="/panier" aria-label="Panier" style={{ position: "relative", width: 44, height: 44, display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <IconCartInline />

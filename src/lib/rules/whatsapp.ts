@@ -11,9 +11,39 @@ export function whatsappLink(phoneE164: string | null | undefined, message?: str
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;
 }
 
-/** Message prérempli de confirmation d'une commande (CdC §4.2). */
-export function confirmationMessage(reference: string): string {
-  return `Bonjour, je confirme ma commande ${reference}`;
+export type PreorderNote = {
+  campaignName: string;
+  /** Date de fin de campagne, déjà formatée (« 14 déc. 2026 »). */
+  endsLabel: string;
+  /** « 530 · EU 42 » par paire. */
+  pairs: string[];
+};
+
+/**
+ * Message prérempli de confirmation d'une commande (CdC §4.2). En précommande, il rappelle la campagne, les paires
+ * et que l'arrivage vient après la campagne : l'équipe sait tout de suite de quoi il s'agit, le client aussi.
+ * Le montant n'y figure jamais (celui qui fait foi est sur la page de suivi).
+ */
+export function confirmationMessage(reference: string, preorder?: PreorderNote | null): string {
+  if (!preorder) return `Bonjour, je confirme ma commande ${reference}`;
+  return [
+    "Bonjour 👋",
+    `Je confirme ma précommande ${reference} (${preorder.campaignName}) :`,
+    ...preorder.pairs.map((p) => `• ${p}`),
+    `J’ai bien noté que ma paire arrive après la fin de la campagne (${preorder.endsLabel}).`,
+    "Envoyez-moi les moyens de paiement, merci !",
+  ].join("\n");
+}
+
+/** Message que l'équipe copie quand une précommande est arrivée en boutique. */
+export function arrivalMessage(input: { firstName: string; reference: string; pairs: string[]; trackingUrl: string }): string {
+  return [
+    `Bonne nouvelle ${input.firstName} 🎉`,
+    `Votre précommande ${input.reference} est arrivée en boutique :`,
+    ...input.pairs.map((p) => `• ${p}`),
+    "Dites-nous où et quand vous la faire livrer.",
+    `Suivi : ${input.trackingUrl}`,
+  ].join("\n");
 }
 
 /** Message prérempli depuis la page de suivi. */

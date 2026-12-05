@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import "@/styles/torn-tokens-composants.css";
 import "./client.css";
 
+import { CartCountProvider } from "./_components/cart-count";
 import { Footer } from "./_components/footer";
 import { PaperFilters } from "./_components/filters-defs";
 import { Header } from "./_components/header";
@@ -25,8 +26,10 @@ export default function ClientLayout({ children }: { children: ReactNode }) {
   return (
     <div className={`mbz ${inter.variable} ${montserrat.variable} ${unbounded.variable}`}>
       <PaperFilters />
-      <Header />
-      <main>{children}</main>
+      <CartCountProvider>
+        <Header />
+        <main>{children}</main>
+      </CartCountProvider>
       <Footer />
     </div>
   );

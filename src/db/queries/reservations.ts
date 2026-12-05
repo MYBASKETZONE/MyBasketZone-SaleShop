@@ -1,9 +1,10 @@
 import { sql } from "drizzle-orm";
 
 import { type TxClient, withTransaction } from "@/db/client";
-import { customers, orderEvents, settings } from "@/db/schema";
+import { customers, orderEvents, promoRedemptions, settings } from "@/db/schema";
 import { interruptExpiredOrders } from "@/db/queries/orders-expiry";
 import { insertOrderRow } from "@/db/queries/order-row";
+import { checkPromoInTx } from "@/db/queries/promo";
 import { reserveQuotaPairsInTx } from "@/db/queries/reservations-quota";
 import {
   checkReservationLimits,
@@ -25,6 +26,8 @@ export type ReserveOrderInput = {
    * Exclusif avec `productSizeIds` : une précommande et des paires en stock ne se mélangent pas (decisions.md).
    */
   quotaIds?: string[];
+  /** Code promo saisi au panier ; `targetSourceId` = pointure ou quota de la paire choisie. Revérifié ici. */
+  promo?: { code: string; targetSourceId: string | null } | null;
 };
 
 type LimitFailure = Extract<ReservationLimitResult, { ok: false }>;
@@ -40,6 +43,7 @@ export type ReserveOrderResult =
     }
   | LimitFailure
   | { ok: false; reason: "invalid_phone" | "invalid_name" | "unknown_size" | "mixed_order" | "mixed_campaigns" }
+  | { ok: false; reason: "promo_refused"; message: string }
   | { ok: false; reason: "unavailable"; unavailableSizeIds: string[] };
 
 const E164 = /^\+[1-9][0-9]{7,14}$/;
@@ -169,6 +173,19 @@ export async function reserveOrderInTx(
   // 6. La commande (référence et lien aléatoires ; nouvel essai en cas de doublon).
   const pairs = input.productSizeIds.map((id) => byId.get(id)!);
   const subtotal = pairs.reduce((sum, p) => sum + p.price, 0);
+  // Code promo : vérifié AVANT de créer la commande (un refus n'écrit rien).
+  let discount: { index: number; amount: number; codeId: string; code: string; limitPerPhone: boolean } | null = null;
+  if (input.promo) {
+    const promo = await checkPromoInTx(tx, {
+      code: input.promo.code,
+      customerId: customer.id,
+      lines: pairs.map((p, i) => ({ key: String(i), productId: p.product_id, priceFcfa: p.price, preorder: null })),
+      wantedKey: wantedIndex(input.productSizeIds, input.promo.targetSourceId),
+      now: new Date(),
+    });
+    if (!promo.ok) return { ok: false, reason: "promo_refused", message: promo.message };
+    discount = { index: Number(promo.targetKey), amount: promo.discountFcfa, codeId: promo.codeId, code: promo.code, limitPerPhone: promo.limitPerPhone };
+  }
   const created = await insertOrderRow(tx, {
     customerId: customer.id,
     firstName,
@@ -176,16 +193,18 @@ export async function reserveOrderInTx(
     deviceId: input.deviceId,
     ipHash: input.ipHash ?? null,
     subtotal,
+    discount: discount?.amount ?? 0,
     expiresAt: sql`clock_timestamp() + make_interval(hours => ${config.reservationHours})`,
   });
 
   // 7. Une ligne par paire, par insertion CONDITIONNELLE (défense en profondeur : même sans
   //    le verrou ci-dessus, aucune ligne n'est insérée s'il n'y a plus de paire disponible).
-  for (const pair of pairs) {
+  for (const [index, pair] of pairs.entries()) {
+    const pairDiscount = discount?.index === index ? discount.amount : 0;
     const inserted = await tx.execute(sql`
       INSERT INTO order_items
-        (order_id, product_id, product_size_id, product_name, size_x10, unit_price_fcfa, unit_cost_fcfa, created_at)
-      SELECT ${created.id}, ps.product_id, ps.id, ${pair.name}, ps.size_x10, ${pair.price}, ${pair.cost}, clock_timestamp()
+        (order_id, product_id, product_size_id, product_name, size_x10, unit_price_fcfa, unit_cost_fcfa, discount_fcfa, created_at)
+      SELECT ${created.id}, ps.product_id, ps.id, ${pair.name}, ps.size_x10, ${pair.price}, ${pair.cost}, ${pairDiscount}, clock_timestamp()
       FROM product_sizes ps
       WHERE ps.id = ${pair.id}
         AND ps.offered
@@ -199,13 +218,16 @@ export async function reserveOrderInTx(
       // Ne doit jamais arriver sous verrou : on annule toute la transaction.
       throw new Error(`Réservation incohérente pour la pointure ${pair.id}.`);
     }
+    if (discount && discount.index === index) {
+      await tx.insert(promoRedemptions).values({ codeId: discount.codeId, orderId: created.id, orderItemId: (inserted.rows[0] as { id: string }).id, customerId: customer.id, discountFcfa: discount.amount, limitPerPhone: discount.limitPerPhone });
+    }
   }
 
   await tx.insert(orderEvents).values({
     orderId: created.id,
     type: "created",
     actorId: null,
-    data: { pairs: pairs.length, totalFcfa: subtotal },
+    data: { pairs: pairs.length, totalFcfa: subtotal - (discount?.amount ?? 0), ...(discount ? { promo: discount.code, discountFcfa: discount.amount } : {}) },
   });
 
   return {
@@ -214,6 +236,12 @@ export async function reserveOrderInTx(
     reference: created.reference,
     trackingToken: created.trackingToken,
     expiresAt: created.expiresAt,
-    totalFcfa: subtotal,
+    totalFcfa: subtotal - (discount?.amount ?? 0),
   };
+}
+
+/** Position de la paire choisie pour la remise (première paire de cette pointure ou de ce quota). */
+export function wantedIndex(sourceIds: readonly string[], target: string | null): string | null {
+  const i = target ? sourceIds.indexOf(target) : -1;
+  return i < 0 ? null : String(i);
 }

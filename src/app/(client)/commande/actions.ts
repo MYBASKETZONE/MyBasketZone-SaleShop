@@ -6,12 +6,13 @@ import { headers } from "next/headers";
 import { after } from "next/server";
 import { redirect } from "next/navigation";
 
-import { getCartLines, removeCartItems } from "@/db/queries/cart";
+import { clearCartPromo, getCartLines, getCartPromo, removeCartItems, toPromoLines } from "@/db/queries/cart";
 import { getShopInfo } from "@/db/queries/shop";
 import { reserveOrder } from "@/db/queries/reservations";
 import { withTransaction } from "@/db/client";
 import { getOrCreateDeviceId, readCartTokenHash } from "@/lib/client-cookies";
 import { cartLineStatuses, cartLots, pickLot } from "@/lib/rules/cart";
+import { evaluatePromo } from "@/lib/rules/promo";
 import { parseCheckout, type CheckoutErrors } from "@/lib/rules/checkout";
 import { failureMessage } from "@/lib/rules/checkout-errors";
 import { notifyNewOrder } from "@/lib/push";
@@ -65,6 +66,15 @@ export async function placeOrderAction(_prev: PlaceOrderState, formData: FormDat
     };
   }
 
+  // Code promo du panier : joint à la commande s'il vise une paire de ce lot. S'il n'est plus valable, on le joint
+  // quand même pour que la réservation REFUSE avec son motif : jamais une commande au plein tarif sans le dire.
+  const cartPromo = await getCartPromo(tokenHash);
+  let promo: { code: string; targetSourceId: string | null } | null = null;
+  if (cartPromo) {
+    const e = evaluatePromo(cartPromo.promo, toPromoLines(lines), new Date(), cartPromo.wantedItemId);
+    if (e.ok) promo = { code: cartPromo.promo.code, targetSourceId: lines.find((l) => l.itemId === e.targetKey)?.sourceId ?? null };
+    else if (e.reason !== "no_eligible_pair" && e.reason !== "preorder_forbidden") promo = { code: cartPromo.promo.code, targetSourceId: null };
+  }
   const forwarded = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim();
   let result;
   try {
@@ -76,6 +86,7 @@ export async function placeOrderAction(_prev: PlaceOrderState, formData: FormDat
       ipHash: forwarded ? hashIp(forwarded) : null,
       productSizeIds: lot.kind === "stock" ? lines.map((l) => l.sourceId!) : [],
       quotaIds: lot.kind === "preorder" ? lines.map((l) => l.quotaId!) : [],
+      promo,
     });
   } catch {
     return { message: "La commande n’a pas pu être envoyée : la connexion a été interrompue. Rien n’a été réservé, votre panier et vos coordonnées sont conservés.", values: raw };
@@ -92,7 +103,12 @@ export async function placeOrderAction(_prev: PlaceOrderState, formData: FormDat
   }
 
   // Seul le lot commandé quitte le panier : le reste (l'autre lot) est conservé.
-  if (tokenHash) await withTransaction((tx) => removeCartItems(tx, tokenHash, lines.map((l) => l.itemId)));
+  if (tokenHash) {
+    await withTransaction(async (tx) => {
+      await removeCartItems(tx, tokenHash, lines.map((l) => l.itemId));
+      if (promo) await clearCartPromo(tx, tokenHash); // le code a servi
+    });
+  }
   // Alerte du personnel APRÈS la réponse au client : un envoi lent ou en échec ne retarde jamais la commande.
   const { orderId, reference, totalFcfa } = result;
   after(() => notifyNewOrder({ orderId, reference, totalFcfa, pairs: lines.length }));

@@ -84,6 +84,7 @@ export function PreorderTerms() {
           <strong>J’accepte les conditions de précommande.</strong> La paire est commandée au fournisseur après la fin de la campagne et arrive ensuite en boutique. Un éventuel échange à l’arrivage se règle avec l’équipe sur WhatsApp.
         </span>
       </label>
+      <a href="/cgv#precommande" target="_blank" rel="noopener" className="ulink" style={{ alignSelf: "flex-start", fontSize: 13.5, minHeight: 32 }}>Lire les conditions de précommande</a>
       <FieldError id="err-terms">{termsError}</FieldError>
     </div>
   );
@@ -104,9 +105,14 @@ export function CheckoutMessage() {
 export function CheckoutSubmit() {
   const { pending } = useFormStatus();
   return (
+    <>
     <button type="submit" className="btn btn-wa" disabled={pending} style={{ width: "100%", minHeight: 58 }}>
       <IconWhatsApp size={20} />
       {pending ? "Réservation en cours…" : "Réserver et ouvrir WhatsApp"}
     </button>
+    <p style={{ textAlign: "center", fontSize: 12.5, color: "var(--text-2)", marginTop: 8 }}>
+      En réservant, vous acceptez les <a href="/cgv" target="_blank" rel="noopener" className="ulink">conditions de vente</a>.
+    </p>
+    </>
   );
 }

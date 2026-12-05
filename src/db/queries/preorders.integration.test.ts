@@ -99,7 +99,7 @@ describe("campagnes de précommande", () => {
         draft("new:a", {
           fees: [{ label: "Transport", amountFcfa: 3000 }],
           allowPromo: true,
-          newModels: [{ key: "a", name: `1906R ${tag}`, brandId: brand.id, categoryId: category.id, salePriceFcfa: 90_000, purchasePriceFcfa: 55_000 }],
+          newModels: [{ key: "a", name: `1906R ${tag}`, brandId: brand.id, categoryId: category.id, salePriceFcfa: 90_000, purchasePriceFcfa: 55_000, photos: [{ url: "https://res.cloudinary.com/demo/image/upload/v1/mybasketzone/products/a.jpg", publicId: "mybasketzone/products/a", label: "Profil" }] }],
         }),
       );
       expect(r.ok).toBe(true);
@@ -111,6 +111,9 @@ describe("campagnes de précommande", () => {
       expect(p).toMatchObject({ isHidden: true, categoryId: category.id, brandId: brand.id, salePriceFcfa: 90_000, purchasePriceFcfa: 55_000, soldCount: 0 });
       const stock = await tx.execute<{ n: number }>(sql`SELECT count(*)::int AS n FROM product_sizes WHERE product_id = ${productId}`);
       expect(stock.rows[0].n).toBe(0);
+      const img = await tx.execute<{ n: number }>(sql`SELECT count(*)::int AS n FROM product_images WHERE product_id = ${productId}`);
+      expect(img.rows[0].n).toBe(1);
+      expect(detail!.quotas.length).toBeGreaterThan(0);
     });
   });
 

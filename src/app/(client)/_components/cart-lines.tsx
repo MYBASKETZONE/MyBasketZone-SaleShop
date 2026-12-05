@@ -47,6 +47,8 @@ export function PairRow({
   note,
   oldPriceFcfa,
   tag,
+  quantity = 1,
+  controls,
 }: {
   imageUrl: string | null;
   brand: string | null;
@@ -60,6 +62,10 @@ export function PairRow({
   oldPriceFcfa?: number | null;
   /** Étiquette (« Précommande »). */
   tag?: string;
+  /** Nombre de paires identiques réunies sur cette ligne ; `priceFcfa` est le prix d'UNE paire. */
+  quantity?: number;
+  /** Sélecteur de quantité (panier). */
+  controls?: ReactNode;
 }) {
   return (
     <li style={{ display: "flex", flexDirection: "column", gap: 10, padding: "14px 0", borderBottom: "1px solid var(--border)" }}>
@@ -70,15 +76,24 @@ export function PairRow({
         <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 2 }}>
           {brand && <span className="f-lab" style={{ fontSize: 9, color: "var(--text-2)", letterSpacing: ".2em" }}>{brand}</span>}
           <span style={{ font: "700 15px var(--font-body)", lineHeight: 1.2 }}>{name}</span>
-          <span style={{ fontSize: 13.5, color: "var(--text-2)" }}>Pointure {formatSize(sizeX10)}</span>
+          <span style={{ fontSize: 13.5, color: "var(--text-2)" }}>
+            Pointure {formatSize(sizeX10)}
+            {quantity > 1 && <strong style={{ color: "var(--text)" }}> · × {quantity}</strong>}
+          </span>
           <span style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap", marginTop: 2 }}>
-            <span className="f-disp" style={{ fontSize: 14 }}>{formatFcfa(priceFcfa)}</span>
-            {oldPriceFcfa ? <s style={{ fontSize: 12.5, color: "var(--text-2)" }}>{formatFcfa(oldPriceFcfa)}</s> : null}
+            <span className="f-disp" style={{ fontSize: 14 }}>{formatFcfa(priceFcfa * quantity)}</span>
+            {oldPriceFcfa ? <s style={{ fontSize: 12.5, color: "var(--text-2)" }}>{formatFcfa(oldPriceFcfa * quantity)}</s> : null}
             {tag ? <span className="f-lab" style={{ fontSize: 8.5, letterSpacing: ".16em", padding: "3px 8px", borderRadius: 999, background: "var(--primary-tint)" }}>{tag}</span> : null}
           </span>
         </div>
         {action}
       </div>
+      {(controls || quantity > 1) && (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+          <span style={{ fontSize: 13, color: "var(--text-2)" }}>{quantity > 1 ? `${quantity} × ${formatFcfa(priceFcfa)}` : ""}</span>
+          {controls}
+        </div>
+      )}
       {note}
     </li>
   );

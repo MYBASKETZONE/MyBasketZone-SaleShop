@@ -1,8 +1,9 @@
 import { sql } from "drizzle-orm";
 
 import type { TxClient } from "@/db/client";
-import { orderEvents } from "@/db/schema";
+import { orderEvents, promoRedemptions } from "@/db/schema";
 import { insertOrderRow } from "@/db/queries/order-row";
+import { checkPromoInTx } from "@/db/queries/promo";
 import type { ReserveOrderInput, ReserveOrderResult } from "@/db/queries/reservations";
 
 type QuotaRow = {
@@ -14,6 +15,7 @@ type QuotaRow = {
   price: number;
   cost: number;
   open: boolean;
+  allow_promo: boolean;
   ends_at: Date;
   quota: number;
   reserved: number;
@@ -41,7 +43,7 @@ export async function reserveQuotaPairsInTx(
            (cp.purchase_price_fcfa + COALESCE((SELECT sum(f.amount_fcfa) FROM preorder_campaign_fees f WHERE f.campaign_id = c.id), 0))::int AS cost,
            (c.status = 'active' AND c.starts_at <= clock_timestamp() AND c.ends_at > clock_timestamp()
               AND p.archived_at IS NULL) AS open,
-           c.ends_at, q.quota,
+           c.ends_at, c.allow_promo, q.quota,
            (SELECT count(*)::int FROM order_items oi JOIN orders o ON o.id = oi.order_id
               WHERE oi.quota_id = q.id AND oi.state = 'reserved' AND o.status = 'pending_payment' AND o.expires_at > clock_timestamp()) AS reserved,
            (SELECT count(*)::int FROM order_items oi WHERE oi.quota_id = q.id AND oi.state = 'sold') AS paid
@@ -65,6 +67,19 @@ export async function reserveQuotaPairsInTx(
   const pairs = ctx.quotaIds.map((id) => byId.get(id)!);
   const subtotal = pairs.reduce((n, p) => n + p.price, 0);
   const endsAt = pairs[0].ends_at;
+  let discount: { index: number; amount: number; codeId: string; code: string; limitPerPhone: boolean } | null = null;
+  if (ctx.input.promo) {
+    const target = ctx.input.promo.targetSourceId ? ctx.quotaIds.indexOf(ctx.input.promo.targetSourceId) : -1;
+    const promo = await checkPromoInTx(tx, {
+      code: ctx.input.promo.code,
+      customerId: ctx.customerId,
+      lines: pairs.map((p, i) => ({ key: String(i), productId: p.product_id, priceFcfa: p.price, preorder: { campaignAllowsPromo: p.allow_promo } })),
+      wantedKey: target < 0 ? null : String(target),
+      now: new Date(),
+    });
+    if (!promo.ok) return { ok: false, reason: "promo_refused", message: promo.message };
+    discount = { index: Number(promo.targetKey), amount: promo.discountFcfa, codeId: promo.codeId, code: promo.code, limitPerPhone: promo.limitPerPhone };
+  }
   const created = await insertOrderRow(tx, {
     customerId: ctx.customerId,
     firstName: ctx.firstName,
@@ -72,14 +87,16 @@ export async function reserveQuotaPairsInTx(
     deviceId: ctx.input.deviceId,
     ipHash: ctx.input.ipHash ?? null,
     subtotal,
+    discount: discount?.amount ?? 0,
     expiresAt: sql`LEAST(clock_timestamp() + make_interval(hours => ${ctx.reservationHours}), ${new Date(endsAt).toISOString()}::timestamptz + interval '12 hours')`,
   });
 
-  for (const pair of pairs) {
+  for (const [index, pair] of pairs.entries()) {
+    const pairDiscount = discount?.index === index ? discount.amount : 0;
     const inserted = await tx.execute(sql`
       INSERT INTO order_items
-        (order_id, product_id, quota_id, product_name, size_x10, unit_price_fcfa, unit_cost_fcfa, created_at)
-      SELECT ${created.id}, cp.product_id, q.id, ${pair.name}, q.size_x10, ${pair.price}, ${pair.cost}, clock_timestamp()
+        (order_id, product_id, quota_id, product_name, size_x10, unit_price_fcfa, unit_cost_fcfa, discount_fcfa, created_at)
+      SELECT ${created.id}, cp.product_id, q.id, ${pair.name}, q.size_x10, ${pair.price}, ${pair.cost}, ${pairDiscount}, clock_timestamp()
       FROM preorder_quotas q JOIN preorder_campaign_products cp ON cp.id = q.campaign_product_id
       WHERE q.id = ${pair.id}
         AND q.quota - (
@@ -88,13 +105,16 @@ export async function reserveQuotaPairsInTx(
         ) - (SELECT count(*) FROM order_items oi WHERE oi.quota_id = q.id AND oi.state = 'sold') > 0
       RETURNING id`);
     if (inserted.rows.length !== 1) throw new Error(`Réservation incohérente pour le quota ${pair.id}.`);
+    if (discount && discount.index === index) {
+      await tx.insert(promoRedemptions).values({ codeId: discount.codeId, orderId: created.id, orderItemId: (inserted.rows[0] as { id: string }).id, customerId: ctx.customerId, discountFcfa: discount.amount, limitPerPhone: discount.limitPerPhone });
+    }
   }
 
   await tx.insert(orderEvents).values({
     orderId: created.id,
     type: "created",
     actorId: null,
-    data: { pairs: pairs.length, totalFcfa: subtotal, preorder: true },
+    data: { pairs: pairs.length, totalFcfa: subtotal - (discount?.amount ?? 0), preorder: true, ...(discount ? { promo: discount.code, discountFcfa: discount.amount } : {}) },
   });
-  return { ok: true, orderId: created.id, reference: created.reference, trackingToken: created.trackingToken, expiresAt: created.expiresAt, totalFcfa: subtotal };
+  return { ok: true, orderId: created.id, reference: created.reference, trackingToken: created.trackingToken, expiresAt: created.expiresAt, totalFcfa: subtotal - (discount?.amount ?? 0) };
 }

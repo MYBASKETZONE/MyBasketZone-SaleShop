@@ -6,15 +6,11 @@ import { getShopInfo } from "@/db/queries/shop";
 import { facet } from "@/lib/rules/catalog";
 import { whatsappLink } from "@/lib/rules/whatsapp";
 
-import { CartBadge, cartLabel } from "./cart-badge";
+import { CartBadge, CartLabel } from "./cart-badge";
 import { IconBag, IconSearch } from "./icons";
 import { Wordmark } from "./logo";
 import { MenuButtonFallback, MobileMenu } from "./mobile-menu";
 import { DesktopNav, DesktopNavFallback } from "./nav-links";
-
-async function CartLabel() {
-  return <>{await cartLabel()}</>;
-}
 
 export async function Header() {
   const [catalog, shop] = await Promise.all([getCatalog(), getShopInfo()]);
@@ -44,7 +40,7 @@ export async function Header() {
             />
           </Suspense>
           <Link href="/" aria-label="Mybasketzone, accueil" style={{ display: "flex", minHeight: 44, alignItems: "center" }}>
-            <Wordmark />
+            <Wordmark height={46} />
           </Link>
         </div>
         <div style={{ display: "flex" }}>
@@ -62,7 +58,7 @@ export async function Header() {
       {/* Desktop : logo / navigation / recherche / panier */}
       <div className="wrap hd-d hide-m">
         <Link href="/" aria-label="Mybasketzone, accueil" style={{ display: "flex", minHeight: 44, alignItems: "center" }}>
-          <Wordmark size={22} />
+          <Wordmark height={56} />
         </Link>
         <Suspense fallback={<DesktopNavFallback />}>
           <DesktopNav />

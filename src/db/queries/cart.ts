@@ -1,8 +1,10 @@
 import { and, eq, sql } from "drizzle-orm";
 
 import { type Db, getDb, type TxClient, withTransaction } from "@/db/client";
+import { findPromoByCode, findPromoById } from "@/db/queries/promo";
 import { cartItems, carts } from "@/db/schema";
 import { checkAddToCart } from "@/lib/rules/cart";
+import { evaluatePromo, PROMO_MESSAGES, type PromoCode, type PromoLine } from "@/lib/rules/promo";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -15,7 +17,7 @@ export type CartLine = {
   /** Précommande : le quota (campagne × modèle × pointure) ; null pour une paire en stock. */
   quotaId: string | null;
   /** Précommande : la campagne (une commande ne porte que sur une campagne). */
-  campaign: { id: string; name: string; slug: string } | null;
+  campaign: { id: string; name: string; slug: string; allowPromo: boolean } | null;
   /** Précommande : prix du catalogue, affiché barré à côté du prix spécial. */
   regularPriceFcfa: number | null;
   productId: string;
@@ -53,6 +55,7 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
     campaign_id: string | null;
     campaign_name: string | null;
     campaign_slug: string | null;
+    campaign_allow_promo: boolean | null;
     regular_price: number | null;
     product_id: string;
     slug: string;
@@ -66,7 +69,7 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
   }>(sql`
     SELECT * FROM (
       SELECT ci.id AS item_id, ps.id AS product_size_id, NULL::uuid AS quota_id,
-             NULL::uuid AS campaign_id, NULL::text AS campaign_name, NULL::text AS campaign_slug, NULL::int AS regular_price,
+             NULL::uuid AS campaign_id, NULL::text AS campaign_name, NULL::text AS campaign_slug, NULL::boolean AS campaign_allow_promo, NULL::int AS regular_price,
              p.id AS product_id, p.slug, p.name, b.name AS brand, ps.size_x10, p.sale_price_fcfa AS price,
              (SELECT pi.url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.position LIMIT 1) AS image_url,
              GREATEST(0, ps.stock - ps.sold - (
@@ -84,7 +87,7 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
       WHERE c.token_hash = ${tokenHash}
       UNION ALL
       SELECT ci.id, NULL::uuid, q.id,
-             pc.id, pc.name, pc.slug, p.sale_price_fcfa,
+             pc.id, pc.name, pc.slug, pc.allow_promo, p.sale_price_fcfa,
              p.id, p.slug, p.name, b.name, q.size_x10, cp.price_fcfa,
              (SELECT pi.url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.position LIMIT 1),
              GREATEST(0, q.quota
@@ -109,7 +112,7 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
     sourceId: (r.quota_id ?? r.product_size_id)!,
     productSizeId: r.product_size_id,
     quotaId: r.quota_id,
-    campaign: r.campaign_id ? { id: r.campaign_id, name: r.campaign_name!, slug: r.campaign_slug! } : null,
+    campaign: r.campaign_id ? { id: r.campaign_id, name: r.campaign_name!, slug: r.campaign_slug!, allowPromo: r.campaign_allow_promo === true } : null,
     regularPriceFcfa: r.regular_price,
     productId: r.product_id,
     slug: r.slug,
@@ -125,14 +128,14 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
 
 export type AddToCartResult =
   | { ok: true; count: number }
-  | { ok: false; reason: "cart_full" | "size_unavailable" | "not_enough_stock" | "campaign_closed" | "invalid" };
+  | { ok: false; reason: "cart_full" | "over_limit" | "size_unavailable" | "not_enough_stock" | "campaign_closed" | "invalid" };
 
 /**
  * Ajoute une paire au panier. `tokenHash` null : un panier est créé avec `newTokenHash`.
  * Le panier est verrouillé (FOR UPDATE) : deux ajouts simultanés ne dépassent pas 3 paires.
  */
 export function addToCart(
-  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; productSizeId: string },
+  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; productSizeId: string; quantity?: number },
 ): Promise<AddToCartResult> {
   if (!UUID.test(input.productSizeId)) return Promise.resolve({ ok: false, reason: "invalid" });
   return withTransaction((tx) => addToCartInTx(tx, input));
@@ -140,7 +143,7 @@ export function addToCart(
 
 export async function addToCartInTx(
   tx: TxClient,
-  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; productSizeId: string },
+  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; productSizeId: string; quantity?: number },
 ): Promise<AddToCartResult> {
   // Pointure vendable ? (visible, proposée) et disponibilité en direct.
   const found = await tx.execute<{ available: number }>(sql`
@@ -172,7 +175,8 @@ export async function addToCartInTx(
     sameSizeInCart = counts.rows[0].same;
   }
 
-  const check = checkAddToCart({ pairsInCart, sameSizeInCart, available });
+  const quantity = input.quantity ?? 1;
+  const check = checkAddToCart({ pairsInCart, sameSizeInCart, available, quantity });
   if (!check.ok) return check;
 
   if (!cartId) {
@@ -182,9 +186,11 @@ export async function addToCartInTx(
     cartId = created.id;
   }
   // `clock_timestamp()` : l'ordre d'ajout reste exact même si plusieurs ajouts partagent une transaction.
-  await tx.insert(cartItems).values({ cartId, productSizeId: input.productSizeId, createdAt: sql`clock_timestamp()` });
+  for (let i = 0; i < quantity; i++) {
+    await tx.insert(cartItems).values({ cartId, productSizeId: input.productSizeId, createdAt: sql`clock_timestamp()` });
+  }
   await tx.update(carts).set({ lastSeenAt: sql`now()` }).where(eq(carts.id, cartId));
-  return { ok: true, count: pairsInCart + 1 };
+  return { ok: true, count: pairsInCart + quantity };
 }
 
 /**
@@ -192,7 +198,7 @@ export async function addToCartInTx(
  * commande qui les sépare). Même verrou du panier que pour le stock : jamais plus de 3 paires.
  */
 export function addQuotaToCart(
-  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; quotaId: string },
+  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; quotaId: string; quantity?: number },
 ): Promise<AddToCartResult> {
   if (!UUID.test(input.quotaId)) return Promise.resolve({ ok: false, reason: "invalid" });
   return withTransaction((tx) => addQuotaToCartInTx(tx, input));
@@ -200,7 +206,7 @@ export function addQuotaToCart(
 
 export async function addQuotaToCartInTx(
   tx: TxClient,
-  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; quotaId: string },
+  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; quotaId: string; quantity?: number },
 ): Promise<AddToCartResult> {
   const found = await tx.execute<{ available: number; open: boolean }>(sql`
     SELECT GREATEST(0, q.quota
@@ -232,7 +238,8 @@ export async function addQuotaToCartInTx(
     pairsInCart = counts.rows[0].total;
     sameInCart = counts.rows[0].same;
   }
-  const check = checkAddToCart({ pairsInCart, sameSizeInCart: sameInCart, available });
+  const quantity = input.quantity ?? 1;
+  const check = checkAddToCart({ pairsInCart, sameSizeInCart: sameInCart, available, quantity });
   if (!check.ok) return check;
 
   if (!cartId) {
@@ -240,9 +247,36 @@ export async function addQuotaToCartInTx(
     const [created] = await tx.insert(carts).values({ tokenHash }).returning({ id: carts.id });
     cartId = created.id;
   }
-  await tx.insert(cartItems).values({ cartId, quotaId: input.quotaId, createdAt: sql`clock_timestamp()` });
+  for (let i = 0; i < quantity; i++) {
+    await tx.insert(cartItems).values({ cartId, quotaId: input.quotaId, createdAt: sql`clock_timestamp()` });
+  }
   await tx.update(carts).set({ lastSeenAt: sql`now()` }).where(eq(carts.id, cartId));
-  return { ok: true, count: pairsInCart + 1 };
+  return { ok: true, count: pairsInCart + quantity };
+}
+
+/**
+ * Amène une ligne du panier (une pointure, ou un quota) à la quantité voulue. Absolu et rejouable : plusieurs clics
+ * rapides ne se contredisent pas. Retirer est toujours permis ; ajouter repasse par les contrôles habituels
+ * (3 paires au maximum, disponible), sous le même verrou du panier.
+ */
+export async function setCartQuantityInTx(
+  tx: TxClient,
+  input: { tokenHash: string; sourceId: string; preorder: boolean; quantity: number },
+): Promise<AddToCartResult> {
+  const cart = (await tx.execute<{ id: string }>(sql`SELECT id FROM carts WHERE token_hash = ${input.tokenHash} FOR UPDATE`)).rows[0];
+  if (!cart) return { ok: false, reason: "invalid" };
+  const column = input.preorder ? sql`quota_id` : sql`product_size_id`;
+  const current = (await tx.execute<{ id: string }>(sql`SELECT id FROM cart_items WHERE cart_id = ${cart.id} AND ${column} = ${input.sourceId} ORDER BY created_at, id`)).rows;
+  if (current.length === 0) return { ok: false, reason: "invalid" };
+  if (input.quantity < current.length) {
+    const drop = current.slice(input.quantity).map((r) => r.id);
+    await tx.delete(cartItems).where(sql`${cartItems.id} IN (${sql.join(drop.map((id) => sql`${id}`), sql`, `)})`);
+  } else if (input.quantity > current.length) {
+    const base = { tokenHash: input.tokenHash, newTokenHash: async () => input.tokenHash, quantity: input.quantity - current.length };
+    return input.preorder ? addQuotaToCartInTx(tx, { ...base, quotaId: input.sourceId }) : addToCartInTx(tx, { ...base, productSizeId: input.sourceId });
+  }
+  const total = await tx.execute<{ n: number }>(sql`SELECT count(*)::int AS n FROM cart_items WHERE cart_id = ${cart.id}`);
+  return { ok: true, count: total.rows[0].n };
 }
 
 export async function removeCartItem(tokenHash: string | null, itemId: string): Promise<void> {
@@ -267,4 +301,51 @@ export async function removeCartItems(tx: TxClient, tokenHash: string, itemIds: 
 export async function emptyCart(tx: TxClient, tokenHash: string): Promise<void> {
   const [cart] = await tx.select({ id: carts.id }).from(carts).where(eq(carts.tokenHash, tokenHash));
   if (cart) await tx.delete(cartItems).where(eq(cartItems.cartId, cart.id));
+}
+
+/* ------------------------------------------------------------- code promo */
+
+/** Les lignes du panier vues par les règles de code promo. */
+export function toPromoLines(lines: readonly CartLine[]): PromoLine[] {
+  return lines.map((l) => ({
+    key: l.itemId,
+    productId: l.productId,
+    priceFcfa: l.priceFcfa,
+    preorder: l.campaign ? { campaignAllowsPromo: l.campaign.allowPromo } : null,
+  }));
+}
+
+/** Code enregistré sur le panier (relu à chaque affichage : dates et utilisations changent) et paire choisie. */
+export async function getCartPromo(tokenHash: string | null, client: Db | TxClient = getDb()): Promise<{ promo: PromoCode; wantedItemId: string | null } | null> {
+  if (!tokenHash) return null;
+  const [cart] = await (client as Db).select({ codeId: carts.promoCodeId, itemId: carts.promoCartItemId }).from(carts).where(eq(carts.tokenHash, tokenHash));
+  if (!cart?.codeId) return null;
+  const promo = await findPromoById(client, cart.codeId);
+  return promo ? { promo, wantedItemId: cart.itemId } : null;
+}
+
+/** Enregistre un code sur le panier s'il s'applique à au moins une paire. Il ne réserve aucune utilisation. */
+export async function applyCartPromoInTx(tx: TxClient, tokenHash: string, text: string, now: Date): Promise<{ ok: true; code: string } | { ok: false; message: string }> {
+  const lines = await getCartLines(tokenHash, tx);
+  if (lines.length === 0) return { ok: false, message: "Votre panier est vide." };
+  const promo = await findPromoByCode(tx, text);
+  const evaluation = evaluatePromo(promo, toPromoLines(lines), now);
+  if (!evaluation.ok) return { ok: false, message: PROMO_MESSAGES[evaluation.reason] };
+  await tx.update(carts).set({ promoCodeId: promo!.id, promoCartItemId: evaluation.targetKey, lastSeenAt: sql`now()` }).where(eq(carts.tokenHash, tokenHash));
+  return { ok: true, code: promo!.code };
+}
+
+/** Choix de la paire remisée (elle doit appartenir à ce panier). */
+export async function chooseCartPromoItem(tokenHash: string | null, itemId: string, client?: TxClient): Promise<void> {
+  if (!tokenHash || !UUID.test(itemId)) return;
+  const run = async (tx: TxClient) => {
+    await tx.execute(sql`
+      UPDATE carts SET promo_cart_item_id = ${itemId}
+      WHERE token_hash = ${tokenHash} AND EXISTS (SELECT 1 FROM cart_items ci WHERE ci.id = ${itemId} AND ci.cart_id = carts.id)`);
+  };
+  await (client ? run(client) : withTransaction(run));
+}
+
+export async function clearCartPromo(tx: TxClient, tokenHash: string): Promise<void> {
+  await tx.update(carts).set({ promoCodeId: null, promoCartItemId: null }).where(eq(carts.tokenHash, tokenHash));
 }
