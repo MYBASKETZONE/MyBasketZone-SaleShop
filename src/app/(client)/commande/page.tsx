@@ -3,7 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 
-import { getCartLines } from "@/db/queries/cart";
+import { getCartLines, getCartPromo } from "@/db/queries/cart";
 import { getShopInfo } from "@/db/queries/shop";
 import { readCartTokenHash } from "@/lib/client-cookies";
 import { cartLineStatuses, cartLots, pickLot } from "@/lib/rules/cart";
@@ -15,6 +15,8 @@ import { Star } from "../_components/logo";
 import { NextSteps } from "../_components/next-steps";
 import { TornPhoto } from "../_components/torn";
 
+import { promoForLines } from "../panier/promo-view";
+
 import { CheckoutFields, CheckoutForm, CheckoutMessage, CheckoutSubmit, PreorderTerms } from "./checkout-form";
 
 export const metadata: Metadata = { title: "Vos coordonnées", robots: { index: false } };
@@ -24,7 +26,8 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 async function Checkout({ searchParams }: { searchParams: SearchParams }) {
   const { lot: requested } = await searchParams;
   const lotParam = typeof requested === "string" ? requested : null;
-  const [allLines, shop] = await Promise.all([getCartLines(await readCartTokenHash()), getShopInfo()]);
+  const tokenHash = await readCartTokenHash();
+  const [allLines, shop, cartPromo] = await Promise.all([getCartLines(tokenHash), getShopInfo(), getCartPromo(tokenHash)]);
   if (allLines.length === 0) redirect("/panier");
   const statuses = cartLineStatuses(allLines);
   const lots = cartLots(allLines);
@@ -32,7 +35,8 @@ async function Checkout({ searchParams }: { searchParams: SearchParams }) {
   const problemIds = new Set(allLines.filter((l, i) => l.withdrawn || statuses[i] === "unavailable").map((l) => l.itemId));
   const lines = lot.lines;
   if (lines.some((l) => problemIds.has(l.itemId))) redirect("/panier");
-  const total = lines.reduce((sum, l) => sum + l.priceFcfa, 0);
+  const applied = promoForLines(cartPromo, lines, new Date());
+  const total = lines.reduce((sum, l) => sum + l.priceFcfa, 0) - applied.discountFcfa;
 
   return (
     <CheckoutForm lot={lot.key}>
@@ -50,7 +54,7 @@ async function Checkout({ searchParams }: { searchParams: SearchParams }) {
             ))}
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontSize: 13, color: "var(--text-2)" }}>{lines.length} {lines.length > 1 ? "paires" : "paire"}</p>
+            <p style={{ fontSize: 13, color: "var(--text-2)" }}>{lines.length} {lines.length > 1 ? "paires" : "paire"}{applied.discountFcfa > 0 ? ` · ${applied.label} −${formatFcfa(applied.discountFcfa)}` : ""}</p>
             <p className="f-disp" style={{ fontSize: 18 }}>{formatFcfa(total)}</p>
           </div>
           <Link href="/panier" className="ulink">Modifier</Link>

@@ -1,5 +1,6 @@
 import { formatFcfa } from "./money";
 import type { StoredStatus } from "./order-status";
+import { promoDiscount } from "./promo";
 
 /** Statuts où un échange est possible : la commande est payée (CdC §6.2, « après accord sur WhatsApp »). */
 export const EXCHANGE_STATUSES: readonly StoredStatus[] = ["paid", "handed_to_courier", "delivered"];
@@ -9,19 +10,40 @@ export function canExchangeStatus(status: StoredStatus): boolean {
 }
 
 export type ExchangePricingInput = {
-  /** Prix de la paire rendue et remise éventuellement accordée sur cette paire. */
+  /** Prix de la paire rendue et remise accordée sur cette paire. */
   oldPriceFcfa: number;
   oldDiscountFcfa: number;
   oldCostFcfa: number;
-  /** Nouvelle paire : prix actuel du produit et prix de revient actuel (achat + frais). */
+  /** Nouvelle paire : prix actuel du produit, remise reportée (voir `carriedDiscount`) et prix de revient actuel. */
   newPriceFcfa: number;
+  newDiscountFcfa?: number;
   newCostFcfa: number;
 };
 
+export type ExchangedPromo = { type: "fixed" | "percent"; value: number; /** Vide = tous les produits. */ productIds: readonly string[] };
+
+/** Le code vise-t-il le nouveau modèle ? Sinon il ne suit pas la paire et son utilisation est rendue. */
+export function promoFollows(promo: Pick<ExchangedPromo, "productIds">, newProductId: string): boolean {
+  return promo.productIds.length === 0 || promo.productIds.includes(newProductId);
+}
+
+/**
+ * Remise sur la nouvelle paire (Wesley, 4 déc.) :
+ *  - le code SUIT la paire échangée : appliqué au nouveau prix (un pourcentage se recalcule, un montant fixe reste
+ *    le même sans dépasser le prix) ; dates et plafond non revérifiés, l'avantage a été accordé à la commande ;
+ *  - un code limité à d'autres produits ne s'applique pas au nouveau modèle : aucune remise, et l'utilisation est
+ *    rendue au client pour un prochain achat.
+ */
+export function carriedDiscount(promo: ExchangedPromo | null, oldDiscountFcfa: number, newPriceFcfa: number, newProductId: string): number {
+  if (oldDiscountFcfa <= 0) return 0;
+  if (!promo) return Math.min(oldDiscountFcfa, newPriceFcfa);
+  return promoFollows(promo, newProductId) ? promoDiscount(promo, newPriceFcfa) : 0;
+}
+
 /**
  * Effets d'un échange (CdC §6.2 : « un écart de prix corrige le chiffre d'affaires »).
- * - `diffFcfa` : nouveau prix − ce que le client avait payé pour la paire rendue (positif = il paie plus).
- *   La remise de l'ancienne paire ne se reporte pas sur la nouvelle (decisions.md, échange).
+ * - `diffFcfa` : ce que vaut la nouvelle paire après remise − ce que le client avait payé pour la paire rendue
+ *   (positif = il paie plus).
  * - Chiffre d'affaires : + écart.
  * - Bénéfice : + écart − (prix de revient de la nouvelle paire − prix de revient de l'ancienne), car
  *   l'ancienne paire revient en stock et la nouvelle en sort.
@@ -33,7 +55,7 @@ export function exchangePricing(i: ExchangePricingInput): {
   profitDeltaFcfa: number;
 } {
   const paidBefore = i.oldPriceFcfa - i.oldDiscountFcfa;
-  const diff = i.newPriceFcfa - paidBefore;
+  const diff = i.newPriceFcfa - (i.newDiscountFcfa ?? 0) - paidBefore;
   return {
     paidBeforeFcfa: paidBefore,
     diffFcfa: diff,

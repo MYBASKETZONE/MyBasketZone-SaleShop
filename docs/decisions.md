@@ -240,8 +240,7 @@ donc Administrateur et Chargé du flow). Choix par défaut, à corriger si besoi
 - **Total de la commande** : il suit l'échange (sous-total, remise et total bougent de l'écart), pour rester égal à ce
   que le client a payé ; le plafond d'un remboursement ultérieur est donc le nouveau total. L'écran affiche « Total payé »
   et « Dont écart d'échange ».
-- **Remise** : une remise accordée sur l'ancienne paire ne se reporte pas sur la nouvelle (pas de code promo livré pour
-  l'instant). À confirmer quand les codes promo seront codés.
+- **Remise** : elle suit la nouvelle paire (décision du 4 déc., voir « Codes promo »).
 - **Pas de statut « Échange »** : le statut de la commande ne change pas (le schéma n'a pas cette valeur) ; la commande
   porte un badge « Échange enregistré » et l'historique garde la ligne. La maquette dessine aussi une étape « Échange »
   dans la frise : non reprise.
@@ -337,6 +336,31 @@ En plus de `BETTER_AUTH_URL`, chaque déploiement Netlify accepte comme origines
 exactes** (`URL`, `DEPLOY_URL`, `DEPLOY_PRIME_URL`, lues au build) : les aperçus permettent ainsi de se connecter.
 Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la production tant qu'on n'en a pas une seconde.
 
+### Codes promo, photos, messages de précommande, CGV (4 déc.)
+
+- **Numéro WhatsApp de la boutique** : +229 01 56 68 57 67 (enregistré dans Paramètres).
+- **Codes promo** (CdC §6.3, §7) : Administrateur seulement (`promo.manage`). Montant fixe (≥ 500 FCFA) ou pourcentage
+  (1 à 90 %), dates de début et de fin (jours du Bénin, fin incluse), nombre d'utilisations obligatoire, produits au choix,
+  « 1 utilisation par numéro » activé par défaut. On désactive un code, on ne le supprime pas.
+  - Une seule paire remisée par commande ; sans choix du client, la plus avantageuse. Pourcentage arrondi au franc, remise
+    plafonnée au prix de la paire.
+  - **Précommande : double autorisation** (le code ET la campagne).
+  - Vérifié sous verrou à la commande ; un code devenu invalide fait **refuser** la commande avec son motif (jamais une
+    commande au plein tarif sans le dire). Utilisations = consommées + réservées par des commandes non expirées. Libérer la
+    paire remisée rend l'utilisation. Un paiement tardif reprend l'utilisation.
+  - **Échange : la remise suit la nouvelle paire** (Wesley, 4 déc.). Le même code s'applique au nouveau prix (pourcentage
+    recalculé ; montant fixe conservé sans dépasser le prix), l'utilisation du code est rattachée à la nouvelle paire,
+    l'écart se calcule après remise. Dates et plafond non revérifiés.
+  - **Code limité à des produits, échange vers un modèle non visé** (Wesley, 4 déc.) : aucune remise sur la nouvelle paire ;
+    l'utilisation est **rendue** au code et reste utilisable par le client pour un prochain achat, dans les dates du code.
+- **Nouveau modèle de l'assistant** : jusqu'à 6 photos envoyées depuis l'assistant ; la première sert de vignette.
+- **Messages de précommande** (proposition) : la confirmation du client cite la campagne, les paires et « la paire arrive
+  après la fin de la campagne (date) » ; la réponse de l'équipe annonce la commande fournisseur ; sur une commande
+  « Arrivée en boutique », un message « Bonne nouvelle » prêt à copier ou à ouvrir dans WhatsApp.
+- **CGV** (`/cgv`) : version **provisoire**, bandeau visible. Les passages « à valider » sont des propositions de Claude
+  (annulation, échange 48 h, remboursement 7 jours, précommande après commande fournisseur, données). Mentions légales à
+  compléter (raison sociale, adresse, RCCM, IFU). Retirer `DRAFT` dans la page une fois validé.
+
 ---
 
 ## Points ouverts (ne pas trancher seul : demander)
@@ -358,5 +382,5 @@ Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la produ
 - [ ] Hébergement de production avant la semaine 6 : Netlify Free, Netlify Personal ou Vercel Pro.
 - [ ] Date de prise en compte des remboursements (CdC §10) : appliquée comme décrit au §9, à confirmer
       formellement.
-- [ ] Rédaction des CGV : annulation, remboursement, conditions de précommande.
+- [ ] **CGV : valider la proposition** de la page `/cgv` (annulation, échange, remboursement, données) et fournir les mentions légales.
 - [ ] Identifiants et accès pour les tests en production (comptes, Cloudflare) : demandés par Andy.

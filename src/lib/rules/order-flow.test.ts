@@ -89,3 +89,12 @@ describe("actions d'une précommande", () => {
     }
   });
 });
+
+describe("message de réponse d'une précommande", () => {
+  it("salue la campagne et annonce la suite", () => {
+    const m = replyMessage({ firstName: "Afi", reference: "MBZ-1", totalFcfa: 43_000, expiresAtLabel: "18:00", trackingUrl: "https://x.test/s", preorder: { campaignName: "Drop janvier", endsLabel: "14 déc. 2026" } });
+    expect(m).toContain("merci pour votre précommande MBZ-1 (Drop janvier)");
+    expect(m).toContain("après la fin de la campagne (14 déc. 2026)");
+    expect(replyMessage({ firstName: "Afi", reference: "MBZ-1", totalFcfa: 1000, expiresAtLabel: "18:00", trackingUrl: "u" })).not.toContain("fournisseur");
+  });
+});

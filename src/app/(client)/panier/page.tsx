@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { type CartLine, getCartLines } from "@/db/queries/cart";
+import { type CartLine, getCartLines, getCartPromo } from "@/db/queries/cart";
 import { getShopInfo } from "@/db/queries/shop";
 import { readCartTokenHash } from "@/lib/client-cookies";
 import { cartLineStatuses, cartLots } from "@/lib/rules/cart";
@@ -15,6 +15,8 @@ import { IconChevron, IconChevronLeft, IconWarning } from "../_components/icons"
 import { Star } from "../_components/logo";
 import { NextSteps } from "../_components/next-steps";
 
+import { PromoBox } from "./promo-box";
+import { promoForLines } from "./promo-view";
 import { RemoveButton } from "./remove-button";
 
 export const metadata: Metadata = { title: "Panier", robots: { index: false } };
@@ -75,8 +77,10 @@ function Lines({ lines, problems, hours, title, headerRight }: { lines: CartLine
 }
 
 async function Cart() {
-  const [lines, shop] = await Promise.all([getCartLines(await readCartTokenHash()), getShopInfo()]);
+  const tokenHash = await readCartTokenHash();
+  const [lines, shop, cartPromo] = await Promise.all([getCartLines(tokenHash), getShopInfo(), getCartPromo(tokenHash)]);
   if (lines.length === 0) return <EmptyCart hours={shop.reservationHours} />;
+  const applied = promoForLines(cartPromo, lines, new Date());
 
   const statuses = cartLineStatuses(lines);
   const problems = new Set(lines.filter((l, i) => l.withdrawn || statuses[i] === "unavailable").map((l) => l.itemId));
@@ -91,9 +95,11 @@ async function Cart() {
           <IconWarning size={18} />
           Une précommande et des paires en stock ne peuvent pas être dans la même commande. Commandez d’abord une partie : le reste de votre panier est conservé.
         </p>
+        <PromoBox promo={applied.view} />
         {lots.map((lot) => {
+          const lotDiscount = lot.lines.some((l) => l.itemId === applied.itemId) ? applied.discountFcfa : 0;
           const lotProblem = lot.lines.some((l) => problems.has(l.itemId));
-          const subtotal = lot.lines.reduce((n, l) => n + l.priceFcfa, 0);
+          const subtotal = lot.lines.reduce((n, l) => n + l.priceFcfa, 0) - lotDiscount;
           return (
             <section key={lot.key} aria-label={lot.label} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <Lines lines={lot.lines} problems={problems} hours={hours} title={lot.label} headerRight={<PairsCounter count={lot.lines.length} compact />} />
@@ -123,7 +129,8 @@ async function Cart() {
       <div className="hide-d cart-grid">
         <PairsCounter count={lines.length} />
         <Lines lines={lines} problems={problems} hours={hours} />
-        <Ticket count={lines.length} subtotalFcfa={subtotal} totalFcfa={subtotal} />
+        <PromoBox promo={applied.view} />
+        <Ticket count={lines.length} subtotalFcfa={subtotal} discountFcfa={applied.discountFcfa} discountLabel={applied.label} totalFcfa={subtotal - applied.discountFcfa} />
         {blocked ? (
           <button type="button" className="btn btn-ink" disabled style={{ width: "100%", minHeight: 58 }}>Passer commande</button>
         ) : (
@@ -154,7 +161,8 @@ async function Cart() {
               </section>
             </div>
             <aside style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              <Ticket count={lines.length} subtotalFcfa={subtotal} totalFcfa={subtotal} />
+              <PromoBox promo={applied.view} />
+              <Ticket count={lines.length} subtotalFcfa={subtotal} discountFcfa={applied.discountFcfa} discountLabel={applied.label} totalFcfa={subtotal - applied.discountFcfa} />
               {preorder && <PreorderTerms />}
               <CheckoutMessage />
               {blocked ? (

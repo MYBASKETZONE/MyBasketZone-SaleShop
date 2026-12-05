@@ -11,7 +11,12 @@ import { EMPTY_WIZARD, stepErrors, toDraft, totalQuota, WIZARD_STEPS, type Wizar
 import { marginRatePercent } from "@/lib/rules/product";
 import { allSizes, formatSize } from "@/lib/rules/sizes";
 
+import { thumbnailUrl } from "@/lib/rules/catalog";
+import { MAX_PHOTOS, nextAngle, type PhotoInput } from "@/lib/rules/photos";
+
 import { Icon } from "../../_components/icons";
+import { signPhotoUploadAction } from "../products/actions";
+import { uploadPhoto } from "../products/upload-photo";
 
 import { createCampaignAction } from "./actions";
 
@@ -127,6 +132,30 @@ function StepModels({ s, set, setModel, models, brands, categories }: StepProps 
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [nm, setNm] = useState({ name: "", brandId: "", categoryId: "", sale: "", buy: "" });
+  const [photos, setPhotos] = useState<PhotoInput[]>([]);
+  const [uploading, setUploading] = useState(0);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+
+  async function addPhotos(files: FileList) {
+    const room = MAX_PHOTOS - photos.length;
+    const batch = [...files].slice(0, Math.max(0, room));
+    setPhotoError(files.length > batch.length ? `${MAX_PHOTOS} photos au maximum.` : null);
+    if (batch.length === 0) return;
+    const signed = await signPhotoUploadAction();
+    if (!signed.ok) return setPhotoError(signed.message);
+    setUploading(batch.length);
+    const added: PhotoInput[] = [];
+    for (const file of batch) {
+      try {
+        const up = await uploadPhoto(file, signed.upload);
+        added.push({ ...up, label: nextAngle([...photos, ...added].map((p) => p.label)) });
+      } catch (e) {
+        setPhotoError(e instanceof Error ? e.message : "L’envoi de la photo a échoué.");
+      }
+      setUploading((n) => n - 1);
+    }
+    setPhotos((prev) => [...prev, ...added].slice(0, MAX_PHOTOS));
+  }
 
   const term = q.trim().toLowerCase();
   const results = models.filter((m) => !s.models.some((x) => x.id === m.id) && (term === "" || `${m.brand} ${m.name}`.toLowerCase().includes(term))).slice(0, 6);
@@ -139,10 +168,12 @@ function StepModels({ s, set, setModel, models, brands, categories }: StepProps 
     const key = Math.random().toString(36).slice(2, 10);
     const brand = brands.find((b) => b.id === nm.brandId)?.name ?? "";
     set({
-      newModels: [...s.newModels, { key, name: nm.name.trim(), brandId: nm.brandId, categoryId: nm.categoryId, salePriceFcfa: digits(nm.sale), purchasePriceFcfa: digits(nm.buy) }],
+      newModels: [...s.newModels, { key, name: nm.name.trim(), brandId: nm.brandId, categoryId: nm.categoryId, salePriceFcfa: digits(nm.sale), purchasePriceFcfa: digits(nm.buy), ...(photos.length ? { photos } : {}) }],
       models: [...s.models, { id: `${NEW_MODEL_PREFIX}${key}`, name: `${brand} ${nm.name.trim()}`, brand, salePriceFcfa: digits(nm.sale), priceText: "", purchaseText: nm.buy, sizes: {} }],
     });
     setNm({ name: "", brandId: "", categoryId: "", sale: "", buy: "" });
+    setPhotos([]);
+    setPhotoError(null);
     setOpen(false);
   }
   function remove(id: string) {
@@ -217,10 +248,26 @@ function StepModels({ s, set, setModel, models, brands, categories }: StepProps 
                 <input className="input" inputMode="numeric" aria-label="Prix du catalogue" placeholder="Prix du catalogue" value={nm.sale} onChange={(e) => setNm({ ...nm, sale: e.target.value })} style={{ height: 40 }} />
                 <input className="input" inputMode="numeric" aria-label="Prix d’achat prévu" placeholder="Prix d’achat prévu" value={nm.buy} onChange={(e) => setNm({ ...nm, buy: e.target.value })} style={{ height: 40 }} />
               </div>
-              <span className="faint" style={{ fontSize: 12 }}>La fiche est créée « Masqué », sans stock, visible seulement dans la campagne. Les photos s’ajoutent ensuite depuis Produits.</span>
+              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {photos.map((p, i) => (
+                    <span key={p.publicId} style={{ position: "relative" }}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={thumbnailUrl(p.url, 160)} alt={`Photo ${i + 1}${p.label ? ` (${p.label})` : ""}`} width={64} height={64} style={{ borderRadius: 10, objectFit: "cover", border: "1px solid var(--line-2)", display: "block" }} />
+                      <button type="button" className="btn btn-secondary btn-sm btn-icon" aria-label={`Retirer la photo ${i + 1}`} onClick={() => setPhotos((prev) => prev.filter((x) => x.publicId !== p.publicId))} style={{ position: "absolute", top: -8, right: -8, width: 28, height: 28 }}><Icon name="close" small /></button>
+                    </span>
+                  ))}
+                </div>
+                <label className="btn btn-secondary btn-sm" style={{ alignSelf: "flex-start", cursor: "pointer", minHeight: 44 }}>
+                  <Icon name="plus" small />{uploading > 0 ? `Envoi… (${uploading})` : "Ajouter des photos"}
+                  <input type="file" accept="image/*" multiple hidden disabled={uploading > 0 || photos.length >= MAX_PHOTOS} onChange={(e) => { if (e.target.files) void addPhotos(e.target.files); e.target.value = ""; }} />
+                </label>
+                {photoError && <span role="alert" className="err-t">{photoError}</span>}
+              </div>
+              <span className="faint" style={{ fontSize: 12 }}>La fiche est créée « Masqué », sans stock, visible seulement dans la campagne. La première photo sert de vignette ; {MAX_PHOTOS} au maximum.</span>
               <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => setOpen(false)}>Annuler</button>
-                <button type="button" className="btn btn-primary btn-sm" disabled={!nmValid} onClick={addNew}>Ajouter à la campagne</button>
+                <button type="button" className="btn btn-primary btn-sm" disabled={!nmValid || uploading > 0} onClick={addNew}>Ajouter à la campagne</button>
               </div>
             </div>
           )}

@@ -5,14 +5,14 @@ import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore, useTransition } from "react";
 
 import type { ExchangeProduct, OrderDetail, OrderListRow } from "@/db/queries/orders-admin";
-import { diffText } from "@/lib/rules/exchange";
+import { carriedDiscount, diffText, promoFollows } from "@/lib/rules/exchange";
 import { formatFcfa } from "@/lib/rules/money";
 import { describeEvent } from "@/lib/rules/order-events";
 import { availableActions, CANCEL_REASON_LABELS, type CancelReason, marginPercent, refundLedger, replyMessage, validateCancellation } from "@/lib/rules/order-flow";
 import { STATUS_LABEL, type StoredStatus, timeline } from "@/lib/rules/order-status";
 import { type OrderFilter, FILTER_LABELS, filterCounts, headline, KANBAN_COLUMNS, kanbanColumnOf, matchesFilter, matchesSearch, shownStatus } from "@/lib/rules/orders-list";
-import { formatDateTime, formatTime } from "@/lib/rules/time";
-import { whatsappLink } from "@/lib/rules/whatsapp";
+import { formatDateTime, formatDay, formatTime } from "@/lib/rules/time";
+import { arrivalMessage, whatsappLink } from "@/lib/rules/whatsapp";
 import { formatSize } from "@/lib/rules/sizes";
 
 import { Icon } from "../../_components/icons";
@@ -226,7 +226,9 @@ function Detail({ d, now, canProcess, canCancel, canExchange, exchangeOptions, c
     expiresAtLabel: formatTime(new Date(d.expiresAt)),
     trackingUrl,
     paymentInstructions,
+    preorder: d.campaign ? { campaignName: d.campaign.name, endsLabel: formatDay(new Date(d.campaign.endsAt)) } : null,
   });
+  const arrival = arrivalMessage({ firstName: d.firstName, reference: d.reference, pairs: liveItems.map((i) => `${i.productName} · EU ${formatSize(i.sizeX10)}`), trackingUrl });
   const copy = async (text: string, ok: string) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -390,6 +392,7 @@ function Detail({ d, now, canProcess, canCancel, canExchange, exchangeOptions, c
                   </div>
                   <div style={{ textAlign: "right", display: "flex", flexDirection: "column", gap: 2 }}>
                     <strong style={{ fontWeight: 600 }}>{formatFcfa(i.unitPriceFcfa)}</strong>
+                    {i.discountFcfa > 0 && <span className="faint" style={{ fontSize: 12 }}>remise −{formatFcfa(i.discountFcfa)}</span>}
                     {canSeeCost && <span className="faint" style={{ fontSize: 12 }}>revient {formatFcfa(i.unitCostFcfa)}</span>}
                   </div>
                   {canProcess && status === "pending_payment" && i.state === "reserved" && (
@@ -438,6 +441,17 @@ function Detail({ d, now, canProcess, canCancel, canExchange, exchangeOptions, c
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => copy(trackingUrl, "Lien de suivi copié.")}>Copier le lien de suivi</button>
             {d.contactVerifiedAt && <span className="hint">Contact vérifié par {d.contactVerifiedByName ?? "l’équipe"} le {formatDateTime(new Date(d.contactVerifiedAt))}.</span>}
           </section>
+
+          {status === "arrived" && canProcess && (
+            <section className="card" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <h3 className="disp" style={{ margin: 0, fontSize: 15 }}>Prévenir le client</h3>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => copy(arrival, "Message copié.")}>Copier</button>
+              </div>
+              <pre className="msg">{arrival}</pre>
+              {whatsappLink(d.phoneE164, arrival) && <a className="btn btn-secondary btn-sm" href={whatsappLink(d.phoneE164, arrival) ?? "#"} target="_blank" rel="noopener">Ouvrir WhatsApp avec ce message</a>}
+            </section>
+          )}
 
           {status === "pending_payment" && canProcess && (
             <section className="card" style={{ padding: 16, display: "flex", flexDirection: "column", gap: 10 }}>
@@ -563,7 +577,11 @@ function ExchangePanel({ d, options, pending, canCancel, onClose, onImpossible, 
 
   const sameSize = !!item && !!size && size.id === item.productSizeId;
   const paidBefore = item ? item.unitPriceFcfa - item.discountFcfa : 0;
-  const diff = product && size ? product.priceFcfa - paidBefore : null;
+  // La remise d'un code promo suit la paire échangée, s'il vise le nouveau modèle.
+  const applied = item && d.promo?.itemId === item.id ? d.promo : null;
+  const newDiscount = item && product ? carriedDiscount(applied, item.discountFcfa, product.priceFcfa, product.id) : 0;
+  const promoLost = applied && product && !promoFollows(applied, product.id) ? applied.code : null;
+  const diff = product && size ? product.priceFcfa - newDiscount - paidBefore : null;
   const text = diffText(sameSize ? null : diff);
   const invalid = !item || !product || !size || sameSize || size.available <= 0;
 
@@ -659,7 +677,8 @@ function ExchangePanel({ d, options, pending, canCancel, onClose, onImpossible, 
           <div style={{ display: "flex", flexDirection: "column", padding: "10px 12px", borderRadius: 12, background: "var(--surface)", border: "1px solid var(--ink)", minWidth: 0 }}>
             <span className="faint" style={{ fontSize: 11 }}>Nouvelle</span>
             <strong style={{ fontWeight: 600, fontSize: 13 }}>{product?.name}</strong>
-            <span className="faint" style={{ fontSize: 12 }}>{product && size ? `EU ${size.label} · ${formatFcfa(product.priceFcfa)}` : "Choisissez une pointure"}</span>
+            <span className="faint" style={{ fontSize: 12 }}>{product && size ? `EU ${size.label} · ${formatFcfa(product.priceFcfa - newDiscount)}` : "Choisissez une pointure"}</span>
+            {product && size && newDiscount > 0 && <span className="faint" style={{ fontSize: 12 }}>dont remise {applied?.code ?? ""} −{formatFcfa(newDiscount)}</span>}
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, paddingTop: 4 }}>
@@ -667,6 +686,7 @@ function ExchangePanel({ d, options, pending, canCancel, onClose, onImpossible, 
           <span className="disp" style={{ fontSize: 22, lineHeight: "28px" }}>{diff === null || sameSize ? "—" : formatFcfa(Math.abs(diff))}</span>
         </div>
         <span className="faint" style={{ fontSize: 12 }}>{text.note}</span>
+        {promoLost && <span role="note" style={{ fontSize: 13, fontWeight: 500, color: "var(--signal-ink)" }}>Le code {promoLost} ne vise pas ce modèle : aucune remise sur la nouvelle paire. Il est rendu au client pour un prochain achat.</span>}
         <div style={{ height: 1, background: "var(--line-2)" }} />
         <span className="lbl" style={{ margin: 0, fontSize: 12 }}>Mouvements de stock</span>
         <span style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13 }}><span className="badge st-payee" style={{ height: 20, fontSize: 11, padding: "0 8px" }}>+1</span>{item?.productName} · EU {item ? formatSize(item.sizeX10) : ""} → retour en stock</span>

@@ -144,7 +144,16 @@ export function parseWizardState(input: unknown): WizardState | null {
     if (typeof m !== "object" || m === null) return null;
     const x = m as Record<string, unknown>;
     if (!str(x.key, 40) || !str(x.name) || !str(x.brandId, 80) || !str(x.categoryId, 80) || typeof x.salePriceFcfa !== "number" || typeof x.purchasePriceFcfa !== "number") return null;
-    newModels.push({ key: x.key, name: x.name, brandId: x.brandId, categoryId: x.categoryId, salePriceFcfa: x.salePriceFcfa, purchasePriceFcfa: x.purchasePriceFcfa });
+    const photos: NonNullable<NewModelDraft["photos"]> = [];
+    if (x.photos !== undefined) {
+      if (!Array.isArray(x.photos) || x.photos.length > 6) return null;
+      for (const p of x.photos) {
+        const ph = p as Record<string, unknown> | null;
+        if (!ph || !str(ph.url, 500) || !str(ph.publicId, 200) || !(ph.label === null || str(ph.label, 40))) return null;
+        photos.push({ url: ph.url, publicId: ph.publicId, label: ph.label });
+      }
+    }
+    newModels.push({ key: x.key, name: x.name, brandId: x.brandId, categoryId: x.categoryId, salePriceFcfa: x.salePriceFcfa, purchasePriceFcfa: x.purchasePriceFcfa, ...(photos.length ? { photos } : {}) });
   }
   const fees: WizardState["fees"] = [];
   for (const f of o.fees) {

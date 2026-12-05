@@ -11,7 +11,7 @@ import {
   promoRedemptions,
 } from "@/db/schema";
 import { addSurplusStock } from "@/db/queries/surplus";
-import { exchangePricing, validateExchange } from "@/lib/rules/exchange";
+import { carriedDiscount, exchangePricing, promoFollows, validateExchange } from "@/lib/rules/exchange";
 import { refundLedger, saleLedger, validateCancellation, type CancelReason } from "@/lib/rules/order-flow";
 import { isE164 } from "@/lib/rules/whatsapp";
 
@@ -138,8 +138,17 @@ export async function validatePaymentInTx(
     WHERE id = ${input.orderId}`);
   await tx
     .update(promoRedemptions)
-    .set({ state: "consumed" })
+    .set({ state: "consumed", consumedAt: sql`clock_timestamp()` })
     .where(and(eq(promoRedemptions.orderId, input.orderId), eq(promoRedemptions.state, "reserved")));
+  if (revival) {
+    // Commande ranimée : son utilisation avait été rendue au code. Elle est reprise, sauf si ce numéro a
+    // réutilisé le code entre-temps (le prix convenu reste dû ; on ne compte pas deux fois « une par numéro »).
+    await tx.execute(sql`
+      UPDATE promo_redemptions r SET state = 'consumed', consumed_at = clock_timestamp(), released_at = NULL
+      WHERE r.order_id = ${input.orderId} AND r.state = 'released'
+        AND NOT (r.limit_per_phone AND EXISTS (SELECT 1 FROM promo_redemptions x
+          WHERE x.code_id = r.code_id AND x.customer_id = r.customer_id AND x.id <> r.id AND x.state <> 'released'))`);
+  }
 
   const ledger = saleLedger(
     items.map((i) => ({ unitPriceFcfa: i.unit_price_fcfa, discountFcfa: i.discount_fcfa, unitCostFcfa: i.unit_cost_fcfa })),
@@ -227,6 +236,12 @@ export async function releaseItemInTx(
     UPDATE order_items SET state = 'released', released_at = clock_timestamp(), released_by = ${input.actorId}
     WHERE id = ${input.itemId} AND order_id = ${input.orderId} AND state = 'reserved' RETURNING id`);
   if (released.rows.length === 0) return { ok: false, message: "Cette paire est déjà libérée." };
+
+  // La paire remisée est libérée : l'utilisation retourne au code.
+  await tx
+    .update(promoRedemptions)
+    .set({ state: "released", releasedAt: sql`clock_timestamp()` })
+    .where(and(eq(promoRedemptions.orderItemId, input.itemId), eq(promoRedemptions.state, "reserved")));
 
   const rest = await tx.execute<{ price: number; discount: number }>(sql`
     SELECT unit_price_fcfa AS price, discount_fcfa AS discount FROM order_items WHERE order_id = ${input.orderId} AND state = 'reserved'`);
@@ -463,11 +478,24 @@ export async function exchangeItemInTx(tx: TxClient, input: ExchangeInput): Prom
   });
   if (!check.ok) return check;
 
+  // Code promo accordé sur la paire rendue : il suit la nouvelle paire s'il vise ce modèle, sinon il est rendu.
+  const row = (
+    await tx.execute<{ id: string; type: "fixed" | "percent"; value: number; code: string; product_ids: string[] | null }>(sql`
+      SELECT r.id, p.type, p.value, p.code,
+             (SELECT array_agg(cp.product_id::text) FROM promo_code_products cp WHERE cp.code_id = p.id) AS product_ids
+      FROM promo_redemptions r JOIN promo_codes p ON p.id = r.code_id
+      WHERE r.order_item_id = ${old.id} AND r.state <> 'released' FOR UPDATE OF r`)
+  ).rows[0];
+  const use = row ? { ...row, productIds: row.product_ids ?? [] } : null;
+  const returned = use !== null && !promoFollows(use, next.product_id);
+  const newDiscount = carriedDiscount(use, old.discount_fcfa, next.price, next.product_id);
+
   const pricing = exchangePricing({
     oldPriceFcfa: old.unit_price_fcfa,
     oldDiscountFcfa: old.discount_fcfa,
     oldCostFcfa: old.unit_cost_fcfa,
     newPriceFcfa: next.price,
+    newDiscountFcfa: newDiscount,
     newCostFcfa: next.cost,
   });
 
@@ -483,16 +511,23 @@ export async function exchangeItemInTx(tx: TxClient, input: ExchangeInput): Prom
       (order_id, product_id, product_size_id, product_name, size_x10, unit_price_fcfa, unit_cost_fcfa,
        discount_fcfa, state, replaces_item_id, created_at)
     VALUES (${input.orderId}, ${next.product_id}, ${next.id}, ${next.name}, ${next.size_x10}, ${next.price}, ${next.cost},
-            0, 'sold', ${old.id}, clock_timestamp())
+            ${newDiscount}, 'sold', ${old.id}, clock_timestamp())
     RETURNING id`);
   const newItemId = created.rows[0].id;
 
   // Le total de la commande reste la somme des paires actives : sous-total, remise et total bougent ensemble.
   await tx.execute(sql`
     UPDATE orders SET subtotal_fcfa = subtotal_fcfa + ${next.price - old.unit_price_fcfa},
-                      discount_fcfa = discount_fcfa - ${old.discount_fcfa},
+                      discount_fcfa = discount_fcfa + ${newDiscount - old.discount_fcfa},
                       total_fcfa = total_fcfa + ${pricing.diffFcfa}
     WHERE id = ${input.orderId}`);
+
+  if (use && returned) {
+    // L'utilisation retourne au code : le client (même numéro) pourra s'en servir pour un prochain achat.
+    await tx.execute(sql`UPDATE promo_redemptions SET state = 'released', released_at = clock_timestamp() WHERE id = ${use.id}`);
+  } else if (use && newDiscount > 0) {
+    await tx.execute(sql`UPDATE promo_redemptions SET order_item_id = ${newItemId}, discount_fcfa = ${newDiscount} WHERE id = ${use.id}`);
+  }
 
   const note = input.note?.trim() || null;
   await tx.insert(orderExchanges).values({
@@ -524,6 +559,8 @@ export async function exchangeItemInTx(tx: TxClient, input: ExchangeInput): Prom
       toName: next.name,
       toSizeX10: next.size_x10,
       diffFcfa: pricing.diffFcfa,
+      ...(newDiscount > 0 ? { promo: use?.code, discountFcfa: newDiscount } : {}),
+      ...(returned ? { promoReturned: use?.code } : {}),
       ...(note ? { note } : {}),
     },
   });

@@ -2,7 +2,8 @@
 
 import { refresh } from "next/cache";
 
-import { addQuotaToCart, addToCart, removeCartItem } from "@/db/queries/cart";
+import { addQuotaToCart, addToCart, applyCartPromoInTx, chooseCartPromoItem, clearCartPromo, removeCartItem } from "@/db/queries/cart";
+import { withTransaction } from "@/db/client";
 import { createCartToken, readCartTokenHash } from "@/lib/client-cookies";
 import { ADD_TO_CART_MESSAGES } from "@/lib/rules/cart";
 
@@ -34,4 +35,25 @@ export async function removeFromCartAction(itemId: unknown): Promise<{ ok: true 
   if (typeof itemId === "string") await removeCartItem(await readCartTokenHash(), itemId);
   refresh();
   return { ok: true };
+}
+
+/** Code promo saisi au panier : vérifié ici pour l'affichage, puis REVÉRIFIÉ sous verrou à la commande. */
+export async function applyPromoAction(code: unknown): Promise<{ ok: true } | { ok: false; message: string }> {
+  const tokenHash = await readCartTokenHash();
+  if (!tokenHash || typeof code !== "string" || code.length > 60) return { ok: false, message: "Ce code n’existe pas." };
+  const r = await withTransaction((tx) => applyCartPromoInTx(tx, tokenHash, code, new Date()));
+  if (!r.ok) return r;
+  refresh();
+  return { ok: true };
+}
+
+export async function choosePromoPairAction(itemId: unknown): Promise<void> {
+  if (typeof itemId === "string") await chooseCartPromoItem(await readCartTokenHash(), itemId);
+  refresh();
+}
+
+export async function removePromoAction(): Promise<void> {
+  const tokenHash = await readCartTokenHash();
+  if (tokenHash) await withTransaction((tx) => clearCartPromo(tx, tokenHash));
+  refresh();
 }

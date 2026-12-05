@@ -9,14 +9,20 @@ import { Countdown } from "../../_components/countdown";
 import { CopyLink } from "../../_components/copy-link";
 import { PairRow, PairsCard } from "../../_components/cart-lines";
 import { IconWhatsApp } from "../../_components/icons";
+import { formatSize } from "@/lib/rules/sizes";
+import { formatDay } from "@/lib/rules/time";
+
 import { Star } from "../../_components/logo";
 import { Scrap, TornEdge } from "../../_components/torn";
 
 /** Confirmation de commande, sans accès aux données. */
 export function ConfirmationView({ order, token, shopWhatsappE164, now }: { order: TrackedOrder; token: string; shopWhatsappE164: string | null; now: Date }) {
   const status = displayStatus(order.status, order.expiresAt, now);
-  const wa = whatsappLink(shopWhatsappE164, confirmationMessage(order.reference));
-  const message = confirmationMessage(order.reference);
+  const preorder = order.campaign
+    ? { campaignName: order.campaign.name, endsLabel: formatDay(order.campaign.endsAt), pairs: order.items.map((i) => `${i.productName} · EU ${formatSize(i.sizeX10)}`) }
+    : null;
+  const message = confirmationMessage(order.reference, preorder);
+  const wa = whatsappLink(shopWhatsappE164, message);
   const hours = Math.round((order.expiresAt.getTime() - order.reservedAt.getTime()) / 3_600_000);
 
   return (

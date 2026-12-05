@@ -1,8 +1,10 @@
 import { and, eq, sql } from "drizzle-orm";
 
 import { type Db, getDb, type TxClient, withTransaction } from "@/db/client";
+import { findPromoByCode, findPromoById } from "@/db/queries/promo";
 import { cartItems, carts } from "@/db/schema";
 import { checkAddToCart } from "@/lib/rules/cart";
+import { evaluatePromo, PROMO_MESSAGES, type PromoCode, type PromoLine } from "@/lib/rules/promo";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -15,7 +17,7 @@ export type CartLine = {
   /** Précommande : le quota (campagne × modèle × pointure) ; null pour une paire en stock. */
   quotaId: string | null;
   /** Précommande : la campagne (une commande ne porte que sur une campagne). */
-  campaign: { id: string; name: string; slug: string } | null;
+  campaign: { id: string; name: string; slug: string; allowPromo: boolean } | null;
   /** Précommande : prix du catalogue, affiché barré à côté du prix spécial. */
   regularPriceFcfa: number | null;
   productId: string;
@@ -53,6 +55,7 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
     campaign_id: string | null;
     campaign_name: string | null;
     campaign_slug: string | null;
+    campaign_allow_promo: boolean | null;
     regular_price: number | null;
     product_id: string;
     slug: string;
@@ -66,7 +69,7 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
   }>(sql`
     SELECT * FROM (
       SELECT ci.id AS item_id, ps.id AS product_size_id, NULL::uuid AS quota_id,
-             NULL::uuid AS campaign_id, NULL::text AS campaign_name, NULL::text AS campaign_slug, NULL::int AS regular_price,
+             NULL::uuid AS campaign_id, NULL::text AS campaign_name, NULL::text AS campaign_slug, NULL::boolean AS campaign_allow_promo, NULL::int AS regular_price,
              p.id AS product_id, p.slug, p.name, b.name AS brand, ps.size_x10, p.sale_price_fcfa AS price,
              (SELECT pi.url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.position LIMIT 1) AS image_url,
              GREATEST(0, ps.stock - ps.sold - (
@@ -84,7 +87,7 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
       WHERE c.token_hash = ${tokenHash}
       UNION ALL
       SELECT ci.id, NULL::uuid, q.id,
-             pc.id, pc.name, pc.slug, p.sale_price_fcfa,
+             pc.id, pc.name, pc.slug, pc.allow_promo, p.sale_price_fcfa,
              p.id, p.slug, p.name, b.name, q.size_x10, cp.price_fcfa,
              (SELECT pi.url FROM product_images pi WHERE pi.product_id = p.id ORDER BY pi.position LIMIT 1),
              GREATEST(0, q.quota
@@ -109,7 +112,7 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
     sourceId: (r.quota_id ?? r.product_size_id)!,
     productSizeId: r.product_size_id,
     quotaId: r.quota_id,
-    campaign: r.campaign_id ? { id: r.campaign_id, name: r.campaign_name!, slug: r.campaign_slug! } : null,
+    campaign: r.campaign_id ? { id: r.campaign_id, name: r.campaign_name!, slug: r.campaign_slug!, allowPromo: r.campaign_allow_promo === true } : null,
     regularPriceFcfa: r.regular_price,
     productId: r.product_id,
     slug: r.slug,
@@ -267,4 +270,51 @@ export async function removeCartItems(tx: TxClient, tokenHash: string, itemIds: 
 export async function emptyCart(tx: TxClient, tokenHash: string): Promise<void> {
   const [cart] = await tx.select({ id: carts.id }).from(carts).where(eq(carts.tokenHash, tokenHash));
   if (cart) await tx.delete(cartItems).where(eq(cartItems.cartId, cart.id));
+}
+
+/* ------------------------------------------------------------- code promo */
+
+/** Les lignes du panier vues par les règles de code promo. */
+export function toPromoLines(lines: readonly CartLine[]): PromoLine[] {
+  return lines.map((l) => ({
+    key: l.itemId,
+    productId: l.productId,
+    priceFcfa: l.priceFcfa,
+    preorder: l.campaign ? { campaignAllowsPromo: l.campaign.allowPromo } : null,
+  }));
+}
+
+/** Code enregistré sur le panier (relu à chaque affichage : dates et utilisations changent) et paire choisie. */
+export async function getCartPromo(tokenHash: string | null, client: Db | TxClient = getDb()): Promise<{ promo: PromoCode; wantedItemId: string | null } | null> {
+  if (!tokenHash) return null;
+  const [cart] = await (client as Db).select({ codeId: carts.promoCodeId, itemId: carts.promoCartItemId }).from(carts).where(eq(carts.tokenHash, tokenHash));
+  if (!cart?.codeId) return null;
+  const promo = await findPromoById(client, cart.codeId);
+  return promo ? { promo, wantedItemId: cart.itemId } : null;
+}
+
+/** Enregistre un code sur le panier s'il s'applique à au moins une paire. Il ne réserve aucune utilisation. */
+export async function applyCartPromoInTx(tx: TxClient, tokenHash: string, text: string, now: Date): Promise<{ ok: true; code: string } | { ok: false; message: string }> {
+  const lines = await getCartLines(tokenHash, tx);
+  if (lines.length === 0) return { ok: false, message: "Votre panier est vide." };
+  const promo = await findPromoByCode(tx, text);
+  const evaluation = evaluatePromo(promo, toPromoLines(lines), now);
+  if (!evaluation.ok) return { ok: false, message: PROMO_MESSAGES[evaluation.reason] };
+  await tx.update(carts).set({ promoCodeId: promo!.id, promoCartItemId: evaluation.targetKey, lastSeenAt: sql`now()` }).where(eq(carts.tokenHash, tokenHash));
+  return { ok: true, code: promo!.code };
+}
+
+/** Choix de la paire remisée (elle doit appartenir à ce panier). */
+export async function chooseCartPromoItem(tokenHash: string | null, itemId: string, client?: TxClient): Promise<void> {
+  if (!tokenHash || !UUID.test(itemId)) return;
+  const run = async (tx: TxClient) => {
+    await tx.execute(sql`
+      UPDATE carts SET promo_cart_item_id = ${itemId}
+      WHERE token_hash = ${tokenHash} AND EXISTS (SELECT 1 FROM cart_items ci WHERE ci.id = ${itemId} AND ci.cart_id = carts.id)`);
+  };
+  await (client ? run(client) : withTransaction(run));
+}
+
+export async function clearCartPromo(tx: TxClient, tokenHash: string): Promise<void> {
+  await tx.update(carts).set({ promoCodeId: null, promoCartItemId: null }).where(eq(carts.tokenHash, tokenHash));
 }

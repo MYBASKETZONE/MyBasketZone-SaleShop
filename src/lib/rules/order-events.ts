@@ -43,7 +43,9 @@ export function describeEvent(e: Ev, customerName: string): { who: string; text:
       const diff = n(d.diffFcfa);
       const size = (x: unknown) => (typeof x === "number" ? ` EU ${formatSize(x)}` : "");
       const gap = diff ? ` · écart ${diff > 0 ? "+ " : ""}${formatFcfa(diff)}` : "";
-      return { who: staff, text: `Échange · ${typeof d.fromName === "string" ? d.fromName : "paire"}${size(d.fromSizeX10)} → ${typeof d.toName === "string" ? d.toName : "paire"}${size(d.toSizeX10)}${gap}`, tone: "acid" };
+      const kept = n(d.discountFcfa) ? ` · remise ${typeof d.promo === "string" ? `${d.promo} ` : ""}reportée (−${formatFcfa(n(d.discountFcfa)!)})` : "";
+      const back = typeof d.promoReturned === "string" ? ` · code ${d.promoReturned} non applicable à ce modèle, rendu pour un prochain achat` : "";
+      return { who: staff, text: `Échange · ${typeof d.fromName === "string" ? d.fromName : "paire"}${size(d.fromSizeX10)} → ${typeof d.toName === "string" ? d.toName : "paire"}${size(d.toSizeX10)}${gap}${kept}${back}`, tone: "acid" };
     }
     case "cancelled": {
       const reason = typeof d.reason === "string" && d.reason in CANCEL_REASON_LABELS ? CANCEL_REASON_LABELS[d.reason as CancelReason] : "Annulée";

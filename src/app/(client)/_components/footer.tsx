@@ -19,8 +19,8 @@ function Grain({ opacity }: { opacity: number }) {
 export async function Footer() {
   const shop = await getShopInfo();
   const wa = whatsappLink(shop.whatsappE164);
-  // Pas de lien inventé : Instagram, TikTok, Guide des tailles, CGV et Confidentialité
-  // n'apparaissent qu'une fois leurs pages ou adresses fournies (decisions.md).
+  // Pas de lien inventé : Instagram, TikTok et Guide des tailles n'apparaissent qu'une fois leurs pages
+  // ou adresses fournies (decisions.md).
   return (
     <footer className="ft on-dark">
       <TornEdge seed={11} amp={4.2} solid="bottom" placement="above" />
@@ -33,6 +33,7 @@ export async function Footer() {
           <Link href="/catalogue" className="ft-link">Catalogue</Link>
           <Link href="/precommandes" className="ft-link">Précommandes</Link>
           <Link href="/suivi" className="ft-link">Suivre ma commande</Link>
+          <Link href="/cgv" className="ft-link">Conditions de vente</Link>
         </nav>
         {wa && (
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -63,6 +64,7 @@ export async function Footer() {
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             <span className="f-lab" style={{ fontSize: 10, color: "var(--text-on-primary-2)", marginBottom: 8 }}>Aide</span>
             <Link href="/suivi" className="dlink" style={{ color: "#FFFFFF", fontWeight: 500, minHeight: 36 }}>Suivre ma commande</Link>
+            <Link href="/cgv" className="dlink" style={{ color: "#FFFFFF", fontWeight: 500, minHeight: 36 }}>Conditions de vente</Link>
             {wa && <a href={wa} className="dlink" style={{ color: "#FFFFFF", fontWeight: 500, minHeight: 36 }}>Contact WhatsApp</a>}
           </div>
         </div>

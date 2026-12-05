@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { canExchangeStatus, diffText, exchangePricing, validateExchange } from "./exchange";
+import { canExchangeStatus, carriedDiscount, promoFollows, diffText, exchangePricing, validateExchange } from "./exchange";
 
 describe("exchangePricing", () => {
   const base = { oldPriceFcfa: 50_000, oldDiscountFcfa: 0, oldCostFcfa: 30_000, newPriceFcfa: 50_000, newCostFcfa: 30_000 };
@@ -23,10 +23,30 @@ describe("exchangePricing", () => {
     const r = exchangePricing({ ...base, newCostFcfa: 33_000 });
     expect(r).toMatchObject({ revenueDeltaFcfa: 0, profitDeltaFcfa: -3_000 });
   });
-  it("la remise de l'ancienne paire ne se reporte pas", () => {
-    const r = exchangePricing({ ...base, oldDiscountFcfa: 5_000 });
+  it("la remise suit la paire : même prix, aucun écart", () => {
+    const r = exchangePricing({ ...base, oldDiscountFcfa: 5_000, newDiscountFcfa: 5_000 });
     expect(r.paidBeforeFcfa).toBe(45_000);
-    expect(r.diffFcfa).toBe(5_000);
+    expect(r.diffFcfa).toBe(0);
+  });
+  it("code en pourcentage sur un modèle plus cher : recalculé sur le nouveau prix", () => {
+    const promo = { type: "percent" as const, value: 10, productIds: [] };
+    const newDiscount = carriedDiscount(promo, 5_000, 65_000, "p2");
+    expect(newDiscount).toBe(6_500);
+    expect(exchangePricing({ ...base, oldDiscountFcfa: 5_000, newPriceFcfa: 65_000, newDiscountFcfa: newDiscount }).diffFcfa).toBe(13_500); // 58 500 − 45 000
+  });
+  it("montant fixe : conservé, sans dépasser le prix ; rien sans remise au départ", () => {
+    const fixed = { type: "fixed" as const, value: 5_000, productIds: [] };
+    expect(carriedDiscount(fixed, 5_000, 65_000, "p2")).toBe(5_000);
+    expect(carriedDiscount(fixed, 5_000, 3_000, "p2")).toBe(3_000);
+    expect(carriedDiscount(null, 4_000, 65_000, "p2")).toBe(4_000);
+    expect(carriedDiscount({ ...fixed, type: "percent", value: 10 }, 0, 65_000, "p2")).toBe(0);
+  });
+  it("code limité à des produits : suit un modèle visé, ne s'applique pas à un autre", () => {
+    const only = { type: "percent" as const, value: 10, productIds: ["p1", "p2"] };
+    expect(carriedDiscount(only, 5_000, 65_000, "p2")).toBe(6_500);
+    expect(carriedDiscount(only, 5_000, 65_000, "p3")).toBe(0);
+    expect(promoFollows(only, "p3")).toBe(false);
+    expect(promoFollows({ productIds: [] }, "p3")).toBe(true);
   });
 });
 
