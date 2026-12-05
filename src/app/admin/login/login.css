@@ -28,7 +28,6 @@ a.link{display:inline-block}
 .login-pitch .over{font-family:var(--font-montserrat),Montserrat,sans-serif;font-weight:300;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#C2BDB3}
 .login-pitch h1{margin:0;font-family:var(--font-unbounded),Unbounded,sans-serif;font-weight:500;font-size:44px;line-height:52px;letter-spacing:-.02em}
 .login-pitch p{margin:0;color:#C2BDB3;font-size:16px;line-height:25px}
-.login-star{position:absolute;right:-120px;bottom:-120px}
 .login-foot{font-size:12px;color:#9A958B;position:relative}
 
 /* Mobile (< 900 px) : pas de volet de marque, écran unique */

@@ -361,6 +361,18 @@ Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la produ
   (annulation, échange 48 h, remboursement 7 jours, précommande après commande fournisseur, données). Mentions légales à
   compléter (raison sociale, adresse, RCCM, IFU). Retirer `DRAFT` dans la page une fois validé.
 
+### Logos (5 déc.)
+
+- **Site client** : `public/assets/my_basket_zone_logo.png` (noir ; blanc sur fond sombre : pied de page, menu).
+- **Back-office** : `public/assets/Logo_Vert_MBZ.png` (barre latérale, barre mobile) ; en thème Encre, version aux
+  traits noirs éclaircis. Remplace l'étoile et le texte des maquettes.
+- **Page de connexion** : elle garde l'étoile et le texte de la maquette (le logo vert y était flou), jusqu'à ce qu'une
+  version HD soit fournie ; la grande étoile en filigrane de son volet sombre est retirée (Wesley, 5 déc.).
+- Variantes et icônes (onglet = `src/app/icon.png`, le logo noir entier à fond transparent, site et back-office ; écran
+  d'accueil = logo entier ; icône des notifications) générées
+  par `scripts/make-logos.py` sans toucher aux originaux. **Une version HD du logo vert est à fournir** (261 × 177 : flou
+  au-delà de 180 px, et trop petit pour les icônes de la PWA).
+
 ---
 
 ## Points ouverts (ne pas trancher seul : demander)

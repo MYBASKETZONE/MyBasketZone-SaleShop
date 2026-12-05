@@ -14,6 +14,7 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(data.title || "Mybasketzone", {
       body: data.body || "",
       tag: data.tag || undefined,
+      icon: "/assets/logo/icon-192.png",
       data: { url: typeof data.url === "string" ? data.url : "/admin/orders" },
     }),
   );

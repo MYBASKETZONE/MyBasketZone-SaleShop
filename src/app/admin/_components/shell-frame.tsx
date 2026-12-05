@@ -17,7 +17,8 @@ import { authClient } from "@/lib/auth-client";
 import { canAny, roleLabels } from "@/lib/rules/permissions";
 import type { StaffRole } from "@/db/schema/enums";
 
-import { Icon, LogoMark } from "./icons";
+import { BrandLogo } from "./brand-logo";
+import { Icon } from "./icons";
 import { ShellContext } from "./shell-context";
 
 export type Theme = "paper" | "ink";
@@ -91,16 +92,9 @@ export function ShellFrame({ role, userName, initials, initialTheme, initialColl
     <div className={`root t-${theme} shell`}>
       {/* ============ BARRE LATÉRALE (desktop) ============ */}
       <aside className="side only-d" style={{ width: expanded ? 256 : 76 }} aria-label="Navigation">
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, height: 48, padding: "0 4px 0 6px", marginBottom: 8 }}>
-          <Link href={HOME_HREF} style={{ display: "flex", alignItems: "center", gap: 10, textDecoration: "none", color: "var(--ink)" }} aria-label="Mybasketzone — accueil">
-            <span className="m-logo"><LogoMark /></span>
-            {expanded && (
-              <span style={{ display: "flex", flexDirection: "column", lineHeight: 1, gap: 3 }}>
-                <span className="ov" style={{ fontSize: 9, lineHeight: "9px", letterSpacing: ".34em" }}>My</span>
-                <span style={{ fontFamily: "var(--font-unbounded), Unbounded, sans-serif", fontWeight: 600, fontSize: 14, lineHeight: "14px" }}>BASKET</span>
-                <span className="ov" style={{ fontSize: 9, lineHeight: "9px", letterSpacing: ".34em" }}>Zone</span>
-              </span>
-            )}
+        <div style={{ display: "flex", alignItems: "center", justifyContent: expanded ? "space-between" : "center", gap: 8, minHeight: 72, padding: expanded ? "0 4px 0 2px" : 0, marginBottom: 8 }}>
+          <Link href={HOME_HREF} style={{ display: "flex", alignItems: "center" }} aria-label="Mybasketzone — accueil">
+            <BrandLogo width={expanded ? 100 : 52} alt="" />
           </Link>
           {expanded && (
             <button type="button" className="btn btn-ghost btn-sm btn-icon" onClick={toggleSide} aria-label="Replier la barre latérale" aria-expanded="true">
@@ -169,7 +163,7 @@ export function ShellFrame({ role, userName, initials, initialTheme, initialColl
             {route.backToMore ? (
               <Link className="mback" href={MORE_HREF} aria-label="Retour au menu Plus"><Icon name="back" /></Link>
             ) : (
-              <span className="m-logo" aria-hidden="true"><LogoMark /></span>
+              <span aria-hidden="true" style={{ display: "flex", flex: "none" }}><BrandLogo width={60} alt="" /></span>
             )}
             <h1 className="disp" style={{ margin: 0, fontSize: 22, lineHeight: "28px" }}>
               {route.activeKey === "dashboard" ? "Accueil" : route.title}

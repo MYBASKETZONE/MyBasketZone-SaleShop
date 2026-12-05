@@ -44,7 +44,7 @@ export async function Header() {
             />
           </Suspense>
           <Link href="/" aria-label="Mybasketzone, accueil" style={{ display: "flex", minHeight: 44, alignItems: "center" }}>
-            <Wordmark />
+            <Wordmark height={46} />
           </Link>
         </div>
         <div style={{ display: "flex" }}>
@@ -62,7 +62,7 @@ export async function Header() {
       {/* Desktop : logo / navigation / recherche / panier */}
       <div className="wrap hd-d hide-m">
         <Link href="/" aria-label="Mybasketzone, accueil" style={{ display: "flex", minHeight: 44, alignItems: "center" }}>
-          <Wordmark size={22} />
+          <Wordmark height={56} />
         </Link>
         <Suspense fallback={<DesktopNavFallback />}>
           <DesktopNav />
