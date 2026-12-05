@@ -5,7 +5,9 @@ import { useState, useTransition } from "react";
 
 import { addToCartAction } from "../../cart-actions";
 import { IconBag, IconCheck, IconWhatsApp } from "../../_components/icons";
+import { QuantityPicker } from "../../_components/quantity-picker";
 
+import { MAX_PAIRS_PER_ORDER } from "@/lib/rules/cart";
 import type { SizeView } from "@/lib/rules/catalog";
 
 type Props = {
@@ -17,6 +19,7 @@ type Props = {
 /** Choix de la pointure et ajout au panier. Les pointures indisponibles ne sont pas sélectionnables. */
 export function BuyBox({ sizes, productName, whatsappHref }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [quantity, setQuantity] = useState(1);
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const selected = sizes.find((s) => s.id === selectedId) ?? null;
@@ -26,10 +29,10 @@ export function BuyBox({ sizes, productName, whatsappHref }: Props) {
     if (!selected) return;
     setMessage(null);
     startTransition(async () => {
-      const result = await addToCartAction(selected.id);
+      const result = await addToCartAction(selected.id, quantity);
       setMessage(
         result.ok
-          ? { kind: "ok", text: `Ajoutée au panier : ${productName}, pointure ${selected.label}.` }
+          ? { kind: "ok", text: `Ajoutée au panier : ${productName}, pointure ${selected.label}${quantity > 1 ? ` × ${quantity}` : ""}.` }
           : { kind: "error", text: result.message },
       );
     });
@@ -63,6 +66,7 @@ export function BuyBox({ sizes, productName, whatsappHref }: Props) {
                 }
                 onClick={() => {
                   setSelectedId(on ? null : s.id);
+                  setQuantity(1);
                   setMessage(null);
                 }}
               >
@@ -87,9 +91,16 @@ export function BuyBox({ sizes, productName, whatsappHref }: Props) {
             : "Choisissez votre pointure."}
       </p>
 
+      {selected && (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+          <span style={{ font: "700 15px var(--font-body)" }}>Quantité</span>
+          <QuantityPicker value={quantity} max={Math.min(selected.available, MAX_PAIRS_PER_ORDER)} label={`${productName}, pointure ${selected.label}`} busy={pending} onChange={(n) => { setQuantity(n); setMessage(null); }} />
+        </div>
+      )}
+
       <button type="button" className="btn btn-ink" disabled={!selected || pending} onClick={add} style={{ width: "100%", minHeight: 56 }}>
         <IconBag size={18} />
-        {pending ? "Ajout…" : selected ? `Ajouter au panier · Pointure ${selected.label}` : "Ajouter au panier"}
+        {pending ? "Ajout…" : selected ? `Ajouter au panier · ${quantity > 1 ? `${quantity} × ` : ""}Pointure ${selected.label}` : "Ajouter au panier"}
       </button>
 
       <div aria-live="polite">

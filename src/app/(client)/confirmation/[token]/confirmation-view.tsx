@@ -9,7 +9,7 @@ import { Countdown } from "../../_components/countdown";
 import { CopyLink } from "../../_components/copy-link";
 import { PairRow, PairsCard } from "../../_components/cart-lines";
 import { IconWhatsApp } from "../../_components/icons";
-import { formatSize } from "@/lib/rules/sizes";
+import { groupPairs, orderPairKey, pairLines } from "@/lib/rules/cart";
 import { formatDay } from "@/lib/rules/time";
 
 import { Star } from "../../_components/logo";
@@ -19,7 +19,7 @@ import { Scrap, TornEdge } from "../../_components/torn";
 export function ConfirmationView({ order, token, shopWhatsappE164, now }: { order: TrackedOrder; token: string; shopWhatsappE164: string | null; now: Date }) {
   const status = displayStatus(order.status, order.expiresAt, now);
   const preorder = order.campaign
-    ? { campaignName: order.campaign.name, endsLabel: formatDay(order.campaign.endsAt), pairs: order.items.map((i) => `${i.productName} · EU ${formatSize(i.sizeX10)}`) }
+    ? { campaignName: order.campaign.name, endsLabel: formatDay(order.campaign.endsAt), pairs: pairLines(order.items) }
     : null;
   const message = confirmationMessage(order.reference, preorder);
   const wa = whatsappLink(shopWhatsappE164, message);
@@ -75,8 +75,8 @@ export function ConfirmationView({ order, token, shopWhatsappE164, now }: { orde
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <h2 style={{ font: "700 16px var(--font-body)" }}>Récapitulatif</h2>
         <PairsCard>
-          {order.items.map((item, i) => (
-            <PairRow key={item.id} imageUrl={item.imageUrl} brand={item.brand} name={item.productName} sizeX10={item.sizeX10} priceFcfa={item.unitPriceFcfa} seed={50 + i * 9} />
+          {groupPairs(order.items, orderPairKey).map(({ key, quantity, items: [item] }, i) => (
+            <PairRow key={key} imageUrl={item.imageUrl} brand={item.brand} name={item.productName} sizeX10={item.sizeX10} priceFcfa={item.unitPriceFcfa} quantity={quantity} seed={50 + i * 9} />
           ))}
         </PairsCard>
       </section>

@@ -1,14 +1,15 @@
 import { MAX_PAIRS_PER_ORDER } from "./reservation-limits";
+import { formatSize } from "./sizes";
 
 /** Une commande, et donc un panier, ne contient jamais plus de 3 paires, tous modèles confondus. */
 export { MAX_PAIRS_PER_ORDER };
 
 export type AddToCartCheck =
   | { ok: true }
-  | { ok: false; reason: "cart_full" | "size_unavailable" | "not_enough_stock" };
+  | { ok: false; reason: "cart_full" | "over_limit" | "size_unavailable" | "not_enough_stock" };
 
 /**
- * Peut-on ajouter UNE paire de plus ?
+ * Peut-on ajouter `quantity` paires (1 par défaut) de la même pointure ?
  * `available` = stock − vendues − réservations encore valides (en direct) de cette pointure ;
  * `sameSizeInCart` = paires de cette même pointure déjà dans le panier.
  * Le panier ne réserve rien : un autre client peut encore prendre la dernière paire avant la commande,
@@ -18,15 +19,19 @@ export function checkAddToCart(input: {
   pairsInCart: number;
   sameSizeInCart: number;
   available: number;
+  quantity?: number;
 }): AddToCartCheck {
+  const quantity = input.quantity ?? 1;
   if (input.pairsInCart >= MAX_PAIRS_PER_ORDER) return { ok: false, reason: "cart_full" };
+  if (input.pairsInCart + quantity > MAX_PAIRS_PER_ORDER) return { ok: false, reason: "over_limit" };
   if (input.available <= 0) return { ok: false, reason: "size_unavailable" };
-  if (input.sameSizeInCart + 1 > input.available) return { ok: false, reason: "not_enough_stock" };
+  if (input.sameSizeInCart + quantity > input.available) return { ok: false, reason: "not_enough_stock" };
   return { ok: true };
 }
 
 export const ADD_TO_CART_MESSAGES = {
   cart_full: "Votre panier contient déjà 3 paires, le maximum par commande.",
+  over_limit: "3 paires au maximum par commande : réduisez la quantité.",
   size_unavailable: "Cette pointure n’est plus disponible.",
   not_enough_stock: "Il ne reste pas assez de paires dans cette pointure.",
   campaign_closed: "Cette campagne de précommande n’est pas ouverte.",
@@ -78,4 +83,35 @@ export function cartLots<T extends { campaign: { id: string; name: string } | nu
 /** Lot demandé dans l'adresse (`?lot=`) ; sans valeur valide, le premier lot du panier. */
 export function pickLot<T extends { key: string }>(lots: readonly T[], requested: string | null | undefined): T | null {
   return lots.find((l) => l.key === requested) ?? lots[0] ?? null;
+}
+
+/** Quantité demandée par le navigateur (non fiable) : un entier de 1 à 3. */
+export function parseQuantity(value: unknown): number | null {
+  if (value === undefined) return 1;
+  return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= MAX_PAIRS_PER_ORDER ? value : null;
+}
+
+/**
+ * Regroupe des paires identiques pour l'AFFICHAGE (« × 2 ») : la base garde une ligne par paire (une remise,
+ * un échange ou une libération portent sur une paire précise). L'ordre est celui de la première paire de chaque groupe.
+ */
+export function groupPairs<T>(items: readonly T[], keyOf: (item: T) => string): { key: string; items: T[]; quantity: number }[] {
+  const groups = new Map<string, T[]>();
+  for (const item of items) {
+    const key = keyOf(item);
+    const group = groups.get(key);
+    if (group) group.push(item);
+    else groups.set(key, [item]);
+  }
+  return [...groups].map(([key, list]) => ({ key, items: list, quantity: list.length }));
+}
+
+/** Clé de regroupement des paires d'une COMMANDE : même pointure (ou quota), même prix, même état. */
+export function orderPairKey(i: { id: string; productSizeId: string | null; quotaId: string | null; unitPriceFcfa: number; state: string }): string {
+  return `${i.quotaId ?? i.productSizeId ?? i.id}|${i.unitPriceFcfa}|${i.state}`;
+}
+
+/** « 530 · EU 42 × 2 » par groupe de paires identiques (messages WhatsApp). */
+export function pairLines(items: readonly { id: string; productSizeId: string | null; quotaId: string | null; unitPriceFcfa: number; state: string; productName: string; sizeX10: number }[]): string[] {
+  return groupPairs(items, orderPairKey).map((g) => `${g.items[0].productName} · EU ${formatSize(g.items[0].sizeX10)}${g.quantity > 1 ? ` × ${g.quantity}` : ""}`);
 }

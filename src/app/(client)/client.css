@@ -36,10 +36,10 @@
 .mbz .menu-panel a{color:#FFFFFF}
 
 /* Pied de page */
-.mbz .ft{position:relative;z-index:2;flex:none;margin-top:48px;background:var(--primary);color:var(--text-on-primary)}
+.mbz .ft{position:relative;z-index:2;flex:none;margin-top:28px;background:var(--primary);color:var(--text-on-primary)}
 .mbz .ft-link{color:#FFFFFF;font:600 14px var(--font-body);min-height:40px;display:flex;align-items:center}
 .mbz .ft-chip{background:transparent;color:#FFFFFF;border-color:var(--text-on-primary-2)}
-@media (min-width:900px){.mbz .ft{margin-top:72px}}
+@media (min-width:900px){.mbz .ft{margin-top:40px}}
 .mbz main{flex:1}
 
 /* Grille de cartes produit */

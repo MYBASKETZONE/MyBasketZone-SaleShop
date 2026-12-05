@@ -128,14 +128,14 @@ export async function getCartLines(tokenHash: string | null, client: Db | TxClie
 
 export type AddToCartResult =
   | { ok: true; count: number }
-  | { ok: false; reason: "cart_full" | "size_unavailable" | "not_enough_stock" | "campaign_closed" | "invalid" };
+  | { ok: false; reason: "cart_full" | "over_limit" | "size_unavailable" | "not_enough_stock" | "campaign_closed" | "invalid" };
 
 /**
  * Ajoute une paire au panier. `tokenHash` null : un panier est créé avec `newTokenHash`.
  * Le panier est verrouillé (FOR UPDATE) : deux ajouts simultanés ne dépassent pas 3 paires.
  */
 export function addToCart(
-  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; productSizeId: string },
+  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; productSizeId: string; quantity?: number },
 ): Promise<AddToCartResult> {
   if (!UUID.test(input.productSizeId)) return Promise.resolve({ ok: false, reason: "invalid" });
   return withTransaction((tx) => addToCartInTx(tx, input));
@@ -143,7 +143,7 @@ export function addToCart(
 
 export async function addToCartInTx(
   tx: TxClient,
-  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; productSizeId: string },
+  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; productSizeId: string; quantity?: number },
 ): Promise<AddToCartResult> {
   // Pointure vendable ? (visible, proposée) et disponibilité en direct.
   const found = await tx.execute<{ available: number }>(sql`
@@ -175,7 +175,8 @@ export async function addToCartInTx(
     sameSizeInCart = counts.rows[0].same;
   }
 
-  const check = checkAddToCart({ pairsInCart, sameSizeInCart, available });
+  const quantity = input.quantity ?? 1;
+  const check = checkAddToCart({ pairsInCart, sameSizeInCart, available, quantity });
   if (!check.ok) return check;
 
   if (!cartId) {
@@ -185,9 +186,11 @@ export async function addToCartInTx(
     cartId = created.id;
   }
   // `clock_timestamp()` : l'ordre d'ajout reste exact même si plusieurs ajouts partagent une transaction.
-  await tx.insert(cartItems).values({ cartId, productSizeId: input.productSizeId, createdAt: sql`clock_timestamp()` });
+  for (let i = 0; i < quantity; i++) {
+    await tx.insert(cartItems).values({ cartId, productSizeId: input.productSizeId, createdAt: sql`clock_timestamp()` });
+  }
   await tx.update(carts).set({ lastSeenAt: sql`now()` }).where(eq(carts.id, cartId));
-  return { ok: true, count: pairsInCart + 1 };
+  return { ok: true, count: pairsInCart + quantity };
 }
 
 /**
@@ -195,7 +198,7 @@ export async function addToCartInTx(
  * commande qui les sépare). Même verrou du panier que pour le stock : jamais plus de 3 paires.
  */
 export function addQuotaToCart(
-  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; quotaId: string },
+  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; quotaId: string; quantity?: number },
 ): Promise<AddToCartResult> {
   if (!UUID.test(input.quotaId)) return Promise.resolve({ ok: false, reason: "invalid" });
   return withTransaction((tx) => addQuotaToCartInTx(tx, input));
@@ -203,7 +206,7 @@ export function addQuotaToCart(
 
 export async function addQuotaToCartInTx(
   tx: TxClient,
-  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; quotaId: string },
+  input: { tokenHash: string | null; newTokenHash: () => Promise<string>; quotaId: string; quantity?: number },
 ): Promise<AddToCartResult> {
   const found = await tx.execute<{ available: number; open: boolean }>(sql`
     SELECT GREATEST(0, q.quota
@@ -235,7 +238,8 @@ export async function addQuotaToCartInTx(
     pairsInCart = counts.rows[0].total;
     sameInCart = counts.rows[0].same;
   }
-  const check = checkAddToCart({ pairsInCart, sameSizeInCart: sameInCart, available });
+  const quantity = input.quantity ?? 1;
+  const check = checkAddToCart({ pairsInCart, sameSizeInCart: sameInCart, available, quantity });
   if (!check.ok) return check;
 
   if (!cartId) {
@@ -243,9 +247,11 @@ export async function addQuotaToCartInTx(
     const [created] = await tx.insert(carts).values({ tokenHash }).returning({ id: carts.id });
     cartId = created.id;
   }
-  await tx.insert(cartItems).values({ cartId, quotaId: input.quotaId, createdAt: sql`clock_timestamp()` });
+  for (let i = 0; i < quantity; i++) {
+    await tx.insert(cartItems).values({ cartId, quotaId: input.quotaId, createdAt: sql`clock_timestamp()` });
+  }
   await tx.update(carts).set({ lastSeenAt: sql`now()` }).where(eq(carts.id, cartId));
-  return { ok: true, count: pairsInCart + 1 };
+  return { ok: true, count: pairsInCart + quantity };
 }
 
 export async function removeCartItem(tokenHash: string | null, itemId: string): Promise<void> {

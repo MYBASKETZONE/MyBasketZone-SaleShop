@@ -156,3 +156,19 @@ describe("suivi et réception (transaction annulée)", () => {
     });
   });
 });
+
+describe("quantité au panier", () => {
+  it("ajoute plusieurs paires d'une même pointure en une fois, dans la limite du stock et de 3 paires", async () => {
+    await inRollback(async (tx) => {
+      const seeded = await seed(tx, { sizes: [420], stock: 2 });
+      const productSizeId = seeded.sizeIds[0];
+      const token = `q-${randomUUID()}`;
+      const add = (quantity: number, tokenHash: string | null = token) => addToCartInTx(tx, { tokenHash, newTokenHash: async () => token, productSizeId, quantity });
+      expect(await add(3, null)).toMatchObject({ ok: false, reason: "not_enough_stock" });
+      expect(await add(2, null)).toEqual({ ok: true, count: 2 });
+      expect(await add(1)).toMatchObject({ ok: false, reason: "not_enough_stock" });
+      expect(await add(2)).toMatchObject({ ok: false, reason: "over_limit" });
+      expect((await getCartLines(token, tx)).map((l) => l.sourceId)).toEqual([productSizeId, productSizeId]);
+    });
+  });
+});

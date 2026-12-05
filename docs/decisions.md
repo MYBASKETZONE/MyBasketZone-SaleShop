@@ -373,6 +373,15 @@ Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la produ
   par `scripts/make-logos.py` sans toucher aux originaux. **Une version HD du logo vert est à fournir** (261 × 177 : flou
   au-delà de 180 px, et trop petit pour les icônes de la PWA).
 
+### Quantité par pointure (5 déc.)
+
+- **Fiche produit et campagne** : après la pointure, un sélecteur « − N + » (1 à 3, dans la limite du disponible ou du quota).
+- **Panier** : les paires identiques sont réunies sur une ligne « × N » (prix total et « N × prix »), quantité modifiable ;
+  la corbeille retire toute la ligne ; si le disponible a baissé, « Garder N paires ». Toujours 3 paires au maximum par
+  commande. Confirmation, suivi et messages WhatsApp regroupent de la même façon.
+- **En base et au back-office, une paire reste une ligne** : une remise, un échange, une libération ou un arrivage portent
+  sur une paire précise.
+
 ---
 
 ## Points ouverts (ne pas trancher seul : demander)

@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { type CartLine, getCartLines, getCartPromo } from "@/db/queries/cart";
 import { getShopInfo } from "@/db/queries/shop";
 import { readCartTokenHash } from "@/lib/client-cookies";
-import { cartLineStatuses, cartLots } from "@/lib/rules/cart";
+import { cartLineStatuses, cartLots, groupPairs, MAX_PAIRS_PER_ORDER } from "@/lib/rules/cart";
 import { formatFcfa } from "@/lib/rules/money";
 import { formatSize } from "@/lib/rules/sizes";
 
@@ -17,7 +17,7 @@ import { NextSteps } from "../_components/next-steps";
 
 import { PromoBox } from "./promo-box";
 import { promoForLines } from "./promo-view";
-import { RemoveButton } from "./remove-button";
+import { CartQuantity, RemoveButton } from "./remove-button";
 
 export const metadata: Metadata = { title: "Panier", robots: { index: false } };
 
@@ -31,15 +31,23 @@ function Skeleton() {
   );
 }
 
-function Lines({ lines, problems, hours, title, headerRight }: { lines: CartLine[]; problems: Set<string>; hours: number; title?: string; headerRight?: React.ReactNode }) {
+function Lines({ lines, problems, totalPairs, hours, title, headerRight }: { lines: CartLine[]; problems: Set<string>; totalPairs: number; hours: number; title?: string; headerRight?: React.ReactNode }) {
+  // Les paires identiques (même pointure, ou même quota) sont réunies sur une ligne « × N ».
+  const groups = groupPairs(lines, (l) => l.sourceId);
   return (
     <PairsCard title={title} headerRight={headerRight}>
-      {lines.map((l, i) => {
-        const problem = problems.has(l.itemId);
+      {groups.map((g, i) => {
+        const l = g.items[0];
+        const ids = g.items.map((x) => x.itemId);
+        const excess = g.items.filter((x) => problems.has(x.itemId)).map((x) => x.itemId);
         const preorder = l.quotaId !== null;
+        const keep = g.quantity - excess.length;
+        const name = `${l.name}, pointure ${formatSize(l.sizeX10)}`;
+        // On peut monter jusqu'au disponible de la pointure, sans dépasser 3 paires pour tout le panier.
+        const max = Math.max(g.quantity, Math.min(l.available, g.quantity + MAX_PAIRS_PER_ORDER - totalPairs));
         return (
           <PairRow
-            key={l.itemId}
+            key={g.key}
             imageUrl={l.imageUrl}
             brand={l.brand}
             name={l.name}
@@ -47,24 +55,28 @@ function Lines({ lines, problems, hours, title, headerRight }: { lines: CartLine
             priceFcfa={l.priceFcfa}
             oldPriceFcfa={l.regularPriceFcfa}
             tag={preorder ? "Précommande" : undefined}
+            quantity={g.quantity}
             seed={20 + i * 7}
-            action={<RemoveButton itemId={l.itemId} label={`Retirer ${l.name}, pointure ${formatSize(l.sizeX10)}`} />}
+            action={<RemoveButton itemIds={ids} label={`Retirer ${name}`} />}
+            controls={!l.withdrawn && excess.length === 0 ? <CartQuantity itemIds={ids} sourceId={l.sourceId} preorder={preorder} max={max} label={name} /> : undefined}
             note={
-              problem && (
+              excess.length > 0 && (
                 <div role="alert" style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                   <p style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "10px 14px", borderRadius: 14, background: "var(--st-wait-bg)", color: "var(--st-wait-fg)", font: "600 13.5px var(--font-body)", lineHeight: 1.45 }}>
                     <IconWarning size={18} />
                     {l.withdrawn
                       ? preorder ? "Cette campagne n’est plus ouverte aux réservations." : "Cette paire n’est plus en vente."
-                      : preorder
-                        ? `Le quota de la pointure ${formatSize(l.sizeX10)} est atteint. Une réservation non payée peut se libérer d’ici ${hours} h.`
-                        : `La pointure ${formatSize(l.sizeX10)} vient d’être réservée par un autre client. Elle peut se libérer d’ici ${hours} h.`}
+                      : keep > 0
+                        ? `Il ne reste que ${keep} ${keep > 1 ? "paires" : "paire"} en pointure ${formatSize(l.sizeX10)}.`
+                        : preorder
+                          ? `Le quota de la pointure ${formatSize(l.sizeX10)} est atteint. Une réservation non payée peut se libérer d’ici ${hours} h.`
+                          : `La pointure ${formatSize(l.sizeX10)} vient d’être réservée par un autre client. Elle peut se libérer d’ici ${hours} h.`}
                   </p>
                   <div style={{ display: "flex", gap: 8 }}>
-                    {!l.withdrawn && (
+                    {!l.withdrawn && keep === 0 && (
                       <Link href={l.campaign ? `/precommande/${l.campaign.slug}` : `/produit/${l.slug}`} className="btn btn-ink" style={{ flex: 2, minHeight: 52 }}>Changer de pointure</Link>
                     )}
-                    <RemoveButton itemId={l.itemId} label="" withText />
+                    <RemoveButton itemIds={l.withdrawn ? ids : excess} label="" withText text={!l.withdrawn && keep > 0 ? `Garder ${keep} ${keep > 1 ? "paires" : "paire"}` : "Retirer"} />
                   </div>
                 </div>
               )
@@ -102,7 +114,7 @@ async function Cart() {
           const subtotal = lot.lines.reduce((n, l) => n + l.priceFcfa, 0) - lotDiscount;
           return (
             <section key={lot.key} aria-label={lot.label} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <Lines lines={lot.lines} problems={problems} hours={hours} title={lot.label} headerRight={<PairsCounter count={lot.lines.length} compact />} />
+              <Lines lines={lot.lines} totalPairs={lines.length} problems={problems} hours={hours} title={lot.label} headerRight={<PairsCounter count={lot.lines.length} compact />} />
               {lotProblem ? (
                 <button type="button" className="btn btn-ink" disabled style={{ width: "100%", minHeight: 58 }}>Commander cette partie</button>
               ) : (
@@ -128,7 +140,7 @@ async function Cart() {
       {/* Mobile : le panier, puis « Passer commande » vers l'étape coordonnées */}
       <div className="hide-d cart-grid">
         <PairsCounter count={lines.length} />
-        <Lines lines={lines} problems={problems} hours={hours} />
+        <Lines lines={lines} totalPairs={lines.length} problems={problems} hours={hours} />
         <PromoBox promo={applied.view} />
         <Ticket count={lines.length} subtotalFcfa={subtotal} discountFcfa={applied.discountFcfa} discountLabel={applied.label} totalFcfa={subtotal - applied.discountFcfa} />
         {blocked ? (
@@ -151,7 +163,7 @@ async function Cart() {
         <CheckoutForm lot={lot.key}>
           <div className="cart-grid">
             <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
-              <Lines lines={lines} problems={problems} hours={hours} title="Vos paires" headerRight={<PairsCounter count={lines.length} compact />} />
+              <Lines lines={lines} totalPairs={lines.length} problems={problems} hours={hours} title="Vos paires" headerRight={<PairsCounter count={lines.length} compact />} />
               <section style={{ background: "var(--surface)", borderRadius: 28, padding: 28, boxShadow: "0 1px 2px rgba(0,0,0,.05)", display: "flex", flexDirection: "column", gap: 16 }}>
                 <div>
                   <h2 className="f-disp" style={{ fontSize: 24 }}>Vos coordonnées</h2>

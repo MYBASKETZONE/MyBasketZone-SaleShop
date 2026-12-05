@@ -1,4 +1,5 @@
 import { formatFcfa } from "@/lib/rules/money";
+import { groupPairs, orderPairKey } from "@/lib/rules/cart";
 import { displayStatus, timeline } from "@/lib/rules/order-status";
 import { maskPhone } from "@/lib/rules/phone";
 import { formatDateTime, formatDay } from "@/lib/rules/time";
@@ -109,8 +110,8 @@ export function TrackingView({ order, token, shopWhatsappE164, now }: { order: T
       <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <h2 style={{ font: "700 16px var(--font-body)" }}>Articles</h2>
         <PairsCard>
-          {order.items.map((item, i) => (
-            <PairRow key={item.id} imageUrl={item.imageUrl} brand={item.brand} name={item.productName} sizeX10={item.sizeX10} priceFcfa={item.unitPriceFcfa} seed={50 + i * 9} />
+          {groupPairs(order.items, orderPairKey).map(({ key, quantity, items: [item] }, i) => (
+            <PairRow key={key} imageUrl={item.imageUrl} brand={item.brand} name={item.productName} sizeX10={item.sizeX10} priceFcfa={item.unitPriceFcfa} quantity={quantity} seed={50 + i * 9} />
           ))}
         </PairsCard>
       </section>

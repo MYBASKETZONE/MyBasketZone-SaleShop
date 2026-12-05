@@ -73,6 +73,8 @@ export type OrderDetailItem = {
   productId: string;
   /** Null pour une paire de précommande. */
   productSizeId: string | null;
+  /** Précommande : le quota réservé. */
+  quotaId: string | null;
   /** La paire que celle-ci remplace (échange). */
   replacesItemId: string | null;
   productName: string;
@@ -164,11 +166,11 @@ export async function getOrderDetail(client: Db | TxClient, id: string): Promise
 
   const [items, events, exchanges, promos] = await Promise.all([
     db.execute<{
-      id: string; product_id: string; product_size_id: string | null; replaces_item_id: string | null;
+      id: string; product_id: string; product_size_id: string | null; quota_id: string | null; replaces_item_id: string | null;
       product_name: string; brand: string | null; size_x10: number; unit_price: number;
       discount: number; unit_cost: number; state: string; image_url: string | null;
     }>(sql`
-      SELECT oi.id, oi.product_id, oi.product_size_id, oi.replaces_item_id, oi.product_name, b.name AS brand, oi.size_x10, oi.unit_price_fcfa AS unit_price,
+      SELECT oi.id, oi.product_id, oi.product_size_id, oi.quota_id, oi.replaces_item_id, oi.product_name, b.name AS brand, oi.size_x10, oi.unit_price_fcfa AS unit_price,
              oi.discount_fcfa AS discount, oi.unit_cost_fcfa AS unit_cost, oi.state,
              (SELECT pi.url FROM product_images pi WHERE pi.product_id = oi.product_id ORDER BY pi.position LIMIT 1) AS image_url
       FROM order_items oi
@@ -216,6 +218,7 @@ export async function getOrderDetail(client: Db | TxClient, id: string): Promise
       id: i.id,
       productId: i.product_id,
       productSizeId: i.product_size_id,
+      quotaId: i.quota_id,
       replacesItemId: i.replaces_item_id,
       productName: i.product_name,
       brand: i.brand,

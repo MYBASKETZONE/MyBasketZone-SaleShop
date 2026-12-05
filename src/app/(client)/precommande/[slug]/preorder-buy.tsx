@@ -5,7 +5,9 @@ import { useState, useTransition } from "react";
 
 import { addQuotaToCartAction } from "../../cart-actions";
 import { IconBag, IconCheck } from "../../_components/icons";
+import { QuantityPicker } from "../../_components/quantity-picker";
 
+import { MAX_PAIRS_PER_ORDER } from "@/lib/rules/cart";
 import { formatSize } from "@/lib/rules/sizes";
 
 type Size = { quotaId: string; sizeX10: number; remaining: number };
@@ -16,6 +18,7 @@ const LOW = 2;
 /** Choix de la pointure d'un modèle de campagne et ajout au panier. Une pointure complète n'est pas sélectionnable. */
 export function PreorderBuy({ sizes, productName, open }: { sizes: Size[]; productName: string; open: boolean }) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [quantity, setQuantity] = useState(1);
   const [pending, startTransition] = useTransition();
   const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
   const selected = sizes.find((s) => s.quotaId === selectedId) ?? null;
@@ -25,8 +28,8 @@ export function PreorderBuy({ sizes, productName, open }: { sizes: Size[]; produ
     if (!selected) return;
     setMessage(null);
     startTransition(async () => {
-      const r = await addQuotaToCartAction(selected.quotaId);
-      setMessage(r.ok ? { kind: "ok", text: `Ajoutée au panier : ${productName}, pointure ${formatSize(selected.sizeX10)}.` } : { kind: "error", text: r.message });
+      const r = await addQuotaToCartAction(selected.quotaId, quantity);
+      setMessage(r.ok ? { kind: "ok", text: `Ajoutée au panier : ${productName}, pointure ${formatSize(selected.sizeX10)}${quantity > 1 ? ` × ${quantity}` : ""}.` } : { kind: "error", text: r.message });
     });
   }
 
@@ -47,7 +50,7 @@ export function PreorderBuy({ sizes, productName, open }: { sizes: Size[]; produ
               disabled={full}
               aria-pressed={full ? undefined : on}
               aria-label={full ? `Pointure ${label}, ${open ? "quota atteint" : "indisponible"}` : `Pointure ${label}${low ? `, plus que ${s.remaining}` : ""}`}
-              onClick={() => { setSelectedId(on ? null : s.quotaId); setMessage(null); }}
+              onClick={() => { setSelectedId(on ? null : s.quotaId); setQuantity(1); setMessage(null); }}
             >
               <span>{label}</span>
               {full && open && <span style={{ fontSize: 10.5, fontWeight: 500 }}>Complet</span>}
@@ -61,9 +64,15 @@ export function PreorderBuy({ sizes, productName, open }: { sizes: Size[]; produ
           );
         })}
       </div>
+      {open && selected && (
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+          <span style={{ font: "700 15px var(--font-body)" }}>Quantité</span>
+          <QuantityPicker value={quantity} max={Math.min(selected.remaining, MAX_PAIRS_PER_ORDER)} label={`${productName}, pointure ${formatSize(selected.sizeX10)}`} busy={pending} onChange={(n) => { setQuantity(n); setMessage(null); }} />
+        </div>
+      )}
       <button type="button" className="btn btn-ink" disabled={!open || !selected || pending} onClick={add} style={{ width: "100%", minHeight: 56 }}>
         <IconBag size={18} />
-        {pending ? "Ajout…" : selected ? `Ajouter au panier · Pointure ${formatSize(selected.sizeX10)}` : "Ajouter au panier"}
+        {pending ? "Ajout…" : selected ? `Ajouter au panier · ${quantity > 1 ? `${quantity} × ` : ""}Pointure ${formatSize(selected.sizeX10)}` : "Ajouter au panier"}
       </button>
       <div aria-live="polite">
         {message && (

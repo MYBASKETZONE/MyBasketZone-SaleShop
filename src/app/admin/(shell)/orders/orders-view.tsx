@@ -12,6 +12,7 @@ import { availableActions, CANCEL_REASON_LABELS, type CancelReason, marginPercen
 import { STATUS_LABEL, type StoredStatus, timeline } from "@/lib/rules/order-status";
 import { type OrderFilter, FILTER_LABELS, filterCounts, headline, KANBAN_COLUMNS, kanbanColumnOf, matchesFilter, matchesSearch, shownStatus } from "@/lib/rules/orders-list";
 import { formatDateTime, formatDay, formatTime } from "@/lib/rules/time";
+import { pairLines } from "@/lib/rules/cart";
 import { arrivalMessage, whatsappLink } from "@/lib/rules/whatsapp";
 import { formatSize } from "@/lib/rules/sizes";
 
@@ -228,7 +229,7 @@ function Detail({ d, now, canProcess, canCancel, canExchange, exchangeOptions, c
     paymentInstructions,
     preorder: d.campaign ? { campaignName: d.campaign.name, endsLabel: formatDay(new Date(d.campaign.endsAt)) } : null,
   });
-  const arrival = arrivalMessage({ firstName: d.firstName, reference: d.reference, pairs: liveItems.map((i) => `${i.productName} · EU ${formatSize(i.sizeX10)}`), trackingUrl });
+  const arrival = arrivalMessage({ firstName: d.firstName, reference: d.reference, pairs: pairLines(liveItems), trackingUrl });
   const copy = async (text: string, ok: string) => {
     try {
       await navigator.clipboard.writeText(text);

@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { getCartLines, getCartPromo } from "@/db/queries/cart";
 import { getShopInfo } from "@/db/queries/shop";
 import { readCartTokenHash } from "@/lib/client-cookies";
-import { cartLineStatuses, cartLots, pickLot } from "@/lib/rules/cart";
+import { cartLineStatuses, cartLots, groupPairs, pickLot } from "@/lib/rules/cart";
 import { thumbnailUrl } from "@/lib/rules/catalog";
 import { formatFcfa } from "@/lib/rules/money";
 
@@ -47,7 +47,7 @@ async function Checkout({ searchParams }: { searchParams: SearchParams }) {
 
         <div style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 16px", background: "var(--surface)", borderRadius: 24, boxShadow: "0 1px 2px rgba(0,0,0,.05)" }}>
           <div style={{ display: "flex", flex: "none", paddingRight: 8 }}>
-            {lines.map((l, i) => (
+            {groupPairs(lines, (x) => x.sourceId).map(({ items: [l] }, i) => (
               <span key={l.itemId} style={{ marginLeft: i === 0 ? 0 : -22, position: "relative", zIndex: 3 - i }}>
                 <TornPhoto src={l.imageUrl && thumbnailUrl(l.imageUrl, 160)} alt="" width={54} height={42} seed={40 + i * 5} rotate={i % 2 === 0 ? -6 : 4} />
               </span>
