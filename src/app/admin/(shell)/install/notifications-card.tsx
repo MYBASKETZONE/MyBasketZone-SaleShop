@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 
+import { isIos, isStandalone } from "../../_components/install-prompt";
 import { Icon } from "../../_components/icons";
 
 import { isSubscribedAction, sendTestPushAction, subscribePushAction, unsubscribePushAction } from "./actions";
@@ -20,9 +21,7 @@ function urlBase64ToUint8Array(base64: string): Uint8Array<ArrayBuffer> {
 /** Sur iPhone, les notifications n'existent que pour une app ajoutée à l'écran d'accueil (iOS 16.4 ou plus). */
 function detectSupport(): Support {
   if (typeof window === "undefined") return "checking";
-  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  const standalone = window.matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
-  if (ios && !standalone) return "needs-install";
+  if (isIos() && !isStandalone()) return "needs-install";
   if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return "unsupported";
   return "ready";
 }

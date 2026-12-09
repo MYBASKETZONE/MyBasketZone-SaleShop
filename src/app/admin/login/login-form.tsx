@@ -9,6 +9,7 @@ import { FORGOT_PASSWORD_HREF } from "@/lib/rules/admin-nav";
 import { validateLogin } from "@/lib/rules/login-validation";
 
 import { Icon } from "../_components/icons";
+import { afterLoginPath } from "../_components/install-prompt";
 
 type Failure = "credentials" | "rate" | "network" | null;
 
@@ -49,7 +50,7 @@ export function LoginForm() {
         setLoading(false);
         return;
       }
-      router.replace("/admin");
+      router.replace(afterLoginPath());
       router.refresh();
     } catch {
       setFailure("network");

@@ -1,0 +1,14 @@
+/* Installation de l'app (maquette mobile « Accès » : .ios-step, .ios-n). */
+.inst{display:flex;flex-direction:column;gap:20px}
+.inst.row{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 16px}
+.inst.row .btn{min-height:44px}
+.inst .steps{list-style:none;margin:0;padding:16px;display:flex;flex-direction:column;gap:18px}
+.inst .ios-step{display:flex;gap:14px;align-items:flex-start}
+.inst .ios-step strong{font-weight:600}
+.inst .ios-n{width:28px;height:28px;border-radius:50%;background:var(--btn-bg);color:var(--btn-fg);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;flex:none}
+.inst .demo{display:flex;align-items:center;border-radius:12px}
+.inst .demo-bar{justify-content:center;height:44px;background:var(--sunken);border:1px solid var(--line)}
+.inst .demo-bar>span{width:36px;height:36px;border-radius:10px;background:var(--surface);border:1px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.inst .demo-row{gap:12px;height:48px;padding:0 14px;background:var(--surface);border:1px solid var(--ink)}
+.inst .info{margin:0;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--sunken);font-size:13px}
+.inst .info svg{flex:none}

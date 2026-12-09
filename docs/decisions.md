@@ -392,6 +392,22 @@ Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la produ
 - **Jamais** d'affichage anticipé pour ce qui touche à l'argent ou au stock (paiement, annulation, échange,
   arrivage, réservation, application d'un code promo) : on attend la réponse du serveur.
 
+### Codes promo : annulation après paiement et écran (9 déc.)
+- **Commande payée avec un code puis annulée** (Wesley) : l'utilisation **reste consommée** (elle compte dans le plafond
+  et dans « une utilisation par numéro »). La remise sort des totaux « Remises accordées », la vente n'ayant plus lieu.
+- Une réservation expirée s'affiche « Rendue » dès son heure, sans attendre l'enregistrement de l'interruption.
+- Écran : chiffres du mois (utilisations par date de commande, remises par date de paiement, jours du Bénin), création et
+  détail en panneau latéral (plein écran sur mobile).
+
+### Installation du back-office (9 déc.)
+- Seul le **back-office** s'installe : manifest `public/equipe.webmanifest` (portée `/admin`), déclaré par le layout
+  `/admin` uniquement. Le site client reste purement web (§11). Nom sous l'icône : « MBZ équipe ».
+- « Plus › Installer l'app et les notifications » : bouton « Installer » sur Android et ordinateur (Chrome, Edge) ; guide
+  « Ajouter à l'écran d'accueil » sur iPhone (maquette « Accès »), proposé une fois après la première connexion.
+- Pas de mode hors ligne ni de Serwist : l'app a besoin du réseau ; le service worker ne sert qu'aux notifications.
+- Icônes tirées du logo vert (basse définition) : à régénérer avec `scripts/make-logos.py` quand la version HD arrive.
+- Installer exige **HTTPS** : à tester sur l'adresse Netlify, pas sur l'adresse du réseau local.
+
 ## Points ouverts (ne pas trancher seul : demander)
 
 - [x] ~~Zone de livraison dans le formulaire client~~ : **supprimée** (Wesley, 22 nov.), voir §1.
@@ -402,8 +418,7 @@ Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la produ
 - [x] ~~**Précommande : arrivage partiel**~~ : les commandes **payées depuis le plus longtemps** sont servies en premier,
       les autres restent « Commandée chez le fournisseur », client contacté sur WhatsApp (Wesley, 2 déc.).
 - [x] ~~**Précommande : « Nouveau modèle »**~~ : la catégorie est **obligatoire** (Wesley, 2 déc.).
-- [ ] **Guide d'installation iPhone** (`docs/design/client/Installer.dc.html`) : le site client ne
-      s'installe pas (§11). Le guide sert-il au personnel pour installer le back-office, ou est-il retiré ?
+- [ ] **Maquette client `Installer.dc.html`** : inutilisée (le back-office a son propre guide). La retirer ?
 - [ ] **Pointure maximale** : 50 retenu ; 51 a été mentionné en réunion.
 - [ ] **Plage de pointures par défaut** dans Paramètres (ex. 38–46 pré-cochées à la création d'un
       produit) : proposée, pas décidée.

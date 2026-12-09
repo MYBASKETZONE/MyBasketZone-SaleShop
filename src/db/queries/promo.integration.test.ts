@@ -8,7 +8,7 @@ import { addToCartInTx, applyCartPromoInTx, chooseCartPromoItem, getCartLines, g
 import { cancelAfterPaymentInTx, exchangeItemInTx, releaseItemInTx, validatePaymentInTx } from "@/db/queries/order-actions";
 import { getOrderDetail } from "@/db/queries/orders-admin";
 import { createCampaign, getCampaignQuotas, setCampaignStatus } from "@/db/queries/preorders";
-import { createPromoCode, findPromoById, listPromoCodes, listPromoUses, stopPromoCode } from "@/db/queries/promo";
+import { getPromoMonthStats, createPromoCode, findPromoById, listPromoCodes, listPromoUses, stopPromoCode } from "@/db/queries/promo";
 import { reserveOrderInTx } from "@/db/queries/reservations";
 import { brands, categories, ledgerEntries, orderItems, orders, productSizes, products, promoRedemptions } from "@/db/schema";
 import type { PromoValues } from "@/lib/rules/promo";
@@ -131,6 +131,36 @@ describe("commande avec code promo", () => {
       expect(entry).toMatchObject({ revenueDeltaFcfa: 55_000, profitDeltaFcfa: 25_000 });
       expect((await listPromoCodes(tx, new Date())).find((x) => x.id === c.id)).toMatchObject({ uses: 1, grantedFcfa: 5_000, status: "active" });
       expect((await listPromoUses(tx, c.id))[0]).toMatchObject({ reference: r.reference, discountFcfa: 5_000, state: "consumed" });
+    });
+  });
+
+  it("annulation après paiement : utilisation toujours consommée, remise retirée des totaux", async () => {
+    await inRollback(async (tx, actorId) => {
+      const p = await seedProduct(tx, 60_000);
+      const c = await makeCode(tx, actorId, { type: "fixed", value: 5_000 });
+      const n = phone();
+      const before = await getPromoMonthStats(tx, new Date());
+      const r = await ok(reserve(tx, { phoneE164: n, productSizeIds: [p.sizeId], promo: { code: c.code, targetSourceId: null } }));
+      expect(await getPromoMonthStats(tx, new Date())).toEqual({ uses: before.uses + 1, reserved: before.reserved + 1, grantedFcfa: before.grantedFcfa });
+      await validatePaymentInTx(tx, { orderId: r.orderId, actorId });
+      expect(await getPromoMonthStats(tx, new Date())).toEqual({ uses: before.uses + 1, reserved: before.reserved, grantedFcfa: before.grantedFcfa + 5_000 });
+      expect(await cancelAfterPaymentInTx(tx, { orderId: r.orderId, actorId, reason: "customer", note: "", refundFcfa: 55_000, recoveredItemIds: [] })).toEqual({ ok: true });
+      expect(await getPromoMonthStats(tx, new Date())).toEqual({ uses: before.uses + 1, reserved: before.reserved, grantedFcfa: before.grantedFcfa });
+      expect((await listPromoCodes(tx, new Date())).find((x) => x.id === c.id)).toMatchObject({ uses: 1, grantedFcfa: 0 });
+      expect((await listPromoUses(tx, c.id))[0]).toMatchObject({ state: "consumed", cancelled: true });
+      expect(await reserve(tx, { phoneE164: n, productSizeIds: [p.sizeId], promo: { code: c.code, targetSourceId: null } })).toMatchObject({ ok: false });
+    });
+  });
+
+  it("réservation expirée : affichée « rendue » sans attendre l'enregistrement de l'interruption", async () => {
+    await inRollback(async (tx, actorId) => {
+      const p = await seedProduct(tx);
+      const c = await makeCode(tx, actorId);
+      const r = await ok(reserve(tx, { productSizeIds: [p.sizeId], promo: { code: c.code, targetSourceId: null } }));
+      expect((await listPromoUses(tx, c.id))[0]).toMatchObject({ state: "reserved", cancelled: false });
+      await expire(tx, r.orderId);
+      expect((await listPromoUses(tx, c.id))[0]).toMatchObject({ state: "released" });
+      expect((await findPromoById(tx, c.id))?.uses).toBe(0);
     });
   });
 

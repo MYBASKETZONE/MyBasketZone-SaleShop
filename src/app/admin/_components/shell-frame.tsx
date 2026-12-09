@@ -19,6 +19,7 @@ import type { StaffRole } from "@/db/schema/enums";
 
 import { BrandLogo } from "./brand-logo";
 import { Icon } from "./icons";
+import "./install-prompt";
 import { ShellContext } from "./shell-context";
 
 export type Theme = "paper" | "ink";
