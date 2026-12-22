@@ -49,7 +49,9 @@ function platform(): Platform {
   return /android/i.test(navigator.userAgent) ? "android" : "desktop";
 }
 
-export function useInstall(): { platform: Platform; canPrompt: boolean; install: () => Promise<void> } {
+export function useInstall(): { platform: Platform; canPrompt: boolean; secure: boolean; install: () => Promise<void> } {
+  // Une adresse http:// du réseau local n'est pas un contexte sécurisé : ni installation, ni notifications.
+  const secure = useSyncExternalStore(subscribe, () => window.isSecureContext, () => true);
   const current = useSyncExternalStore(subscribe, platform, () => "checking" as const);
   const canPrompt = useSyncExternalStore(subscribe, () => deferred !== null, () => false);
   const install = async () => {
@@ -60,7 +62,7 @@ export function useInstall(): { platform: Platform; canPrompt: boolean; install:
     deferred = null; // un évènement ne sert qu'une fois
     emit();
   };
-  return { platform: current, canPrompt, install };
+  return { platform: current, canPrompt, secure, install };
 }
 
 const SEEN = "mbz-install-guide";

@@ -108,6 +108,9 @@ export const pushSubscriptions = pgTable(
     p256dh: text("p256dh").notNull(),
     auth: text("auth").notNull(),
     userAgent: text("user_agent"),
+    /** Alertes voulues sur CET appareil (maquette « Accès »). */
+    notifyOrders: boolean("notify_orders").notNull().default(true),
+    notifyStock: boolean("notify_stock").notNull().default(true),
     createdAt: tstz("created_at").notNull().defaultNow(),
   },
   (t) => [index("push_subscriptions_user_idx").on(t.userId)],

@@ -20,6 +20,8 @@ import {
   slugify,
   validateProductDraft,
 } from "@/lib/rules/product";
+import { watchStock } from "@/db/queries/stock-alerts";
+import type { StockDrop } from "@/lib/rules/stock-alerts";
 
 type Reader = Db | TxClient;
 
@@ -297,7 +299,7 @@ export async function updateProduct(
   actorId: string,
   id: string,
   input: SaveProductInput,
-): Promise<ProductWriteResult<{ removedPublicIds: string[] }>> {
+): Promise<ProductWriteResult<{ removedPublicIds: string[]; stockAlerts?: StockDrop[] }>> {
   const errors = validateProductDraft(input.draft);
   if (errors.length > 0) return { ok: false, reason: "invalid", details: errors };
   if (!(await referencesExist(tx, input.draft))) return { ok: false, reason: "unknown_reference" };
@@ -340,6 +342,7 @@ export async function updateProduct(
   if (belowReserved.length > 0) return { ok: false, reason: "below_reserved", details: belowReserved };
 
   // 2. Écrire.
+  const stockDrops = await watchStock(tx, existing.rows.map((r) => r.id));
   for (const plan of plans) {
     if (!plan.row) {
       const [size] = await tx
@@ -409,7 +412,7 @@ export async function updateProduct(
     removedSizes: removedIds.length,
     photos: input.images ? input.images.length : undefined,
   });
-  return { ok: true, removedPublicIds };
+  return { ok: true, removedPublicIds, stockAlerts: await stockDrops() };
 }
 
 /** Masque ou rend visible. Rendre visible ignore les produits incomplets (renvoyés dans `skipped`). */

@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 
 import { withTransaction } from "@/db/client";
 import {
@@ -21,6 +22,7 @@ import { type CancelReason, CANCEL_REASON_LABELS } from "@/lib/rules/order-flow"
 import { parseBeninPhone } from "@/lib/rules/phone";
 import { can } from "@/lib/rules/permissions";
 import { requireStaff } from "@/lib/staff-session";
+import { notifyLowStock } from "@/lib/push";
 
 export type ActionResult = DbResult;
 
@@ -46,6 +48,7 @@ export async function validatePaymentAction(orderId: unknown): Promise<ActionRes
   const result = await withTransaction((tx) => validatePaymentInTx(tx, { orderId, actorId: session.user.id }));
   if (!result.ok) return result;
   invalidateCatalog(); // les paires vendues changent la disponibilité du catalogue (règle 9)
+  after(() => notifyLowStock(result.stockAlerts)); // paiement tardif : des paires redevenues libres sont reprises
   return done();
 }
 
@@ -151,5 +154,6 @@ export async function exchangeItemAction(input: unknown): Promise<ActionResult &
   if (!result.ok) return result;
   invalidateCatalog(); // une paire revient en stock, une autre en sort
   revalidatePath("/admin/orders");
-  return result;
+  after(() => notifyLowStock(result.stockAlerts));
+  return { ok: true, diffFcfa: result.diffFcfa };
 }

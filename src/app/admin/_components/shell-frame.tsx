@@ -49,6 +49,7 @@ export function ShellFrame({ role, userName, initials, initialTheme, initialColl
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
 
+
   const nav = desktopNav(role);
   const tabs = mobileTabs(role);
   const route = resolveRoute(pathname, role);

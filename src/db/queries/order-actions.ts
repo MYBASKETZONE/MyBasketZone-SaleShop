@@ -14,6 +14,8 @@ import { addSurplusStock } from "@/db/queries/surplus";
 import { carriedDiscount, exchangePricing, promoFollows, validateExchange } from "@/lib/rules/exchange";
 import { refundLedger, saleLedger, validateCancellation, type CancelReason } from "@/lib/rules/order-flow";
 import { isE164 } from "@/lib/rules/whatsapp";
+import { watchStock } from "@/db/queries/stock-alerts";
+import type { StockDrop } from "@/lib/rules/stock-alerts";
 
 /**
  * Actions du personnel sur une commande. Chacune s'exécute dans UNE transaction (`withTransaction`),
@@ -56,7 +58,7 @@ type ItemRow = {
 export async function validatePaymentInTx(
   tx: TxClient,
   input: { orderId: string; actorId: string },
-): Promise<ActionResult & { lateRevival?: boolean }> {
+): Promise<ActionResult & { lateRevival?: boolean; stockAlerts?: StockDrop[] }> {
   const order = await lockOrder(tx, input.orderId);
   if (!order) return notFound;
 
@@ -87,8 +89,11 @@ export async function validatePaymentInTx(
 
   // Verrou des pointures (ordre des ids, comme `reserveOrder`), puis disponibilité hors cette commande.
   const idList = sql.join(sizeIds.map((id) => sql`${id}`), sql`, `);
+  // Un paiement après expiration reprend des paires redevenues libres : le disponible baisse à ce moment-là.
+  let stockDrops: () => Promise<StockDrop[]> = async () => [];
   if (sizeIds.length > 0) {
     await tx.execute(sql`SELECT id FROM product_sizes WHERE id IN (${idList}) ORDER BY id FOR UPDATE`);
+    stockDrops = await watchStock(tx, sizeIds);
     const avail = await tx.execute<{ id: string; available: number }>(sql`
       SELECT ps.id, (ps.stock - ps.sold - (
         SELECT count(*)::int FROM order_items oi JOIN orders o ON o.id = oi.order_id
@@ -166,7 +171,7 @@ export async function validatePaymentInTx(
     actorId: input.actorId,
     data: { pairs: items.length, ...(revival || order.expired ? { late: true } : {}) },
   });
-  return { ok: true, lateRevival: revival || order.expired };
+  return { ok: true, lateRevival: revival || order.expired, stockAlerts: await stockDrops() };
 }
 
 /** « Contact vérifié » : le numéro qui écrit sur WhatsApp est bien celui du formulaire. Badge, pas statut. */
@@ -434,7 +439,7 @@ type NewSizeRow = {
  * le client a réellement payé, donc la borne d'un remboursement ultérieur reste juste.
  * Les deux pointures sont verrouillées dans l'ordre des ids, comme partout ailleurs (pas d'interblocage).
  */
-export async function exchangeItemInTx(tx: TxClient, input: ExchangeInput): Promise<ActionResult & { diffFcfa?: number }> {
+export async function exchangeItemInTx(tx: TxClient, input: ExchangeInput): Promise<ActionResult & { diffFcfa?: number; stockAlerts?: StockDrop[] }> {
   const order = await lockOrder(tx, input.orderId);
   if (!order) return notFound;
 
@@ -498,6 +503,8 @@ export async function exchangeItemInTx(tx: TxClient, input: ExchangeInput): Prom
     newDiscountFcfa: newDiscount,
     newCostFcfa: next.cost,
   });
+
+  const stockDrops = await watchStock(tx, [next.id]);
 
   // Ancienne paire : de retour en stock. Nouvelle paire : vendue.
   await tx.execute(sql`UPDATE order_items SET state = 'exchanged' WHERE id = ${old.id}`);
@@ -564,5 +571,5 @@ export async function exchangeItemInTx(tx: TxClient, input: ExchangeInput): Prom
       ...(note ? { note } : {}),
     },
   });
-  return { ok: true, diffFcfa: pricing.diffFcfa };
+  return { ok: true, diffFcfa: pricing.diffFcfa, stockAlerts: await stockDrops() };
 }

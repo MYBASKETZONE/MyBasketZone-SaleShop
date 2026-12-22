@@ -187,7 +187,7 @@ describe("commande avec code promo", () => {
       await validatePaymentInTx(tx, { orderId: r.orderId, actorId });
       const [old] = await tx.select().from(orderItems).where(eq(orderItems.orderId, r.orderId));
       // payé 54 000 ; nouvelle paire 80 000 − 10 % = 72 000 : reste à payer 18 000
-      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: old.id, newProductSizeId: b.sizeId })).toEqual({ ok: true, diffFcfa: 18_000 });
+      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: old.id, newProductSizeId: b.sizeId })).toMatchObject({ ok: true, diffFcfa: 18_000 });
       const [o] = await tx.select().from(orders).where(eq(orders.id, r.orderId));
       expect(o).toMatchObject({ subtotalFcfa: 80_000, discountFcfa: 8_000, totalFcfa: 72_000 });
       const next = (await tx.select().from(orderItems).where(eq(orderItems.orderId, r.orderId))).find((i) => i.state === "sold")!;
@@ -199,7 +199,7 @@ describe("commande avec code promo", () => {
       expect(entries.reduce((n, e) => n + e.revenueDeltaFcfa, 0)).toBe(72_000);
       expect(entries.reduce((n, e) => n + e.profitDeltaFcfa, 0)).toBe(42_000); // 72 000 − revient 30 000
       // second échange : la remise suit encore ; annulation bornée au total réellement payé
-      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: next.id, newProductSizeId: a.sizeId })).toEqual({ ok: true, diffFcfa: -18_000 });
+      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: next.id, newProductSizeId: a.sizeId })).toMatchObject({ ok: true, diffFcfa: -18_000 });
       expect(await cancelAfterPaymentInTx(tx, { orderId: r.orderId, actorId, reason: "customer", note: "", refundFcfa: 54_001, recoveredItemIds: [] })).toMatchObject({ ok: false });
     });
   });
@@ -214,7 +214,7 @@ describe("commande avec code promo", () => {
       await validatePaymentInTx(tx, { orderId: r.orderId, actorId });
       const [old] = await tx.select().from(orderItems).where(eq(orderItems.orderId, r.orderId));
       // payé 54 000 ; nouvelle paire au plein tarif 80 000 : reste à payer 26 000
-      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: old.id, newProductSizeId: b.sizeId })).toEqual({ ok: true, diffFcfa: 26_000 });
+      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: old.id, newProductSizeId: b.sizeId })).toMatchObject({ ok: true, diffFcfa: 26_000 });
       const [o] = await tx.select().from(orders).where(eq(orders.id, r.orderId));
       expect(o).toMatchObject({ subtotalFcfa: 80_000, discountFcfa: 0, totalFcfa: 80_000 });
       const [use] = await tx.select().from(promoRedemptions).where(eq(promoRedemptions.orderId, r.orderId));

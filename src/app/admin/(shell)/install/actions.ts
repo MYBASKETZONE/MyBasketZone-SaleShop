@@ -3,17 +3,24 @@
 import { headers } from "next/headers";
 
 import { getDb } from "@/db/client";
-import { isDeviceSubscribed, listUserSubscriptions, removeSubscription, saveSubscription } from "@/db/queries/push";
+import { type DeviceAlerts, getDeviceAlerts, listUserSubscriptions, removeSubscription, saveSubscription, setDeviceAlert } from "@/db/queries/push";
 import { sendPush } from "@/lib/push";
 import { parseSubscription, TEST_PAYLOAD } from "@/lib/rules/push";
 import { requireStaff } from "@/lib/staff-session";
 
 export type PushResult = { ok: true } | { ok: false; message: string };
 
-/** L'appareil de CE compte est-il déjà abonné ? (le navigateur donne l'adresse de son abonnement) */
-export async function isSubscribedAction(endpoint: unknown): Promise<boolean> {
+/** Réglages de CET appareil, ou null s'il n'est pas abonné (le navigateur donne l'adresse de son abonnement). */
+export async function deviceAlertsAction(endpoint: unknown): Promise<DeviceAlerts | null> {
   const session = await requireStaff();
-  return typeof endpoint === "string" && (await isDeviceSubscribed(getDb(), session.user.id, endpoint));
+  return typeof endpoint === "string" ? getDeviceAlerts(getDb(), session.user.id, endpoint) : null;
+}
+
+export async function setAlertAction(endpoint: unknown, kind: unknown, on: unknown): Promise<PushResult> {
+  const session = await requireStaff();
+  if (typeof endpoint !== "string" || (kind !== "orders" && kind !== "stock") || typeof on !== "boolean") return { ok: false, message: "Données invalides." };
+  await setDeviceAlert(getDb(), session.user.id, endpoint, kind, on);
+  return { ok: true };
 }
 
 export async function subscribePushAction(input: unknown): Promise<PushResult> {

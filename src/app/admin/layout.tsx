@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import "@/styles/atelier-tokens-composants.css";
 import "./shell.css";
+import { ServiceWorkerRegister } from "./_components/sw-register";
 
 // Polices de la maquette ATELIER, auto-hébergées par next/font (variables utilisées dans shell.css).
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-inter", display: "swap" });
@@ -23,5 +24,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { viewportFit: "cover", width: "device-width", initialScale: 1, themeColor: "#F2EFE8" };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
-  return <div className={`${inter.variable} ${montserrat.variable} ${unbounded.variable}`}>{children}</div>;
+  return (
+    <div className={`${inter.variable} ${montserrat.variable} ${unbounded.variable}`}>
+      <ServiceWorkerRegister />
+      {children}
+    </div>
+  );
 }

@@ -259,7 +259,7 @@ describe("échange", () => {
     await inRollback(async (tx, actorId) => {
       const s = await seed(tx, { sizes: [420, 425], stock: 1, price: 50_000, cost: 30_000 });
       const o = await paidOrder(tx, actorId, [s.sizeIds[0]]);
-      expect(await exchangeItemInTx(tx, { orderId: o.orderId, actorId, itemId: o.item.id, newProductSizeId: s.sizeIds[1] })).toEqual({ ok: true, diffFcfa: 0 });
+      expect(await exchangeItemInTx(tx, { orderId: o.orderId, actorId, itemId: o.item.id, newProductSizeId: s.sizeIds[1] })).toMatchObject({ ok: true, diffFcfa: 0 });
 
       expect((await sizeRow(tx, s.sizeIds[0])).sold).toBe(0);
       expect((await sizeRow(tx, s.sizeIds[1])).sold).toBe(1);
@@ -281,7 +281,7 @@ describe("échange", () => {
       const a = await seed(tx, { sizes: [420], stock: 1, price: 50_000, cost: 30_000 });
       const b = await seed(tx, { sizes: [420], stock: 1, price: 65_000, cost: 40_000 });
       const o = await paidOrder(tx, actorId, a.sizeIds);
-      expect(await exchangeItemInTx(tx, { orderId: o.orderId, actorId, itemId: o.item.id, newProductSizeId: b.sizeIds[0] })).toEqual({ ok: true, diffFcfa: 15_000 });
+      expect(await exchangeItemInTx(tx, { orderId: o.orderId, actorId, itemId: o.item.id, newProductSizeId: b.sizeIds[0] })).toMatchObject({ ok: true, diffFcfa: 15_000 });
 
       expect((await sizeRow(tx, a.sizeIds[0])).sold).toBe(0);
       expect((await sizeRow(tx, b.sizeIds[0])).sold).toBe(1);
@@ -302,7 +302,7 @@ describe("échange", () => {
       const a = await seed(tx, { sizes: [420], stock: 1, price: 65_000, cost: 40_000 });
       const b = await seed(tx, { sizes: [420], stock: 1, price: 50_000, cost: 30_000 });
       const o = await paidOrder(tx, actorId, a.sizeIds);
-      expect(await exchangeItemInTx(tx, { orderId: o.orderId, actorId, itemId: o.item.id, newProductSizeId: b.sizeIds[0] })).toEqual({ ok: true, diffFcfa: -15_000 });
+      expect(await exchangeItemInTx(tx, { orderId: o.orderId, actorId, itemId: o.item.id, newProductSizeId: b.sizeIds[0] })).toMatchObject({ ok: true, diffFcfa: -15_000 });
       expect(await sums(tx, o.orderId)).toEqual({ revenue: 50_000, profit: 20_000, kinds: ["exchange_adjustment", "sale"] });
       expect(await orderRow(tx, o.orderId)).toMatchObject({ totalFcfa: 50_000 });
 

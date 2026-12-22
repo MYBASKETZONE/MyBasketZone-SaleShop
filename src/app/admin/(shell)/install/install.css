@@ -12,3 +12,10 @@
 .inst .demo-row{gap:12px;height:48px;padding:0 14px;background:var(--surface);border:1px solid var(--ink)}
 .inst .info{margin:0;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--sunken);font-size:13px}
 .inst .info svg{flex:none}
+
+/* Interrupteur des alertes (maquette « Accès » : .tg). Zone tactile de 44 px autour du bouton. */
+.tg{width:44px;height:28px;border-radius:999px;border:1px solid var(--line-2);background:var(--sunken);position:relative;cursor:pointer;flex:none;padding:0;transition:background-color 180ms ease-out}
+.tg::before{content:"";position:absolute;inset:-9px 0}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--line-2);transition:transform 180ms ease-out}
+.tg.on{background:var(--btn-bg);border-color:var(--btn-bg)}
+.tg.on::after{transform:translateX(16px);border-color:var(--btn-bg)}

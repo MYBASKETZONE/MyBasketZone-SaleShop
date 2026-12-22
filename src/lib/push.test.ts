@@ -7,9 +7,9 @@ const { send, remove, recipients } = vi.hoisted(() => ({
 }));
 vi.mock("web-push", () => ({ setVapidDetails: vi.fn(), sendNotification: (...a: unknown[]) => send(...a) }));
 vi.mock("@/db/client", () => ({ getDb: () => ({}) }));
-vi.mock("@/db/queries/push", () => ({ removeSubscriptionByEndpoint: remove, listOrderRecipients: recipients }));
+vi.mock("@/db/queries/push", () => ({ removeSubscriptionByEndpoint: remove, listAlertRecipients: recipients }));
 
-import { notifyNewOrder, sendPush } from "./push";
+import { notifyLowStock, notifyNewOrder, sendPush } from "./push";
 
 const sub = (n: number) => ({ endpoint: `https://push.example/${n}`, p256dh: "k", auth: "a" });
 const payload = { title: "t", body: "b", tag: "x", url: "/admin/orders" };
@@ -48,5 +48,15 @@ describe("sendPush", () => {
     send.mockResolvedValue({});
     await notifyNewOrder({ reference: "MBZ-1", pairs: 2, totalFcfa: 5000, orderId: "o" });
     expect(JSON.parse(send.mock.calls[0][1]).body).toContain("MBZ-1 · 2 paires");
+  });
+  it("notifyLowStock : rien sans alerte ; sinon aux appareils abonnés au stock, gardée 24 h", async () => {
+    await notifyLowStock([]);
+    await notifyLowStock(undefined);
+    expect(recipients).not.toHaveBeenCalled();
+    recipients.mockResolvedValue([sub(1)]);
+    send.mockResolvedValue({});
+    await notifyLowStock([{ sizeId: "a", productName: "Campus", sizeX10: 380, before: 3, after: 2 }]);
+    expect(recipients).toHaveBeenCalledWith({}, "stock");
+    expect(send.mock.calls[0][2]).toMatchObject({ TTL: 86_400 });
   });
 });

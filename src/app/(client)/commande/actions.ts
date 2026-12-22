@@ -15,7 +15,7 @@ import { cartLineStatuses, cartLots, pickLot } from "@/lib/rules/cart";
 import { evaluatePromo } from "@/lib/rules/promo";
 import { parseCheckout, type CheckoutErrors } from "@/lib/rules/checkout";
 import { failureMessage } from "@/lib/rules/checkout-errors";
-import { notifyNewOrder } from "@/lib/push";
+import { notifyLowStock, notifyNewOrder } from "@/lib/push";
 
 export type PlaceOrderState = {
   errors?: CheckoutErrors;
@@ -110,7 +110,10 @@ export async function placeOrderAction(_prev: PlaceOrderState, formData: FormDat
     });
   }
   // Alerte du personnel APRÈS la réponse au client : un envoi lent ou en échec ne retarde jamais la commande.
-  const { orderId, reference, totalFcfa } = result;
-  after(() => notifyNewOrder({ orderId, reference, totalFcfa, pairs: lines.length }));
+  const { orderId, reference, totalFcfa, stockAlerts } = result;
+  after(async () => {
+    await notifyNewOrder({ orderId, reference, totalFcfa, pairs: lines.length });
+    await notifyLowStock(stockAlerts);
+  });
   redirect(`/confirmation/${result.trackingToken}`);
 }

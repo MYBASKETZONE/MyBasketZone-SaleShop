@@ -55,11 +55,24 @@ function IosGuide() {
 }
 
 export function InstallCard() {
-  const { platform, canPrompt, install } = useInstall();
+  const { platform, canPrompt, secure, install } = useInstall();
   if (platform === "checking") return null;
   if (platform === "ios") return <IosGuide />;
 
   const installed = platform === "installed";
+  if (!installed && !secure) {
+    return (
+      <section className="inst card row" aria-labelledby="inst-title">
+        <span className="ic-b" aria-hidden="true"><Icon name="close" /></span>
+        <div style={{ flex: "1 1 220px", display: "flex", flexDirection: "column", gap: 2 }}>
+          <h2 id="inst-title" style={{ margin: 0, fontWeight: 600, fontSize: 14 }}>Installation impossible depuis cette adresse</h2>
+          <span className="faint" style={{ fontSize: 12 }}>
+            L’app ne s’installe que depuis une adresse sécurisée (https://). Ouvrez le back-office depuis l’adresse officielle du site, pas depuis une adresse du réseau local (http://192…).
+          </span>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="inst card row" aria-labelledby="inst-title">
       <span className="ic-b" aria-hidden="true"><Icon name={installed ? "check" : "plus"} /></span>

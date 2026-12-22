@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { withTransaction } from "@/db/client";
 import {
   archiveProducts,
@@ -13,6 +14,7 @@ import { createUploadSignature, destroyPhotos, getCloudinaryConfig, isTrustedPho
 import { parseIdList, parseSaveProductPayload } from "@/lib/rules/product-payload";
 import { can } from "@/lib/rules/permissions";
 import { requireStaff } from "@/lib/staff-session";
+import { notifyLowStock } from "@/lib/push";
 
 type Failure = { ok: false; message: string };
 export type ActionResult<T = object> = ({ ok: true } & T) | Failure;
@@ -55,10 +57,11 @@ export async function saveProductAction(input: unknown): Promise<ActionResult<{ 
           requestedHidden: payload.hidden,
           duplicatedFromId: payload.duplicatedFromId,
           images: payload.images ?? undefined,
-        }).then((r) => (r.ok ? { ...r, removedPublicIds: [] as string[] } : r)),
+        }).then((r) => (r.ok ? { ...r, removedPublicIds: [] as string[], stockAlerts: undefined } : r)),
   );
   if (!result.ok) return { ok: false, message: REASONS[result.reason] ?? BAD_INPUT.message };
   invalidateCatalog();
+  after(() => notifyLowStock(result.stockAlerts)); // baisse manuelle d’une quantité
   // Photos retirées : supprimées chez Cloudinary une fois la fiche enregistrée (au mieux).
   await destroyPhotos(result.removedPublicIds);
   return { ok: true, id: result.id };
