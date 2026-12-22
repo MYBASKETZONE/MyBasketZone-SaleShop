@@ -125,7 +125,7 @@ export default async function TermsPage() {
       </Section>
 
       <Section id="avis" title="8. Avis clients">
-        <p>Seul un client dont la commande est livrée peut laisser un avis. Il est publié avec le prénom, l’initiale du nom, la date et la pointure. Un avis peut être retiré s’il contient une insulte, un propos hors sujet ou une donnée personnelle ; un avis négatif authentique n’est pas masqué.</p>
+        <p>Seul un client dont la commande est livrée peut laisser un avis. Il est publié avec le prénom, l’initiale du nom, la date et la pointure. Vous pouvez le modifier avec le même lien de suivi pendant 60 jours. Un avis peut être retiré s’il contient une insulte, un propos hors sujet ou une donnée personnelle ; un avis négatif authentique n’est pas masqué.</p>
       </Section>
 
       <Section id="donnees" title="9. Données personnelles" pending>
@@ -138,8 +138,8 @@ export default async function TermsPage() {
         </ul>
       </Section>
 
-      <Section id="contact" title="10. Contact et mentions légales" pending>
-        <p>Éditeur : Mybasketzone — raison sociale, adresse, numéros RCCM et IFU : <strong>[à compléter]</strong>.</p>
+      <Section id="contact" title="10. Contact et mentions légales">
+        <p>Éditeur, hébergement et identité légale : voir les <Link href="/mentions-legales" className="ulink">mentions légales</Link>.</p>
         <p>Une question ou une réclamation : écrivez-nous sur WhatsApp{phone ? ` au ${phone}` : ""}. Les présentes conditions relèvent du droit béninois.</p>
         {wa && <a href={wa} className="btn btn-ink" target="_blank" rel="noopener" style={{ alignSelf: "flex-start" }}>Écrire sur WhatsApp</a>}
       </Section>

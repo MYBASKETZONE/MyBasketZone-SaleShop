@@ -32,6 +32,8 @@ export const settings = pgTable(
       .array()
       .notNull()
       .default(sql`ARRAY['arnaque','escroc','faux','contrefaçon']::text[]`),
+    /** Destinataires du rapport hebdomadaire du dimanche (Paramètres › E-mail du rapport). */
+    reportEmails: text("report_emails").array().notNull().default(sql`'{}'::text[]`),
     updatedAt: updatedAt(),
     updatedBy: text("updated_by").references(() => user.id),
   },

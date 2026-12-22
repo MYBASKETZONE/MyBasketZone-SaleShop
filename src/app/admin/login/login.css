@@ -51,3 +51,6 @@ a.link{display:inline-block}
 .login-note{margin:0;text-align:center}
 .login-note-d{font-size:13px}
 .login-note-m{font-size:12px;justify-content:center}
+.login-stack{display:flex;flex-direction:column;gap:16px;width:100%;align-items:center}
+.login-stack .login-alert{width:100%;max-width:400px}
+@media (max-width:899px){.login-stack{flex:1;align-items:stretch}.login-stack .login-alert{max-width:none}}

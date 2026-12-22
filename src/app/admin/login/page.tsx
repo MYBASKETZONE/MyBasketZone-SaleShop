@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 
 import { LogoMark } from "../_components/icons";
 import { LoginForm } from "./login-form";
+import { ResetNotice } from "./reset-notice";
 import "./login.css";
 
 export const metadata: Metadata = { title: "Connexion" };
@@ -27,7 +29,10 @@ export default function Page() {
         <span className="login-foot">Installable sur ordinateur et téléphone · iOS 16.4+ et Android</span>
       </section>
       <main className="login-formside">
-        <LoginForm />
+        <div className="login-stack">
+          <Suspense fallback={null}><ResetNotice /></Suspense>
+          <LoginForm />
+        </div>
       </main>
     </div>
   );

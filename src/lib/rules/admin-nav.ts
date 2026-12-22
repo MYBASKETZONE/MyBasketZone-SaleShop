@@ -68,8 +68,9 @@ export const HOME_HREF = "/admin";
 export const MORE_HREF = "/admin/more";
 export const LOGIN_HREF = "/admin/login";
 export const FORGOT_PASSWORD_HREF = "/admin/forgot-password";
+export const RESET_PASSWORD_HREF = "/admin/reset-password";
 /** Pages du back-office accessibles sans session. */
-export const PUBLIC_ADMIN_PATHS: readonly string[] = [LOGIN_HREF, FORGOT_PASSWORD_HREF];
+export const PUBLIC_ADMIN_PATHS: readonly string[] = [LOGIN_HREF, FORGOT_PASSWORD_HREF, RESET_PASSWORD_HREF];
 export const NEW_SALE_HREF = "/admin/sales/new";
 export const PRODUCT_IMPORT_HREF = "/admin/products/import";
 
