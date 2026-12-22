@@ -1,0 +1,31 @@
+/* Avis (maquette ATELIER Avis) : cartes de modération en une colonne sur mobile, deux dès 1100 px. */
+.rv{display:flex;flex-direction:column;gap:16px}
+.rv-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.rv-stat{padding:16px 20px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.rv-fitbar{display:flex;height:10px;border-radius:999px;overflow:hidden;gap:2px;background:var(--surface)}
+.rv-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.rv-tabs button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink-3);font:inherit;font-weight:500;cursor:pointer;white-space:nowrap}
+.rv-tabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.rv-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.rv-n{font-size:12px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--sunken);display:inline-flex;align-items:center;justify-content:center}
+.rv-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.rv-card{padding:16px;display:flex;flex-direction:column;gap:14px}
+.rv-empty{padding:40px 20px;display:flex;flex-direction:column;gap:6px;text-align:center;align-items:center;grid-column:1/-1}
+.rv-flag{margin:0;padding:10px 14px;border-radius:12px;background:var(--signal-tint);color:var(--ink);font-size:14px}
+.rv-flag-muted{background:var(--sunken)}
+.rv-item{display:flex;flex-direction:column;gap:6px}
+.rv-line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rv-fit{background:var(--sunken);height:24px}
+.rv-text{margin:2px 0;font-size:16px;line-height:24px}
+.rv-mark{background:var(--signal-tint);color:var(--signal-ink);border-bottom:2px solid var(--signal);border-radius:3px;padding:0 2px}
+.rv-order{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rv-actions{display:flex;justify-content:flex-end;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.rv-actions .btn{min-height:44px}
+.rv-error{margin:0;padding:12px 14px;border-radius:12px;background:var(--danger-tint);color:var(--danger);font-size:13px}
+.rv-radio{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:12px;cursor:pointer}
+.rv-radio input{width:18px;height:18px;accent-color:var(--ink)}
+.rv-dialog{margin:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.rv-dialog::backdrop{background:rgba(0,0,0,.45)}
+.rv-dialog-body{display:flex;flex-direction:column;gap:16px;padding:22px}
+@media (max-width:899px){.rv-actions .btn{flex:1}}
+@media (min-width:1100px){.rv-grid{grid-template-columns:1fr 1fr}.rv-card{padding:20px}}

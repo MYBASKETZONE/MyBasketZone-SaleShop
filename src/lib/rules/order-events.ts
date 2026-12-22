@@ -52,6 +52,12 @@ export function describeEvent(e: Ev, customerName: string): { who: string; text:
       const refund = n(d.refundFcfa);
       return { who: staff, text: `Commande annulée · ${reason}${refund !== null ? ` · remboursement ${formatFcfa(refund)}` : ""}`, tone: "plain" };
     }
+    case "review_created":
+    case "review_updated": {
+      const pending = d.status === "pending";
+      const verb = e.type === "review_created" ? "Avis" : "Avis modifié";
+      return { who: `${customerName} · client`, text: pending ? `${verb} · en attente de vérification` : `${verb} · publié`, tone: pending ? "sig" : "acid" };
+    }
     default:
       return { who: staff, text: e.type, tone: "plain" };
   }
