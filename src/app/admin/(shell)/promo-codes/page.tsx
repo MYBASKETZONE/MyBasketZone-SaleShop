@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { getDb } from "@/db/client";
 import { listCampaignModels } from "@/db/queries/preorders";
-import { listPromoCodes, listPromoUses } from "@/db/queries/promo";
+import { getPromoMonthStats, listPromoCodes, listPromoUses } from "@/db/queries/promo";
 import { requireNavAccess } from "@/lib/staff-session";
 
 import { PromoCodesView } from "./promo-codes-view";
@@ -18,9 +18,10 @@ export default async function Page({ searchParams }: { searchParams: SearchParam
   await requireNavAccess("promoCodes"); // Administrateur ; chaque action revérifie le droit
   const params = await searchParams;
   const db = getDb();
-  const codes = await listPromoCodes(db, new Date());
+  const now = new Date();
+  const [codes, month] = await Promise.all([listPromoCodes(db, now), getPromoMonthStats(db, now)]);
   const selected = codes.find((c) => c.id === params.c) ?? null;
   const creating = params.nouveau === "1";
   const [uses, models] = await Promise.all([selected ? listPromoUses(db, selected.id) : [], creating ? listCampaignModels(db) : []]);
-  return <PromoCodesView codes={codes} selected={selected} uses={uses} creating={creating} models={models} />;
+  return <PromoCodesView codes={codes} month={month} selected={selected} uses={uses} creating={creating} models={models} />;
 }

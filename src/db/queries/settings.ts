@@ -1,10 +1,10 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 import type { Db, TxClient } from "@/db/client";
 import { auditLog, settings } from "@/db/schema";
 import type { RuleValues, ShopValues } from "@/lib/rules/shop-settings";
 
-export type SettingsForm = ShopValues & RuleValues;
+export type SettingsForm = ShopValues & RuleValues & { forbiddenWords: string[]; reportEmails: string[] };
 
 /** Valeurs actuelles pour l'écran Paramètres (jamais en cache : l'Administrateur doit voir l'état réel). */
 export async function getSettingsForm(db: Db | TxClient): Promise<SettingsForm> {
@@ -17,7 +17,31 @@ export async function getSettingsForm(db: Db | TxClient): Promise<SettingsForm> 
     maxOrdersPerDevice24h: row?.maxOrdersPerDevice24h ?? 3,
     suspectAfterExpirations: row?.suspectAfterExpirations ?? 2,
     lowStockThreshold: row?.lowStockThreshold ?? 2,
+    forbiddenWords: row?.forbiddenWords ?? [],
+    reportEmails: row?.reportEmails ?? [],
   };
+}
+
+/** Liste modifiable de Paramètres, relue sous verrou : deux ajouts simultanés ne s'écrasent pas. */
+export async function updateListInTx(
+  tx: TxClient,
+  actorId: string,
+  field: "forbiddenWords" | "reportEmails",
+  change: (current: string[]) => { ok: true; value: string[] } | { ok: false; message: string },
+): Promise<{ ok: true; value: string[] } | { ok: false; message: string }> {
+  const column = field === "forbiddenWords" ? "forbidden_words" : "report_emails";
+  const locked = await tx.execute<{ list: string[] | null }>(sql`SELECT ${sql.raw(column)} AS list FROM settings WHERE id = 1 FOR UPDATE`);
+  const result = change(locked.rows[0]?.list ?? []);
+  if (!result.ok) return result;
+  await tx.update(settings).set({ [field]: result.value, updatedBy: actorId, updatedAt: new Date() }).where(eq(settings.id, 1));
+  await tx.insert(auditLog).values({
+    actorId,
+    action: field === "forbiddenWords" ? "settings.forbidden_words" : "settings.report_emails",
+    entityType: "settings",
+    entityId: "1",
+    diff: { count: result.value.length },
+  });
+  return result;
 }
 
 /** Enregistre la boutique (numéro, moyens de paiement) et garde l'auteur au journal d'audit. */

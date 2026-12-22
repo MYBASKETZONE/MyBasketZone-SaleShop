@@ -1,7 +1,29 @@
-/* Service worker du back-office Mybasketzone : notifications push du personnel.
-   Aucune mise en cache ici (le catalogue est servi par le serveur) ; la mise en cache hors ligne viendra avec la PWA. */
+/* Service worker du back-office Mybasketzone : installation de l'app (PWA) et notifications push du personnel.
+   Aucune donnée n'est mise en cache (stock, commandes et finances doivent toujours être à jour) : le gestionnaire
+   « fetch » ne sert qu'à afficher une page « Hors ligne » claire quand une page du back-office ne peut pas se charger.
+   Chrome sur Android exige un gestionnaire « fetch » pour proposer l'installation de l'application. */
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+
+const OFFLINE_PAGE =
+  '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+  "<title>Hors ligne — Mybasketzone équipe</title>" +
+  "<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F2EFE8;color:#111;font:16px/24px system-ui,sans-serif;text-align:center;padding:24px}" +
+  "main{max-width:360px}h1{font-size:22px;margin:0 0 8px}p{margin:0 0 20px;color:#555}" +
+  "button{height:48px;padding:0 24px;border:0;border-radius:14px;background:#111;color:#fff;font:600 15px system-ui,sans-serif}</style></head>" +
+  "<body><main><h1>Pas de connexion</h1><p>Le back-office a besoin d’internet pour afficher le stock et les commandes à jour. Vérifiez votre connexion puis réessayez.</p>" +
+  '<button type="button" onclick="location.reload()">Réessayer</button></main></body></html>';
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.mode !== "navigate") return;
+  if (!new URL(request.url).pathname.startsWith("/admin")) return;
+  event.respondWith(
+    fetch(request).catch(
+      () => new Response(OFFLINE_PAGE, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }),
+    ),
+  );
+});
 
 self.addEventListener("push", (event) => {
   let data = {};

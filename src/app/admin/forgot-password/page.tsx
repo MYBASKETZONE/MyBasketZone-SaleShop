@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { isMailConfigured } from "@/lib/mail";
 import { LOGIN_HREF } from "@/lib/rules/admin-nav";
 
 import { Icon } from "../_components/icons";
 import "../login/login.css";
+import { ForgotForm } from "./forgot-form";
 
 export const metadata: Metadata = { title: "Mot de passe oublié" };
 
 /**
- * Provisoire : l'écran « Recevoir un lien » de la maquette (desktop/Connexion, mobile/Acces) suppose
- * un service d'envoi d'e-mails, pas encore choisi. En attendant, on renvoie vers l'administrateur.
+ * « Recevoir un lien » (maquette Connexion / Accès). Sans SMTP configuré sur le serveur, on renvoie vers l'administrateur
+ * au lieu de promettre un e-mail qui ne partira pas.
  */
 export default function Page() {
+  const ready = isMailConfigured();
   return (
     <div className="root t-paper login">
       <main className="login-formside">
@@ -23,11 +26,14 @@ export default function Page() {
           </Link>
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <span className="ov">Mot de passe oublié</span>
-            <h1 className="disp" style={{ margin: 0, fontSize: 26, lineHeight: "32px" }}>Pas encore disponible</h1>
+            <h1 className="disp" style={{ margin: 0, fontSize: 26, lineHeight: "32px" }}>{ready ? "Recevoir un lien" : "Pas encore disponible"}</h1>
             <p className="muted" style={{ margin: 0 }}>
-              Le lien de réinitialisation par e-mail n’est pas encore en service. Demandez à l’administrateur de réinitialiser votre accès.
+              {ready
+                ? "Saisissez l’e-mail de votre compte : nous vous envoyons un lien pour choisir un nouveau mot de passe."
+                : "Le lien de réinitialisation par e-mail n’est pas encore en service. Demandez à l’administrateur de réinitialiser votre accès."}
             </p>
           </div>
+          {ready && <ForgotForm />}
         </div>
       </main>
     </div>

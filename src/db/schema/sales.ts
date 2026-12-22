@@ -6,6 +6,7 @@ import {
   pgTable,
   smallint,
   text,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
 
@@ -52,6 +53,30 @@ export const offplatformSales = pgTable(
       t.createdAt,
     ),
     index("offplatform_sales_created_idx").on(t.createdAt),
+  ],
+);
+
+/**
+ * Annulation d'une vente hors plateforme. La vente n'est jamais modifiée ni supprimée (ajout seul) :
+ * l'annulation est une ligne à part, la paire retourne en stock et une écriture inverse est ajoutée au journal.
+ * L'unicité sur `sale_id` empêche d'annuler deux fois la même vente.
+ */
+export const offplatformSaleVoids = pgTable(
+  "offplatform_sale_voids",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    saleId: uuid("sale_id")
+      .notNull()
+      .references(() => offplatformSales.id),
+    note: text("note").notNull(),
+    voidedBy: text("voided_by")
+      .notNull()
+      .references(() => user.id),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("offplatform_sale_voids_sale_uq").on(t.saleId),
+    check("offplatform_sale_voids_has_note", sql`length(trim(${t.note})) > 0`),
   ],
 );
 

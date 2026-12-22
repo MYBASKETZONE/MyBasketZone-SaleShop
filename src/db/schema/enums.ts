@@ -58,6 +58,7 @@ export const saleChannel = pgEnum("sale_channel", [
 export const ledgerKind = pgEnum("ledger_kind", [
   "sale",
   "offplatform_sale",
+  "offplatform_void",
   "refund",
   "exchange_adjustment",
   "correction",

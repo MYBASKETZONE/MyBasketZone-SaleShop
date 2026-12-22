@@ -10,5 +10,6 @@ export * from "./promo";
 export * from "./carts";
 export * from "./sales";
 export * from "./reviews";
+export * from "./reports";
 export * from "./audit";
 export * from "./relations";

@@ -220,8 +220,7 @@ Choix faits en codant, **par défaut** (à corriger ici si Wesley en décide aut
   échec d'envoi n'empêche jamais la commande. Contenu : référence, nombre de paires, montant, sans nom ni numéro (écran de
   verrouillage). Activation depuis « Installer l'app et les notifications » ; un appareil qui change de compte est
   rattaché au dernier connecté. Service worker minimal `public/sw.js` (notifications seulement, pas de cache hors
-  ligne). Nouvelle dépendance : `web-push`. Les alertes « stock bas » et « nouvel avis » et les préférences par type
-  de la maquette viendront avec leurs événements ; les notifications ne marchent que sur HTTPS (ou localhost) et, sur
+  ligne). Nouvelle dépendance : `web-push`. Alertes de stock et préférences : voir « Alertes de l'équipe » (9 déc.) ; les notifications ne marchent que sur HTTPS (ou localhost) et, sur
   iPhone, que si l'app est ajoutée à l'écran d'accueil.
 
 ### Échange (1er déc.)
@@ -392,6 +391,139 @@ Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la produ
 - **Jamais** d'affichage anticipé pour ce qui touche à l'argent ou au stock (paiement, annulation, échange,
   arrivage, réservation, application d'un code promo) : on attend la réponse du serveur.
 
+### Codes promo : annulation après paiement et écran (9 déc.)
+- **Commande payée avec un code puis annulée** (Wesley) : l'utilisation **reste consommée** (elle compte dans le plafond
+  et dans « une utilisation par numéro »). La remise sort des totaux « Remises accordées », la vente n'ayant plus lieu.
+- Une réservation expirée s'affiche « Rendue » dès son heure, sans attendre l'enregistrement de l'interruption.
+- Écran : chiffres du mois (utilisations par date de commande, remises par date de paiement, jours du Bénin), création et
+  détail en panneau latéral (plein écran sur mobile).
+
+### Installation du back-office (9 déc.)
+- Seul le **back-office** s'installe : manifest `public/equipe.webmanifest` (portée `/admin`), déclaré par le layout
+  `/admin` uniquement. Le site client reste purement web (§11). Nom sous l'icône : « MBZ équipe ».
+- « Plus › Installer l'app et les notifications » : bouton « Installer » sur Android et ordinateur (Chrome, Edge) ; guide
+  « Ajouter à l'écran d'accueil » sur iPhone (maquette « Accès »), proposé une fois après la première connexion.
+- Pas de mode hors ligne ni de Serwist : l'app a besoin du réseau ; le service worker ne sert qu'aux notifications.
+- Icônes tirées du logo vert (basse définition) : à régénérer avec `scripts/make-logos.py` quand la version HD arrive.
+- Installer exige **HTTPS** : à tester sur l'adresse Netlify, pas sur l'adresse du réseau local.
+
+### Alertes de l'équipe (9 déc.)
+- **Destinataires** : Administrateur et Chargé du flow (jamais la Comptabilité ni un compte désactivé). Chaque appareil
+  choisit ses alertes : « Nouvelle commande » et « Stock bas » (activées par défaut).
+- **Stock bas** (CdC §5.1) : alerte quand le disponible d'une pointure **passe sous le seuil** des Paramètres (de 3 à 2 par
+  défaut), puis **à la rupture**. Pas d'alerte à chaque paire entre les deux. Une seule notification par opération.
+- Déclencheurs : commande, paiement après expiration, échange, baisse manuelle d'une quantité sur la fiche. Pas les
+  produits masqués, la création ou l'import, ni les quotas de précommande. Les **ventes hors plateforme** devront
+  appeler la même règle (`watchStock`) quand l'écran sera construit.
+- Durée de conservation chez le service de notification : 12 h pour une commande (durée de la réservation), 24 h pour le
+  stock.
+- « Nouvel avis » viendra avec l'écran des avis. Pas d'alerte par e-mail pour l'instant.
+
+### Précommandes côté client : alignement sur la maquette (9 déc.)
+
+- **Page de campagne** reprise de `V2Precommande` / `D2Precommande` : hero vert avec photos arrachées et compte à
+  rebours, « Choisissez un modèle », « Choisissez la pointure » (barre et « r / q restantes », « Complet »), « Votre
+  sélection » avec les conditions à cocher avant d'ajouter au panier, « Comment ça marche ». Remplace « Plus que N »
+  sur cette page. Les conditions restent **redemandées à la commande**, où le serveur les exige.
+- Gardé en plus de la maquette : le sélecteur de quantité « − N + » (décision du 5 déc.). Si la campagne autorise les
+  codes promo, la condition « non cumulables » est remplacée par l'inverse.
+- **Accueil** : encart de la campagne ouverte qui finit le plus tôt, et pastille « Précommandes » sur desktop.
+  **Cartes produit** : étiquette « Précommande » pour un modèle d'une campagne ouverte (le stock bas passe avant ;
+  « Nouveau », « Réservée » et « Épuisée » passent après).
+- **`/precommandes`** (sans maquette) : mêmes encarts pour les campagnes en cours et à venir, puis les terminées.
+- **Date d'arrivage** : la maquette l'affiche, la campagne n'en a pas. L'étape « Arrivage » dit seulement que le client
+  est prévenu sur WhatsApp (voir points ouverts).
+
+## Saisies hors plateforme et corrections (21 déc.)
+
+- **Écran** : `/admin/sales` (et `/admin/sales/new` sur mobile), conforme à la maquette Saisies / Saisie.
+  Le formulaire de vente et celui de correction sont sur la même page ; l'onglet « Correction » n'apparaît
+  que pour les rôles qui ont `ledger.correction.create` (Administrateur, Comptabilité).
+- **Vente hors plateforme** : réservation de la pointure dans une transaction (même requête conditionnelle
+  que les commandes : pas de double vente, une réservation encore valide compte). CA = prix encaissé ;
+  bénéfice = prix − prix de revient − frais supplémentaires (jusqu'à 5 lignes). Les frais ne touchent ni le
+  montant encaissé ni le CA.
+- **Doublon probable** : même client, même produit, même jour (Porto-Novo) → avertissement avec
+  « Modifier » / « Enregistrer quand même » ; le doublon forcé reste tracé (auteur, date).
+- **Coût et bénéfice masqués** : le prix de revient et le bénéfice ne sont envoyés qu'aux rôles qui ont
+  `reports.view`. Le rôle Flux voit le prix et le stock, jamais le coût (l'encart « Effet » omet le bénéfice).
+- **Annulation d'une vente hors plateforme** (décidé le 21 déc., en remplacement du bouton « Annuler » du
+  toast de la maquette) : bouton « Annuler » sur chaque vente du journal, réservé à l'Administrateur et à
+  la Comptabilité (`sales.offplatform.void` ; le Chargé du flow peut saisir mais pas annuler). Motif
+  obligatoire. Rien n'est supprimé (règle 8) : table `offplatform_sale_voids` en ajout seul (une seule
+  annulation par vente), la paire retourne en stock dans la même transaction, une écriture inverse
+  `offplatform_void` (exactement l'opposé du CA et du bénéfice d'origine) est ajoutée au journal, avec
+  auteur, date et audit. La vente reste visible, marquée « annulée » ; une ressaisie le même jour ne
+  déclenche pas de faux doublon. Le filtre « Corrections » du journal regroupe corrections et annulations.
+  L'annulation se fait depuis le journal : une vente déjà annulée ne peut pas l'être deux fois.
+- **Correction** : sens (+/−), montant, portée (« CA et bénéfice » ou « Bénéfice seulement »), motif
+  obligatoire. Écrite dans le grand livre en ajout seul, avec auteur et date.
+- **Alerte stock bas** : une vente qui fait passer une pointure sous le seuil déclenche la notification
+  au personnel, comme une commande en ligne.
+
+## Installation du back-office : correctifs (21 déc.)
+
+- Le service worker `public/sw.js` a désormais un gestionnaire `fetch` (certains Chrome Android l'exigent pour
+  proposer « Installer »). Il ne met **rien en cache** : il ne répond qu'aux navigations sous `/admin`, et affiche une
+  petite page « Hors connexion » si le réseau est coupé (décision du 9 déc. maintenue : pas de mode hors ligne).
+- Il est enregistré dès la page de connexion (`sw-register.tsx`, layout `/admin`), pas seulement dans l'écran Installer.
+- « Plus › Installer » affiche « Installation impossible depuis cette adresse » quand la page n'est pas en HTTPS
+  (adresse du réseau local en `http://`). Validé en local (production) : aucune erreur d'installabilité signalée par Chrome.
+  **À valider sur l'adresse HTTPS déployée et sur de vrais téléphones.**
+
+## Tableau de bord et rapports : réalisation (21 déc.)
+
+- **Tableau de bord** (`/admin`) : tuiles chiffre d'affaires, bénéfice (rôles avec `reports.view`), commandes, paires
+  vendues avec variation et courbe ; période dans l'URL (`?p=today|7d|30d|custom&from=&to=`, 7 jours par défaut) ;
+  « À traiter » (commandes en attente, remises au livreur en retard de plus de 3 jours, stocks bas, numéros bloqués),
+  activité récente. Bénéfice et CA affichés selon les droits : le Chargé du flow ne voit jamais coûts ni bénéfice.
+- **Rapports** (`/admin/reports`) : une semaine **du lundi au dimanche** (navigation `?w=AAAA-MM-JJ`), 4 cartes, barres par
+  jour, tableau (bureau) / liste (mobile), remboursements et annulations hors plateforme sur des lignes séparées, export
+  **CSV ouvrable dans Excel** (séparateur `;`, BOM).
+- Le CA net **inclut** les remboursements (ligne négative à la date de l'annulation) ; les paires vendues s'entendent
+  **nettes des annulations**.
+- Frontière des jours : minuit à Porto-Novo (UTC+1).
+
+## Avis vérifiés : réalisation (21 déc.)
+
+- **Client** : sur la page de suivi d'une commande **livrée**, formulaire « Votre avis » : une note (1–5), la taille
+  (petit / normal / grand) et un commentaire par paire, puis une note pour la commande. Modifiable avec le même lien pendant
+  **60 jours**, ensuite lecture seule. Aucun compte : le lien de suivi fait foi.
+- **Filtres automatiques** : un avis qui contient un lien, un numéro de téléphone ou un mot interdit est **mis en attente** ;
+  sinon il est **publié** tout de suite. Un avis déjà rejeté ou masqué ne repasse pas en publication en étant modifié.
+- **Modération** (`/admin/reviews`, droit `reviews.moderate`) : onglets En attente / Publiés / Masqués / Rejetés, texte
+  suspect surligné, Publier / Rejeter, masquage avec motif obligatoire ; chaque décision est auditée.
+- **Fiche produit** : « Avis vérifiés » (moyenne, part de clients selon la taille, six derniers avis) avec « Achat vérifié »,
+  prénom + initiale du nom, pointure.
+- Les avis ne sont pas en ajout seul (ce ne sont pas des écritures financières) ; leur création et leurs modifications
+  laissent une trace dans l'historique de la commande.
+
+## E-mails, équipe, numéros bloqués, mentions légales (22 déc.)
+
+- **Envoi d'e-mails par SMTP** (décision de Wesley) via la bibliothèque `nodemailer` (**nouvelle dépendance**, signalée). Identifiants dans
+  l'environnement : `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` (jamais en base). Un compte SMTP gratuit
+  suffit (quelques e-mails par semaine, uniquement pour le personnel).
+- **Rapport hebdomadaire** (`GET /api/cron/weekly-report`, cron-job.org, **dimanche 20 h** Africa/Porto-Novo ; un second passage à 21 h est
+  sans risque) : semaine lundi → dimanche, aux adresses de **Paramètres › E-mail du rapport**. Contenu : paires vendues, CA net,
+  bénéfice net, interrompues et annulées, remboursé, tendance sur la semaine précédente, jour par jour, lien vers l'onglet Rapports.
+  Les chiffres sont ceux de l'onglet Rapports (même requête). Une semaine envoyée n'est jamais renvoyée (index unique) ; un échec est
+  consigné et la route répond 502. L'historique « Rapports envoyés » (table `report_sends`, en ajout seul : le rapport est figé)
+  s'affiche dans Rapports, avec « Envoyer un test » (rapport de la semaine en cours, objet « [Test] »).
+  Un retard du cron jusqu'à 6 h le lundi retombe sur la semaine qui vient de finir.
+- **Relancer** (tableau de bord, remises au livreur de plus de 3 jours) : lien WhatsApp vers le client avec un message prérempli sans
+  montant ; retombe sur « Ouvrir » si le numéro manque.
+- **Paramètres** désormais complet : Équipe, Boutique, Règles, Numéros bloqués, Mots interdits, E-mail du rapport.
+  - *Mots interdits* et *E-mail du rapport* : puces / liste, enregistrées à l'ajout et au retrait ; on garde au moins une adresse.
+  - *Équipe* (droit `staff.manage`, Administrateur) : **inviter** par e-mail + rôle (le compte est créé avec un mot de passe aléatoire
+    inconnu, le membre reçoit un lien valable 24 h pour choisir le sien, renvoyable), **changer le rôle**, **désactiver / réactiver**
+    (un compte n'est jamais supprimé : il est banni, ses sessions et appareils de notification sont fermés). On ne modifie pas son
+    propre compte et il reste toujours un Administrateur actif. Chaque action est auditée.
+  - *Mot de passe oublié* : fonctionne dès que le SMTP est configuré (même lien, 24 h) ; sinon l'écran renvoie vers l'Administrateur.
+  - *Numéros bloqués* (Administrateur) : bloquer un numéro avec motif, liste des numéros **signalés** (≥ N réservations expirées, N dans
+    Règles) à bloquer d'un clic, débloquer avec motif. Motifs et auteurs au journal d'audit.
+- **Mentions légales** (`/mentions-legales`) et CGV : textes proposés, raisonnables, à faire relire. L'identité de l'éditeur n'est pas
+  inventée : voir `src/lib/legal.ts`.
+
 ## Points ouverts (ne pas trancher seul : demander)
 
 - [x] ~~Zone de livraison dans le formulaire client~~ : **supprimée** (Wesley, 22 nov.), voir §1.
@@ -402,14 +534,33 @@ Aucun joker sur `netlify.app`. Ces aperçus utilisent la même base que la produ
 - [x] ~~**Précommande : arrivage partiel**~~ : les commandes **payées depuis le plus longtemps** sont servies en premier,
       les autres restent « Commandée chez le fournisseur », client contacté sur WhatsApp (Wesley, 2 déc.).
 - [x] ~~**Précommande : « Nouveau modèle »**~~ : la catégorie est **obligatoire** (Wesley, 2 déc.).
-- [ ] **Guide d'installation iPhone** (`docs/design/client/Installer.dc.html`) : le site client ne
-      s'installe pas (§11). Le guide sert-il au personnel pour installer le back-office, ou est-il retiré ?
+- [ ] **Maquette client `Installer.dc.html`** : inutilisée (le back-office a son propre guide). La retirer ?
 - [ ] **Pointure maximale** : 50 retenu ; 51 a été mentionné en réunion.
 - [ ] **Plage de pointures par défaut** dans Paramètres (ex. 38–46 pré-cochées à la création d'un
       produit) : proposée, pas décidée.
-- [ ] **Déblocage d'un numéro bloqué** : qui peut le faire, et comment.
-- [ ] Hébergement de production avant la semaine 6 : Netlify Free, Netlify Personal ou Vercel Pro.
+- [x] ~~**Déblocage d'un numéro bloqué**~~ : l'Administrateur, avec un motif obligatoire (Paramètres est réservé à l'Administrateur ; voir « E-mails, équipe… »). À rouvrir si la Comptabilité ou le flow doivent aussi pouvoir le faire.
+- [x] ~~Hébergement~~ : **Netlify pour la phase de test de 3 mois** (Wesley, 22 déc.). À rouvrir pour la production définitive (plan Netlify, coûts de crédits).
 - [ ] Date de prise en compte des remboursements (CdC §10) : appliquée comme décrit au §9, à confirmer
       formellement.
-- [ ] **CGV : valider la proposition** de la page `/cgv` (annulation, échange, remboursement, données) et fournir les mentions légales.
+- [ ] **CGV et mentions légales** : proposition rédigée (`/cgv`, `/mentions-legales`) à la demande de Wesley, en attendant le texte du client ; à faire relire. L'identité légale de l'éditeur (raison sociale, adresse, RCCM, IFU, responsable) reste « [à compléter] » : à fournir, à saisir dans `src/lib/legal.ts`.
 - [ ] Identifiants et accès pour les tests en production (comptes, Cloudflare) : demandés par Andy.
+- [ ] **Date d’arrivage d’une précommande** : faut-il un champ « arrivage prévu le … » sur la campagne, affiché au client ?
+- [x] ~~**Rapport hebdomadaire par e-mail**~~ : fait, par **SMTP** (Wesley, 22 déc.). Reste à fournir le compte SMTP (`SMTP_*`).
+- [x] ~~**Semaine des rapports**~~ : **lundi → dimanche**, rapport envoyé le dimanche vers 20 h (Wesley, 22 déc.).
+- [x] ~~**« Relancer » une remise au livreur en retard**~~ : ouvre la discussion WhatsApp du client avec un message prérempli pour le
+      rassurer (Wesley, 22 déc.). Formulation proposée par Claude : à relire.
+- [x] ~~**Paires vendues par jour**~~ : les paires des commandes annulées sont retirées (Wesley, 22 déc.).
+- [x] ~~**Export Excel**~~ : le CSV suffit, pas de bibliothèque (Wesley, 22 déc.).
+- [x] ~~**Alerte push « nouvel avis »**~~ : pas nécessaire (Wesley, 22 déc.).
+- [x] ~~**Mots interdits**~~ : modifiables dans Paramètres › Mots interdits (Wesley, 22 déc.).
+- [x] ~~**Logo vert HD**~~ : on garde le logo actuel pour les icônes de l'app installée (Wesley, 22 déc.).
+- [ ] **Validation de l'installation** sur l'adresse HTTPS déployée et sur de vrais iPhone / Android : Wesley la fera après déploiement.
+- [x] ~~**Objectif « 100 commandes en 3 mois »**~~ : **la carte n'a pas sa place sur le tableau de bord** (Wesley, 22 déc.). Les chiffres
+      de la boutique (commandes finalisées, en cours, interrompues, annulées, CA, bénéfice, paires) se lisent dans les statistiques, sur
+      n'importe quelle période (Aujourd'hui, 7 jours, 30 jours ou dates choisies, par exemple 3 mois). Rien de plus à faire.
+- [x] ~~**Blocage automatique d'un numéro**~~ : on suit le cahier des charges : numéro **signalé**, blocage **manuel** par l'Administrateur
+      (Wesley, 22 déc.).
+- [ ] **Rapport du dimanche à 20 h** : les ventes de 20 h à 23 h le dimanche ne sont pas dans l'e-mail (elles sont dans l'onglet Rapports et
+      dans le rapport de la semaine suivante pour les corrections). Garder 20 h, ou envoyer plus tard (ex. 23 h 30) ?
+- [ ] **Nom d'un membre invité** : tiré de son e-mail (« ruth.akpo@… » → « Ruth Akpo »), faute de champ dans la maquette. Prévoir un
+      champ « Nom » à l'invitation ?

@@ -266,6 +266,8 @@ export type PublicCampaign = {
   phase: CampaignPhase;
   startsAt: string;
   endsAt: string;
+  /** Exception : un code promo peut s'appliquer sur cette campagne. */
+  allowPromo: boolean;
   models: {
     productId: string;
     name: string;
@@ -314,6 +316,31 @@ export async function getPublicCampaign(client: Client, slug: string, now: Date)
     phase: campaignPhase({ status: c.status, startsAt: c.startsAt, endsAt: c.endsAt }, now),
     startsAt: c.startsAt.toISOString(),
     endsAt: c.endsAt.toISOString(),
+    allowPromo: c.allowPromo,
     models: [...models.values()],
   };
+}
+
+/** Toutes les campagnes publiées (jamais les brouillons), la fin la plus proche d'abord : accueil et liste client. */
+export async function listPublicCampaigns(client: Client, now: Date): Promise<PublicCampaign[]> {
+  const rows = await (client as Db)
+    .select({ slug: preorderCampaigns.slug })
+    .from(preorderCampaigns)
+    .where(sql`${preorderCampaigns.status} <> 'draft'`)
+    .orderBy(preorderCampaigns.endsAt);
+  const out: PublicCampaign[] = [];
+  for (const r of rows) {
+    const campaign = await getPublicCampaign(client, r.slug, now);
+    if (campaign) out.push(campaign);
+  }
+  return out;
+}
+
+/** Modèles réservables en précommande en ce moment : étiquette « Précommande » des cartes du catalogue. */
+export async function getPreorderProductIds(client: Client): Promise<Set<string>> {
+  const r = await (client as Db).execute<{ product_id: string }>(sql`
+    SELECT DISTINCT cp.product_id
+    FROM preorder_campaign_products cp JOIN preorder_campaigns c ON c.id = cp.campaign_id
+    WHERE c.status = 'active' AND c.starts_at <= clock_timestamp() AND c.ends_at > clock_timestamp()`);
+  return new Set(r.rows.map((x) => x.product_id));
 }

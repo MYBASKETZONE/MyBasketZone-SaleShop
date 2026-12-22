@@ -57,6 +57,21 @@ export function quotaRemaining(q: { quota: number; reserved: number; paid: numbe
   return Math.max(0, q.quota - q.reserved - q.paid);
 }
 
+/** « 12 j 20 h », « 20 h », « 35 min » : temps restant d'un compte à rebours de campagne, jamais négatif. */
+export function countdownLabel(target: Date, now: Date): string {
+  const minutes = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 60_000));
+  const hours = Math.floor(minutes / 60);
+  if (hours === 0) return `${minutes} min`;
+  const days = Math.floor(hours / 24);
+  return days > 0 ? `${days} j ${hours % 24} h` : `${hours} h`;
+}
+
+/** Part du quota déjà prise (réservée ou payée), de 0 à 100 : remplissage des barres de la page de campagne. */
+export function takenPercent(quota: number, remaining: number): number {
+  if (quota <= 0) return 100;
+  return Math.min(100, Math.max(0, Math.round(((quota - remaining) / quota) * 100)));
+}
+
 /** Préfixe de l'identifiant provisoire d'un nouveau modèle (créé avec la campagne) : `new:<clé>`. */
 export const NEW_MODEL_PREFIX = "new:";
 

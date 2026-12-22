@@ -4,7 +4,9 @@ import { displayStatus, timeline } from "@/lib/rules/order-status";
 import { maskPhone } from "@/lib/rules/phone";
 import { formatDateTime, formatDay } from "@/lib/rules/time";
 import { contactMessage, whatsappLink } from "@/lib/rules/whatsapp";
+import type { OwnReview } from "@/db/queries/reviews";
 import type { TrackedOrder } from "@/db/queries/tracking";
+import { canEditReview } from "@/lib/rules/review";
 
 import { PairRow, PairsCard, Ticket } from "../../_components/cart-lines";
 import { Countdown } from "../../_components/countdown";
@@ -15,9 +17,10 @@ import { TornEdge } from "../../_components/torn";
 
 import { reorderAction } from "../actions";
 import { confirmReceiptAction } from "../receipt";
+import { ReviewSection } from "./review-section";
 
 /** Page de suivi, sans accès aux données : reçoit la commande, le numéro WhatsApp de la boutique et l'heure. */
-export function TrackingView({ order, token, shopWhatsappE164, now }: { order: TrackedOrder; token: string; shopWhatsappE164: string | null; now: Date }) {
+export function TrackingView({ order, token, shopWhatsappE164, now, review = null }: { order: TrackedOrder; token: string; shopWhatsappE164: string | null; now: Date; review?: OwnReview | null }) {
   const status = displayStatus(order.status, order.expiresAt, now);
   const wa = whatsappLink(shopWhatsappE164, contactMessage(order.reference));
   const hours = Math.round((order.expiresAt.getTime() - order.reservedAt.getTime()) / 3_600_000);
@@ -73,6 +76,15 @@ export function TrackingView({ order, token, shopWhatsappE164, now }: { order: T
             {order.refundFcfa != null && order.refundFcfa > 0 && <> Remboursement : <b>{formatFcfa(order.refundFcfa)}</b>.</>}
           </p>
         </section>
+      )}
+
+      {status === "delivered" && (
+        <ReviewSection
+          token={token}
+          items={order.items.filter((i) => i.state === "sold").map((i) => ({ id: i.id, name: i.productName, imageUrl: i.imageUrl, sizeX10: i.sizeX10 }))}
+          existing={review}
+          editable={review ? canEditReview({ status: review.status, editableUntil: new Date(review.editableUntil) }, now) : true}
+        />
       )}
 
       {steps.length > 0 && (

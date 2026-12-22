@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 
+import { getDb } from "@/db/client";
 import { getCatalog, getReservedBySize } from "@/db/queries/catalog";
+import { getPreorderProductIds } from "@/db/queries/preorders";
 import {
   cardBadge,
   type CatalogQuery,
@@ -59,7 +61,7 @@ function Skeleton() {
 
 async function Results({ searchParams }: { searchParams: SearchParams }) {
   const query = parseCatalogQuery(await searchParams);
-  const [catalog, reserved] = await Promise.all([getCatalog(), getReservedBySize()]);
+  const [catalog, reserved, preorders] = await Promise.all([getCatalog(), getReservedBySize(), getPreorderProductIds(getDb())]);
   const now = new Date();
   const items = filterCatalog(catalog.products, query, reserved);
   const categories = facet(catalog.products, (p) => p.category);
@@ -84,7 +86,7 @@ async function Results({ searchParams }: { searchParams: SearchParams }) {
       ) : (
         <div className="grid-cards">
           {items.map((p, i) => (
-            <ProductCard key={p.id} product={p} badge={cardBadge(p, reserved, catalog.lowStockThreshold, now)} index={i} animate={clean && i < 8} priority={i < 2} />
+            <ProductCard key={p.id} product={p} badge={cardBadge(p, reserved, catalog.lowStockThreshold, now, preorders.has(p.id))} index={i} animate={clean && i < 8} priority={i < 2} />
           ))}
         </div>
       )}

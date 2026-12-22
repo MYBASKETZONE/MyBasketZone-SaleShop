@@ -20,3 +20,43 @@
   .set .snav{position:static;flex-direction:row;overflow-x:auto}
   .set .snav button{flex:none}
 }
+.set .chips-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.set .chip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 6px 0 12px;border-radius:999px;background:var(--sunken);border:1px solid var(--line-2);font-size:13px;font-weight:500}
+.set .chip button{width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.set .chip button:hover:not(:disabled){background:var(--line)}
+.set .chip-input{height:32px;width:220px;border-radius:999px}
+.set .mail-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:560px}
+.set .mail-row{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px}
+.set .mail-add{display:flex;gap:8px;max-width:560px}
+.set .mail-add .input{flex:1;min-width:0}
+.set .set-warn{margin:0;padding:12px 14px;border-radius:12px;background:var(--signal-tint);border:1px solid var(--signal);font-size:13px;line-height:1.45}
+.set .set-warn code{font-size:12px}
+@media (max-width:899px){.set .chip button{width:44px;height:44px;margin:-8px -6px -8px 0}.set .chip-input{height:44px;width:100%}.set .chips-list li:last-child{flex:1 1 100%}}
+.set .team-invite{display:grid;grid-template-columns:1fr 200px auto;gap:8px;padding:14px;border-radius:14px;background:var(--sunken)}
+.set .team-list{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.set .team-row{display:grid;grid-template-columns:minmax(0,1.6fr) 190px 100px minmax(0,1fr) 150px;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.set .team-row:last-child{border-bottom:0}
+.set .team-row.off .team-who{opacity:.55}
+.set .team-who{display:flex;align-items:center;gap:10px;min-width:0}
+.set .team-ini{width:32px;height:32px;border-radius:50%;background:var(--sunken);border:1px solid var(--line-2);display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;flex:none}
+.set .team-role{height:36px}
+.set .team-act{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.set .team-off{color:var(--danger)}
+.set .blk-add{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:14px;border-radius:14px;background:var(--sunken)}
+.set .blk-group{display:flex;flex-direction:column;gap:10px}
+.set .blk-row{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:14px}
+.set .blk-line{display:flex;align-items:center;gap:14px}
+.set .blk-ico{width:36px;height:36px;border-radius:10px;background:var(--danger-tint);color:var(--danger);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.set .blk-pop{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+.set .blk-pop .input{height:40px}
+@media (max-width:899px){
+  .set .team-invite,.set .blk-add{grid-template-columns:1fr}
+  .set .team-row{grid-template-columns:1fr auto;gap:8px 12px}
+  .set .team-who{grid-column:1 / -1}
+  .set .team-role{grid-column:1}
+  .set .team-status{grid-column:2;justify-self:end}
+  .set .team-last{grid-column:1}
+  .set .team-act{grid-column:2;justify-self:end}
+  .set .blk-pop{grid-template-columns:1fr 1fr}
+  .set .blk-pop .input{grid-column:1 / -1}
+}

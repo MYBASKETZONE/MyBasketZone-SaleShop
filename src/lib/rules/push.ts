@@ -1,4 +1,6 @@
 import { formatFcfa } from "./money";
+import { formatSize } from "./sizes";
+import type { StockDrop } from "./stock-alerts";
 
 export type PushPayload = {
   title: string;
@@ -22,9 +24,24 @@ export function newOrderPayload(o: { reference: string; pairs: number; totalFcfa
   };
 }
 
+/** Stock bas : une seule notification par opération, même si plusieurs pointures sont touchées. */
+export function stockPayload(alerts: readonly StockDrop[]): PushPayload {
+  const lines = alerts.slice(0, 3).map((a) => `${a.productName} · EU ${formatSize(a.sizeX10)} : ${a.after <= 0 ? "épuisée" : `plus que ${a.after}`}`);
+  const rest = alerts.length - lines.length;
+  if (rest > 0) lines.push(`et ${rest} ${rest > 1 ? "autres pointures" : "autre pointure"}`);
+  return {
+    title: alerts.every((a) => a.after <= 0) ? "Rupture de stock" : "Stock bas",
+    body: lines.join("\n"),
+    tag: `stock-${alerts.map((a) => a.sizeId).sort().join("-")}`.slice(0, 120),
+    url: "/admin/stock",
+  };
+}
+
+export type AlertKind = "orders" | "stock";
+
 export const TEST_PAYLOAD: PushPayload = {
   title: "Notifications activées",
-  body: "Vous recevrez une alerte à chaque nouvelle commande.",
+  body: "Les alertes arriveront sur cet appareil.",
   tag: "test",
   url: "/admin/orders",
 };

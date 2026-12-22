@@ -1,21 +1,64 @@
-.prm{display:flex;flex-direction:column;gap:16px}
-.prm .head-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.prm .seg{align-self:flex-start;flex-wrap:wrap}
-.prm .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-.prm table{width:100%;min-width:860px;border-collapse:collapse;font-size:14px}
-.prm th,.prm td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-.prm tr:last-child td{border-bottom:0}
-.prm th{font-size:12px;font-weight:600;color:var(--ink-3)}
-.prm .r{text-align:right}
-.prm .code{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.06em;color:var(--ink)}
-.prm .bar{display:block;height:6px;width:96px;border-radius:999px;background:var(--sunken);overflow:hidden;margin-top:4px}
-.prm .bar>span{display:block;height:100%;background:var(--ink)}
-.prm .panel{padding:22px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--line-2);border-radius:16px;background:var(--surface);max-width:760px}
+/* Écran « Codes promo » (maquettes desktop et mobile CodesPromo). Styles limités à .prm. */
+.prm{display:flex;flex-direction:column;gap:16px;min-width:0}
+.prm .page-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.prm .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prm .kpis .card{padding:16px;display:flex;flex-direction:column}
+.prm .kpis .ov{font-size:10px}
+.prm .kpis .disp{font-size:28px;line-height:34px}
+.prm .kpis .faint{font-size:12px}
+.prm .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.prm .tabs button{height:40px;padding:0 14px;border:0;background:transparent;color:var(--ink-2);font-weight:500;font-size:14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:8px;font-family:inherit}
+.prm .tabs .on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.prm .tabs .n{font-size:12px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--sunken);display:inline-flex;align-items:center;justify-content:center}
+.prm .chips{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px 2px;scrollbar-width:none}
+.prm .chips .pill{flex:none;height:44px}
+.prm .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.prm .tbl{min-width:900px}
+.prm .tbl tr:last-child td{border-bottom:0}
+.prm .tbl .r{text-align:right}
+.prm .code{font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:13px;letter-spacing:.04em;padding:4px 8px;border-radius:8px;background:var(--sunken);border:1px solid var(--line);color:var(--ink)}
+.prm .code-m{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:15px;letter-spacing:.05em}
+.prm .fill{height:8px;width:96px;border-radius:999px;background:var(--sunken);overflow:hidden;display:flex}
+.prm .fill>span{display:block;height:100%}
+.prm .cards{display:flex;flex-direction:column;gap:12px}
+.prm .mcardb{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);text-decoration:none}
+.prm .mcardb:active{transform:scale(.99)}
+.prm .mcardb .line{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prm .mcardb .fill{flex:1;width:auto}
+
+/* Panneau latéral (plein écran sur mobile) */
+.prm .panel{position:fixed;top:0;right:0;bottom:0;width:480px;max-width:100%;z-index:50;background:var(--surface);border-left:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;outline:0;animation:prmIn 220ms cubic-bezier(.2,.8,.2,1) both}
+@keyframes prmIn{from{transform:translateX(100%)}to{transform:none}}
+.prm .panel-form{display:flex;flex-direction:column;flex:1;min-height:0}
+.prm .panel-head{display:flex;gap:12px;align-items:flex-start;padding:20px 24px;border-bottom:1px solid var(--line)}
+.prm .panel-body{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:18px}
+.prm .panel-body>*{flex:none}
+.prm .panel-foot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:16px 24px;border-top:1px solid var(--line)}
 .prm .field{display:flex;flex-direction:column;gap:6px}
 .prm .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.prm .check{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;min-height:44px}
+.prm .two-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prm .two-up .card{padding:14px}
+.prm .two-up .faint{font-size:12px}
+.prm .two-up .card>div{font-weight:600;font-size:20px}
+.prm .seg{align-self:flex-start;flex-wrap:wrap}
+.prm .check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;min-height:44px;font-size:14px}
 .prm .check input{width:18px;height:18px;margin-top:2px;accent-color:var(--ink);flex:none}
 .prm .products{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:12px;padding:8px}
-.prm .uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.prm .uses li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
-@media (max-width:899px){.prm .two{grid-template-columns:1fr}.prm .seg button{height:44px}}
+.prm .example{padding:14px 16px;background:var(--surface-2);display:flex;flex-direction:column;gap:6px;font-size:14px}
+.prm .example .ov{font-size:10px}
+.prm .uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.prm .uses a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+.prm .uses a:hover{border-color:var(--ink-3)}
+
+@media (min-width:900px){.prm .only-m{display:none !important}}
+@media (max-width:899px){
+  .prm .two{grid-template-columns:1fr}
+  .prm .seg button{height:44px}
+  .prm .panel{width:100%;border-left:0;box-shadow:none}
+  .prm .panel-head{padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 12px}
+  .prm .panel-body{padding:16px}
+  .prm .panel-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+  .prm .panel-foot .btn-primary{flex:1;height:48px;justify-content:center}
+  .prm .panel-foot .btn,.prm .panel-head .btn-icon{min-height:44px;min-width:44px}
+}
+@media (prefers-reduced-motion:reduce){.prm .panel{animation:none}}

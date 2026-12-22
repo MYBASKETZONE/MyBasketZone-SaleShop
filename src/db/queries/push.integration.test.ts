@@ -4,7 +4,7 @@ import { sql } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
 
 import { type TxClient, withTransaction } from "@/db/client";
-import { isDeviceSubscribed, listOrderRecipients, listUserSubscriptions, removeSubscription, saveSubscription } from "@/db/queries/push";
+import { getDeviceAlerts, setDeviceAlert, listAlertRecipients, listUserSubscriptions, removeSubscription, saveSubscription } from "@/db/queries/push";
 
 class Rollback extends Error {}
 async function inRollback(fn: (tx: TxClient) => Promise<void>): Promise<void> {
@@ -32,8 +32,8 @@ describe("abonnements push", () => {
       const b = await makeUser(tx, "flow");
       const s = sub("a");
       await saveSubscription(tx, a, s, "Test UA");
-      expect(await isDeviceSubscribed(tx, a, s.endpoint)).toBe(true);
-      expect(await isDeviceSubscribed(tx, b, s.endpoint)).toBe(false);
+      expect(await getDeviceAlerts(tx, a, s.endpoint)).toEqual({ orders: true, stock: true });
+      expect(await getDeviceAlerts(tx, b, s.endpoint)).toBeNull();
       await removeSubscription(tx, b, s.endpoint); // pas son appareil : sans effet
       expect(await listUserSubscriptions(tx, a)).toHaveLength(1);
       await removeSubscription(tx, a, s.endpoint);
@@ -53,6 +53,25 @@ describe("abonnements push", () => {
     });
   });
 
+  it("chaque appareil choisit ses alertes ; le réglage reste, sauf si un autre compte prend l'appareil", async () => {
+    await inRollback(async (tx) => {
+      const a = await makeUser(tx, "flow");
+      const b = await makeUser(tx, "admin");
+      const s = sub("prefs");
+      await saveSubscription(tx, a, s, null);
+      await setDeviceAlert(tx, b, s.endpoint, "stock", false); // pas son appareil : sans effet
+      await setDeviceAlert(tx, a, s.endpoint, "orders", false);
+      expect(await getDeviceAlerts(tx, a, s.endpoint)).toEqual({ orders: false, stock: true });
+      const has = async (kind: "orders" | "stock") => (await listAlertRecipients(tx, kind)).some((r) => r.endpoint === s.endpoint);
+      expect(await has("orders")).toBe(false);
+      expect(await has("stock")).toBe(true);
+      await saveSubscription(tx, a, s, null);
+      expect(await getDeviceAlerts(tx, a, s.endpoint)).toEqual({ orders: false, stock: true });
+      await saveSubscription(tx, b, s, null);
+      expect(await getDeviceAlerts(tx, b, s.endpoint)).toEqual({ orders: true, stock: true });
+    });
+  });
+
   it("les destinataires d'une commande sont l'Administrateur et le Chargé du flow, jamais la Comptabilité ni un compte désactivé", async () => {
     await inRollback(async (tx) => {
       const admin = await makeUser(tx, "admin");
@@ -64,7 +83,8 @@ describe("abonnements push", () => {
       await saveSubscription(tx, flow, subs.flow, null);
       await saveSubscription(tx, accounting, subs.accounting, null);
       await saveSubscription(tx, banned, subs.banned, null);
-      const endpoints = new Set((await listOrderRecipients(tx)).map((r) => r.endpoint));
+      expect(new Set((await listAlertRecipients(tx, "stock")).map((r) => r.endpoint)).has(subs.flow.endpoint)).toBe(true);
+      const endpoints = new Set((await listAlertRecipients(tx, "orders")).map((r) => r.endpoint));
       expect(endpoints.has(subs.admin.endpoint)).toBe(true);
       expect(endpoints.has(subs.flow.endpoint)).toBe(true);
       expect(endpoints.has(subs.accounting.endpoint)).toBe(false);

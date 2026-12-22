@@ -32,7 +32,7 @@
 .only-m{display:none}
 .m-top{padding:calc(env(safe-area-inset-top,0px) + 14px) 20px 12px;flex-direction:column;gap:12px;background:var(--bg);flex:none}
 .mhead{display:flex;align-items:center;gap:8px}
-.mback{width:44px;height:44px;margin-left:-10px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink);text-decoration:none;background:transparent;border:0;cursor:pointer}
+.mback{flex:none;width:44px;height:44px;margin-left:-10px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;color:var(--ink);text-decoration:none;background:transparent;border:0;cursor:pointer}
 .mback:hover{background:var(--sunken)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);grid-template-columns:repeat(4,minmax(0,1fr));z-index:10}
 .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:52px;color:var(--ink-2);text-decoration:none;font-size:11px;font-weight:500;background:transparent;border:0;cursor:pointer;position:relative;padding:0}
@@ -64,3 +64,10 @@
 .logo-dark{display:none!important}
 .t-ink .logo-light{display:none!important}
 .t-ink .logo-dark{display:block!important}
+
+/* Zones tactiles : sur mobile, les boutons compacts (pastilles de filtre, boutons « sm », segments) gardent leur taille de
+   maquette mais reçoivent une zone de toucher d'au moins 44 px grâce à un pseudo-élément transparent. */
+@media (max-width:899px){
+  .pill,.btn-sm,.seg button{position:relative}
+  .pill::after,.btn-sm::after,.seg button::after{content:"";position:absolute;left:0;right:0;top:50%;height:44px;transform:translateY(-50%)}
+}

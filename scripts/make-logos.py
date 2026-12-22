@@ -62,6 +62,10 @@ square(black_full, 512, (0, 0, 0, 0), margin=0.0).save(APP / "icon.png", optimiz
 square(black_full, 180, (255, 255, 255, 255)).save(APP / "apple-icon.png", optimize=True)
 square(dark, 180, INK).save(APP / "admin/apple-icon.png", optimize=True)
 square(dark, 192, INK).save(OUT / "icon-192.png", optimize=True)
+# Application installée (public/equipe.webmanifest) : 192 ci-dessus, 512, et une version « maskable » dont le logo
+# tient dans le cercle central qu'Android ne découpe jamais.
+square(dark, 512, INK).save(OUT / "app-512.png", optimize=True)
+square(dark, 512, INK, margin=0.18).save(OUT / "app-maskable-512.png", optimize=True)
 
 for f in sorted(OUT.iterdir()):
     print(f.name, Image.open(f).size)

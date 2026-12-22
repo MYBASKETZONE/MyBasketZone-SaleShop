@@ -19,6 +19,7 @@ import type { StaffRole } from "@/db/schema/enums";
 
 import { BrandLogo } from "./brand-logo";
 import { Icon } from "./icons";
+import "./install-prompt";
 import { ShellContext } from "./shell-context";
 
 export type Theme = "paper" | "ink";
@@ -47,6 +48,7 @@ export function ShellFrame({ role, userName, initials, initialTheme, initialColl
   const router = useRouter();
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [collapsed, setCollapsed] = useState(initialCollapsed);
+
 
   const nav = desktopNav(role);
   const tabs = mobileTabs(role);

@@ -6,6 +6,8 @@ import {
   campaignPhase,
   campaignUnitCost,
   canReserve,
+  countdownLabel,
+  takenPercent,
   type CampaignDraft,
   PREORDER_GRACE_HOURS,
   quotaRemaining,
@@ -140,5 +142,25 @@ describe("arrivalGap", () => {
     expect(arrivalGap(3, 3)).toMatchObject({ kind: "ok", label: "OK" });
     expect(arrivalGap(3, 5)).toMatchObject({ kind: "surplus", gap: 2, label: "+2 surplus" });
     expect(arrivalGap(3, 1)).toMatchObject({ kind: "missing", gap: -2, label: "-2 manquante(s)" });
+  });
+});
+
+describe("countdownLabel", () => {
+  const now = new Date("2026-11-18T02:00:00Z");
+  const at = (minutes: number) => new Date(now.getTime() + minutes * 60_000);
+  it("jours et heures, puis heures, puis minutes", () => {
+    expect(countdownLabel(at(12 * 1440 + 20 * 60 + 59), now)).toBe("12 j 20 h");
+    expect(countdownLabel(at(20 * 60), now)).toBe("20 h");
+    expect(countdownLabel(at(35), now)).toBe("35 min");
+    expect(countdownLabel(at(-5), now)).toBe("0 min");
+  });
+});
+
+describe("takenPercent", () => {
+  it("part du quota déjà prise, bornée", () => {
+    expect(takenPercent(48, 14)).toBe(71);
+    expect(takenPercent(6, 6)).toBe(0);
+    expect(takenPercent(4, 0)).toBe(100);
+    expect(takenPercent(0, 0)).toBe(100);
   });
 });

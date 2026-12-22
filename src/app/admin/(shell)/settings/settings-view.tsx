@@ -8,18 +8,27 @@ import { formatNational } from "@/lib/rules/phone";
 import { DEFAULT_RULES, PAYMENT_TEXT_MAX, RULE_FIELDS, type RuleValues, validateShopForm } from "@/lib/rules/shop-settings";
 
 import { saveRulesAction, saveShopAction } from "./actions";
+import { BlockedSection, type BlockedRow, type SuspectRow } from "./blocked-section";
+import { ReportMailSection, WordsSection } from "./list-sections";
+import { TeamSection, type TeamRow } from "./team-section";
 import "./settings.css";
 
-type Section = "shop" | "rules";
+type Section = "team" | "shop" | "rules" | "blocked" | "words" | "mail";
 const SECTIONS: { id: Section; label: string }[] = [
+  { id: "team", label: "Équipe" },
   { id: "shop", label: "Boutique" },
-  { id: "rules", label: "Règles de réservation" },
+  { id: "rules", label: "Règles" },
+  { id: "blocked", label: "Numéros bloqués" },
+  { id: "words", label: "Mots interdits" },
+  { id: "mail", label: "E-mail du rapport" },
 ];
 
 type Feedback = { kind: "ok" | "error"; text: string } | null;
 
-export function SettingsView({ initial }: { initial: SettingsForm }) {
-  const [section, setSection] = useState<Section>("shop");
+export type SettingsExtras = { team: TeamRow[]; selfId: string; blocked: BlockedRow[]; suspects: SuspectRow[] };
+
+export function SettingsView({ initial, mailReady, extras }: { initial: SettingsForm; mailReady: boolean; extras: SettingsExtras }) {
+  const [section, setSection] = useState<Section>("team");
   return (
     <div className="set">
       <p className="ov" style={{ margin: 0 }}>Administrateur</p>
@@ -32,7 +41,12 @@ export function SettingsView({ initial }: { initial: SettingsForm }) {
           ))}
         </nav>
         <div style={{ display: "flex", flexDirection: "column", gap: 16, minWidth: 0 }}>
-          {section === "shop" ? <ShopSection initial={initial} /> : <RulesSection initial={initial} />}
+          {section === "team" && <TeamSection members={extras.team} selfId={extras.selfId} mailReady={mailReady} />}
+          {section === "shop" && <ShopSection initial={initial} />}
+          {section === "rules" && <RulesSection initial={initial} />}
+          {section === "blocked" && <BlockedSection blocked={extras.blocked} suspects={extras.suspects} suspectAfter={initial.suspectAfterExpirations} />}
+          {section === "words" && <WordsSection initial={initial.forbiddenWords} />}
+          {section === "mail" && <ReportMailSection initial={initial.reportEmails} mailReady={mailReady} />}
         </div>
       </div>
     </div>

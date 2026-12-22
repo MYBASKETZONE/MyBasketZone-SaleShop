@@ -19,6 +19,7 @@ export const capabilities = [
   "promo.manage",
   "reviews.moderate",
   "sales.offplatform.create",
+  "sales.offplatform.void",
   "ledger.correction.create",
   "reports.view",
   "staff.manage",
@@ -40,6 +41,7 @@ const matrix: Record<StaffRole, ReadonlySet<Capability>> = {
   accounting: new Set<Capability>([
     "reports.view",
     "sales.offplatform.create",
+    "sales.offplatform.void",
     "ledger.correction.create",
   ]),
 };

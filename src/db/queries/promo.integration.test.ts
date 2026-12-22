@@ -8,7 +8,7 @@ import { addToCartInTx, applyCartPromoInTx, chooseCartPromoItem, getCartLines, g
 import { cancelAfterPaymentInTx, exchangeItemInTx, releaseItemInTx, validatePaymentInTx } from "@/db/queries/order-actions";
 import { getOrderDetail } from "@/db/queries/orders-admin";
 import { createCampaign, getCampaignQuotas, setCampaignStatus } from "@/db/queries/preorders";
-import { createPromoCode, findPromoById, listPromoCodes, listPromoUses, stopPromoCode } from "@/db/queries/promo";
+import { getPromoMonthStats, createPromoCode, findPromoById, listPromoCodes, listPromoUses, stopPromoCode } from "@/db/queries/promo";
 import { reserveOrderInTx } from "@/db/queries/reservations";
 import { brands, categories, ledgerEntries, orderItems, orders, productSizes, products, promoRedemptions } from "@/db/schema";
 import type { PromoValues } from "@/lib/rules/promo";
@@ -134,6 +134,36 @@ describe("commande avec code promo", () => {
     });
   });
 
+  it("annulation après paiement : utilisation toujours consommée, remise retirée des totaux", async () => {
+    await inRollback(async (tx, actorId) => {
+      const p = await seedProduct(tx, 60_000);
+      const c = await makeCode(tx, actorId, { type: "fixed", value: 5_000 });
+      const n = phone();
+      const before = await getPromoMonthStats(tx, new Date());
+      const r = await ok(reserve(tx, { phoneE164: n, productSizeIds: [p.sizeId], promo: { code: c.code, targetSourceId: null } }));
+      expect(await getPromoMonthStats(tx, new Date())).toEqual({ uses: before.uses + 1, reserved: before.reserved + 1, grantedFcfa: before.grantedFcfa });
+      await validatePaymentInTx(tx, { orderId: r.orderId, actorId });
+      expect(await getPromoMonthStats(tx, new Date())).toEqual({ uses: before.uses + 1, reserved: before.reserved, grantedFcfa: before.grantedFcfa + 5_000 });
+      expect(await cancelAfterPaymentInTx(tx, { orderId: r.orderId, actorId, reason: "customer", note: "", refundFcfa: 55_000, recoveredItemIds: [] })).toEqual({ ok: true });
+      expect(await getPromoMonthStats(tx, new Date())).toEqual({ uses: before.uses + 1, reserved: before.reserved, grantedFcfa: before.grantedFcfa });
+      expect((await listPromoCodes(tx, new Date())).find((x) => x.id === c.id)).toMatchObject({ uses: 1, grantedFcfa: 0 });
+      expect((await listPromoUses(tx, c.id))[0]).toMatchObject({ state: "consumed", cancelled: true });
+      expect(await reserve(tx, { phoneE164: n, productSizeIds: [p.sizeId], promo: { code: c.code, targetSourceId: null } })).toMatchObject({ ok: false });
+    });
+  });
+
+  it("réservation expirée : affichée « rendue » sans attendre l'enregistrement de l'interruption", async () => {
+    await inRollback(async (tx, actorId) => {
+      const p = await seedProduct(tx);
+      const c = await makeCode(tx, actorId);
+      const r = await ok(reserve(tx, { productSizeIds: [p.sizeId], promo: { code: c.code, targetSourceId: null } }));
+      expect((await listPromoUses(tx, c.id))[0]).toMatchObject({ state: "reserved", cancelled: false });
+      await expire(tx, r.orderId);
+      expect((await listPromoUses(tx, c.id))[0]).toMatchObject({ state: "released" });
+      expect((await findPromoById(tx, c.id))?.uses).toBe(0);
+    });
+  });
+
   it("libérer la paire remisée rend l'utilisation et recalcule le total", async () => {
     await inRollback(async (tx, actorId) => {
       const cheap = await seedProduct(tx, 40_000);
@@ -157,7 +187,7 @@ describe("commande avec code promo", () => {
       await validatePaymentInTx(tx, { orderId: r.orderId, actorId });
       const [old] = await tx.select().from(orderItems).where(eq(orderItems.orderId, r.orderId));
       // payé 54 000 ; nouvelle paire 80 000 − 10 % = 72 000 : reste à payer 18 000
-      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: old.id, newProductSizeId: b.sizeId })).toEqual({ ok: true, diffFcfa: 18_000 });
+      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: old.id, newProductSizeId: b.sizeId })).toMatchObject({ ok: true, diffFcfa: 18_000 });
       const [o] = await tx.select().from(orders).where(eq(orders.id, r.orderId));
       expect(o).toMatchObject({ subtotalFcfa: 80_000, discountFcfa: 8_000, totalFcfa: 72_000 });
       const next = (await tx.select().from(orderItems).where(eq(orderItems.orderId, r.orderId))).find((i) => i.state === "sold")!;
@@ -169,7 +199,7 @@ describe("commande avec code promo", () => {
       expect(entries.reduce((n, e) => n + e.revenueDeltaFcfa, 0)).toBe(72_000);
       expect(entries.reduce((n, e) => n + e.profitDeltaFcfa, 0)).toBe(42_000); // 72 000 − revient 30 000
       // second échange : la remise suit encore ; annulation bornée au total réellement payé
-      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: next.id, newProductSizeId: a.sizeId })).toEqual({ ok: true, diffFcfa: -18_000 });
+      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: next.id, newProductSizeId: a.sizeId })).toMatchObject({ ok: true, diffFcfa: -18_000 });
       expect(await cancelAfterPaymentInTx(tx, { orderId: r.orderId, actorId, reason: "customer", note: "", refundFcfa: 54_001, recoveredItemIds: [] })).toMatchObject({ ok: false });
     });
   });
@@ -184,7 +214,7 @@ describe("commande avec code promo", () => {
       await validatePaymentInTx(tx, { orderId: r.orderId, actorId });
       const [old] = await tx.select().from(orderItems).where(eq(orderItems.orderId, r.orderId));
       // payé 54 000 ; nouvelle paire au plein tarif 80 000 : reste à payer 26 000
-      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: old.id, newProductSizeId: b.sizeId })).toEqual({ ok: true, diffFcfa: 26_000 });
+      expect(await exchangeItemInTx(tx, { orderId: r.orderId, actorId, itemId: old.id, newProductSizeId: b.sizeId })).toMatchObject({ ok: true, diffFcfa: 26_000 });
       const [o] = await tx.select().from(orders).where(eq(orders.id, r.orderId));
       expect(o).toMatchObject({ subtotalFcfa: 80_000, discountFcfa: 0, totalFcfa: 80_000 });
       const [use] = await tx.select().from(promoRedemptions).where(eq(promoRedemptions.orderId, r.orderId));

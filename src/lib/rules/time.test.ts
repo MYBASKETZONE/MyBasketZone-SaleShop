@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { elapsedPercent, formatDateTime, formatTime, remaining } from "./time";
+import { elapsedPercent, formatDateTime, formatTime, remaining, formatCampaignDate, formatCampaignShort, formatJournalWhen } from "./time";
 
 describe("fuseau Africa/Porto-Novo (UTC+1)", () => {
   it("affiche l'heure locale", () => {
@@ -32,5 +32,22 @@ describe("elapsedPercent", () => {
     expect(elapsedPercent(reserved, expires, new Date("2026-11-17T00:00:00Z"))).toBe(0);
     expect(elapsedPercent(reserved, expires, new Date("2026-11-18T06:00:00Z"))).toBe(50);
     expect(elapsedPercent(reserved, expires, new Date("2026-11-19T00:00:00Z"))).toBe(100);
+  });
+});
+
+describe("dates de campagne", () => {
+  it("heure du Bénin, minutes seulement si besoin", () => {
+    expect(formatCampaignDate(new Date("2026-11-30T22:00:00Z"))).toBe("Lun. 30 nov. 2026 · 23 h");
+    expect(formatCampaignShort(new Date("2026-11-30T22:00:00Z"))).toBe("lun. 30 nov. à 23 h");
+    expect(formatCampaignDate(new Date("2026-12-09T15:19:00Z"))).toBe("Mer. 9 déc. 2026 · 16 h 19");
+  });
+});
+
+describe("formatJournalWhen", () => {
+  const now = new Date("2026-12-21T15:00:00Z"); // lundi 21 déc., 16:00 au Bénin
+  it("aujourd'hui, cette semaine, plus ancien", () => {
+    expect(formatJournalWhen(new Date("2026-12-21T09:12:00Z"), now)).toBe("Auj. 10:12");
+    expect(formatJournalWhen(new Date("2026-12-18T17:40:00Z"), now)).toBe("Ven. 18:40");
+    expect(formatJournalWhen(new Date("2026-12-02T09:12:00Z"), now)).toBe("2 déc. 10:12");
   });
 });

@@ -5,6 +5,8 @@ import { customers, orderEvents, promoRedemptions, settings } from "@/db/schema"
 import { interruptExpiredOrders } from "@/db/queries/orders-expiry";
 import { insertOrderRow } from "@/db/queries/order-row";
 import { checkPromoInTx } from "@/db/queries/promo";
+import { watchStock } from "@/db/queries/stock-alerts";
+import type { StockDrop } from "@/lib/rules/stock-alerts";
 import { reserveQuotaPairsInTx } from "@/db/queries/reservations-quota";
 import {
   checkReservationLimits,
@@ -40,6 +42,8 @@ export type ReserveOrderResult =
       trackingToken: string;
       expiresAt: Date;
       totalFcfa: number;
+      /** Pointures passées en stock bas avec cette commande (alerte du personnel). */
+      stockAlerts?: StockDrop[];
     }
   | LimitFailure
   | { ok: false; reason: "invalid_phone" | "invalid_name" | "unknown_size" | "mixed_order" | "mixed_campaigns" }
@@ -144,6 +148,7 @@ export async function reserveOrderInTx(
   const distinctIds = [...new Set(input.productSizeIds)].sort();
   const idList = sql.join(distinctIds.map((id) => sql`${id}`), sql`, `);
   await tx.execute(sql`SELECT id FROM product_sizes WHERE id IN (${idList}) ORDER BY id FOR UPDATE`);
+  const stockDrops = await watchStock(tx, distinctIds);
 
   // 5. Disponibilité en direct : stock − vendues − réservations encore valides.
   const found = await tx.execute<SizeRow>(sql`
@@ -237,6 +242,7 @@ export async function reserveOrderInTx(
     trackingToken: created.trackingToken,
     expiresAt: created.expiresAt,
     totalFcfa: subtotal - (discount?.amount ?? 0),
+    stockAlerts: await stockDrops(),
   };
 }
 

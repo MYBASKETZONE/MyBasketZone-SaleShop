@@ -1,0 +1,2 @@
+ALTER TABLE "push_subscriptions" ADD COLUMN "notify_orders" boolean DEFAULT true NOT NULL;--> statement-breakpoint
+ALTER TABLE "push_subscriptions" ADD COLUMN "notify_stock" boolean DEFAULT true NOT NULL;

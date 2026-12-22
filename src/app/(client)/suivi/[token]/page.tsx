@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { getDb } from "@/db/client";
+import { getReviewForOrder } from "@/db/queries/reviews";
 import { getShopInfo } from "@/db/queries/shop";
 import { getTrackedOrder } from "@/db/queries/tracking";
 
@@ -16,7 +18,8 @@ async function Tracking({ params }: { params: Params }) {
   const { token } = await params;
   const [order, shop] = await Promise.all([getTrackedOrder(token), getShopInfo()]);
   if (!order) notFound();
-  return <TrackingView order={order} token={token} shopWhatsappE164={shop.whatsappE164} now={new Date()} />;
+  const review = order.status === "delivered" ? await getReviewForOrder(getDb(), order.id) : null;
+  return <TrackingView order={order} token={token} shopWhatsappE164={shop.whatsappE164} now={new Date()} review={review} />;
 }
 
 export default function TrackingPage({ params }: { params: Params }) {

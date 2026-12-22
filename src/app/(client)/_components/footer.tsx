@@ -34,6 +34,7 @@ export async function Footer() {
           <Link href="/precommandes" className="ft-link">Précommandes</Link>
           <Link href="/suivi" className="ft-link">Suivre ma commande</Link>
           <Link href="/cgv" className="ft-link">Conditions de vente</Link>
+          <Link href="/mentions-legales" className="ft-link">Mentions légales</Link>
         </nav>
         {wa && (
           <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -65,6 +66,7 @@ export async function Footer() {
             <span className="f-lab" style={{ fontSize: 10, color: "var(--text-on-primary-2)", marginBottom: 4 }}>Aide</span>
             <Link href="/suivi" className="dlink" style={{ color: "#FFFFFF", fontWeight: 500, minHeight: 30 }}>Suivre ma commande</Link>
             <Link href="/cgv" className="dlink" style={{ color: "#FFFFFF", fontWeight: 500, minHeight: 30 }}>Conditions de vente</Link>
+            <Link href="/mentions-legales" className="dlink" style={{ color: "#FFFFFF", fontWeight: 500, minHeight: 30 }}>Mentions légales</Link>
             {wa && <a href={wa} className="dlink" style={{ color: "#FFFFFF", fontWeight: 500, minHeight: 30 }}>Contact WhatsApp</a>}
           </div>
         </div>

@@ -15,7 +15,8 @@ export function DesktopNav() {
   return (
     <nav aria-label="Principale" style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
       {LINKS.map((l) => {
-        const current = pathname === l.href || pathname.startsWith(`${l.href}/`);
+        // La page d'une campagne (/precommande/…) fait partie de la rubrique « Précommandes ».
+        const current = pathname === l.href || pathname.startsWith(`${l.href}/`) || (l.href === "/precommandes" && pathname.startsWith("/precommande/"));
         return (
           <Link
             key={l.href}

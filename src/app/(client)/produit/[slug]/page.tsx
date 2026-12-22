@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { getDb } from "@/db/client";
 import { getCatalog, getProductDetail, getReservedBySize } from "@/db/queries/catalog";
+import { getPreorderProductIds } from "@/db/queries/preorders";
 import { getShopInfo } from "@/db/queries/shop";
 import { cardBadge, sizeViews, thumbnailUrl } from "@/lib/rules/catalog";
 import { formatFcfa } from "@/lib/rules/money";
@@ -15,6 +17,7 @@ import { Scrap, type ScrapTone } from "../../_components/torn";
 
 import { BuyBox } from "./buy-box";
 import { Gallery } from "./gallery";
+import { ProductReviews } from "./product-reviews";
 
 type Params = Promise<{ slug: string }>;
 
@@ -29,7 +32,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
-const TONE = { new: "new", low: "low", reserved: "reserved", soldout: "reserved" } as const satisfies Record<string, ScrapTone>;
+const TONE = { new: "new", low: "low", reserved: "reserved", soldout: "reserved", preorder: "pre" } as const satisfies Record<string, ScrapTone>;
 
 function Skeleton() {
   return (
@@ -45,7 +48,7 @@ async function Detail({ params }: { params: Params }) {
   const { slug } = await params;
   const detail = await getProductDetail(slug);
   if (!detail) notFound();
-  const [reserved, shop, catalog] = await Promise.all([getReservedBySize(), getShopInfo(), getCatalog()]);
+  const [reserved, shop, catalog, preorders] = await Promise.all([getReservedBySize(), getShopInfo(), getCatalog(), getPreorderProductIds(getDb())]);
   const { product, images, siblings, lowStockThreshold, reservationHours } = detail;
   const now = new Date();
   const views = sizeViews(product, reserved, lowStockThreshold);
@@ -130,19 +133,24 @@ async function Detail({ params }: { params: Params }) {
         </div>
       </div>
 
-      {product.description && (
-        <section className="wrap" style={{ paddingTop: 40 }}>
-          <h2 className="f-disp" style={{ fontSize: 20 }}>Le modèle</h2>
-          <p style={{ color: "var(--text-2)", marginTop: 10, lineHeight: 1.6, maxWidth: 640, whiteSpace: "pre-line" }}>{product.description}</p>
-        </section>
-      )}
+      <div className="wrap pdp-reviews">
+        {product.description && (
+          <section>
+            <h2 className="f-disp" style={{ fontSize: 20 }}>Le modèle</h2>
+            <p style={{ color: "var(--text-2)", marginTop: 10, lineHeight: 1.6, maxWidth: 640, whiteSpace: "pre-line" }}>{product.description}</p>
+          </section>
+        )}
+        <Suspense fallback={null}>
+          <ProductReviews productId={product.id} />
+        </Suspense>
+      </div>
 
       {related.length > 0 && (
         <section className="wrap" style={{ paddingTop: 44 }}>
           <h2 className="f-disp" style={{ fontSize: 24, marginBottom: 18 }}>À voir aussi</h2>
           <div className="home-grid related">
             {related.map((p, i) => (
-              <ProductCard key={p.id} product={p} badge={cardBadge(p, reserved, lowStockThreshold, now)} index={i} />
+              <ProductCard key={p.id} product={p} badge={cardBadge(p, reserved, lowStockThreshold, now, preorders.has(p.id))} index={i} />
             ))}
           </div>
         </section>

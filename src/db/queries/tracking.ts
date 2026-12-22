@@ -22,6 +22,7 @@ export type TrackedItem = {
 };
 
 export type TrackedOrder = {
+  id: string;
   reference: string;
   status: StoredStatus;
   firstName: string;
@@ -117,6 +118,7 @@ export async function getTrackedOrder(token: string, client: Db | TxClient = get
     ORDER BY oi.created_at, oi.id`);
 
   return {
+    id: o.id,
     reference: o.reference,
     status: o.status,
     firstName: o.first_name,

@@ -10,6 +10,7 @@ const BADGE_TONE: Record<CardBadge["kind"], ScrapTone> = {
   low: "low",
   reserved: "reserved",
   soldout: "reserved",
+  preorder: "pre",
 };
 
 /** Carte produit : feuille blanche arrondie en haut, déchirée en bas, photo sur fond tint. */

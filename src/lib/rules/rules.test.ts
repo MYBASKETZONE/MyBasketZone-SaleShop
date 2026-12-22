@@ -77,6 +77,12 @@ describe("permissions", () => {
     expect(can("accounting", "orders.process")).toBe(false);
     expect(can("accounting", "ledger.correction.create")).toBe(true);
   });
+  it("annuler une vente hors plateforme : administrateur et comptabilité seulement", () => {
+    expect(can("admin", "sales.offplatform.void")).toBe(true);
+    expect(can("accounting", "sales.offplatform.void")).toBe(true);
+    expect(can("flow", "sales.offplatform.void")).toBe(false);
+    expect(can("flow", "sales.offplatform.create")).toBe(true);
+  });
   it("rôle inconnu ou absent : tout refusé", () => {
     expect(can(null, "stock.view")).toBe(false);
     expect(can("client", "stock.view")).toBe(false);

@@ -187,6 +187,8 @@ export function TornPhoto({
   seed,
   rotate = -3,
   priority = false,
+  padding = 10,
+  tape,
 }: {
   src: string | null;
   alt: string;
@@ -195,6 +197,9 @@ export function TornPhoto({
   seed: number;
   rotate?: number;
   priority?: boolean;
+  padding?: number;
+  /** Morceau d'adhésif posé sur le bord haut (largeur, position et inclinaison). */
+  tape?: CSSProperties;
 }) {
   const t = tornRect(width, height, seed);
   return (
@@ -218,10 +223,11 @@ export function TornPhoto({
             height={height}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : undefined}
-            style={{ width: "100%", height: "100%", objectFit: "contain", padding: 10, display: "block", mixBlendMode: "multiply" }}
+            style={{ width: "100%", height: "100%", objectFit: "contain", padding, display: "block", mixBlendMode: "multiply" }}
           />
         )}
       </div>
+      {tape && <span aria-hidden="true" className="tape" style={tape} />}
     </div>
   );
 }

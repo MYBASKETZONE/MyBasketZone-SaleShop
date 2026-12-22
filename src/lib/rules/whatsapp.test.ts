@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { arrivalMessage, confirmationMessage, isE164, whatsappLink } from "./whatsapp";
+import { arrivalMessage, confirmationMessage, isE164, lateHandoverMessage, whatsappLink } from "./whatsapp";
 
 describe("whatsappLink", () => {
   it("construit un lien wa.me sans le « + » et encode le message", () => {
@@ -34,5 +34,14 @@ describe("messages de précommande", () => {
     const m = arrivalMessage({ firstName: "Afi", reference: "MBZ-AB12", pairs: ["530 · EU 42"], trackingUrl: "https://x.test/suivi/abc" });
     expect(m).toContain("Bonne nouvelle Afi");
     expect(m).toContain("Suivi : https://x.test/suivi/abc");
+  });
+});
+
+describe("lateHandoverMessage", () => {
+  it("salue par le prénom, cite la référence, ne parle jamais d'argent", () => {
+    const m = lateHandoverMessage("Fifamè", "MBZ-7Z3WE8");
+    expect(m).toContain("Bonjour Fifamè");
+    expect(m).toContain("MBZ-7Z3WE8");
+    expect(m).not.toMatch(/FCFA|payer|paiement/i);
   });
 });

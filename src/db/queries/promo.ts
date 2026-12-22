@@ -73,8 +73,30 @@ export async function checkPromoInTx(
 
 export type PromoSummary = PromoCode & { status: PromoStatus; grantedFcfa: number; productNames: string[]; createdAt: string };
 
+/**
+ * Remises réellement accordées : commandes payées et NON annulées. Après une annulation l'utilisation reste consommée
+ * (plafond, une fois par numéro), mais la remise ne correspond plus à une vente (Wesley, 9 déc.).
+ */
 const GRANTED_SQL = sql`(
-  SELECT coalesce(sum(r.discount_fcfa), 0)::int FROM promo_redemptions r WHERE r.code_id = p.id AND r.state = 'consumed')`;
+  SELECT coalesce(sum(r.discount_fcfa), 0)::int FROM promo_redemptions r JOIN orders o ON o.id = r.order_id
+  WHERE r.code_id = p.id AND r.state = 'consumed' AND o.status <> 'cancelled')`;
+
+export type PromoMonthStats = { uses: number; reserved: number; grantedFcfa: number };
+
+/**
+ * Chiffres du mois en cours (jours du Bénin) : utilisations par date de commande (payées + réservées encore valides),
+ * remises par date de paiement, hors commandes annulées.
+ */
+export async function getPromoMonthStats(client: Client, now: Date): Promise<PromoMonthStats> {
+  const r = await (client as Db).execute<{ consumed: number; reserved: number; granted: number }>(sql`
+    WITH m AS (SELECT date_trunc('month', ${now.toISOString()}::timestamptz AT TIME ZONE 'Africa/Porto-Novo') AT TIME ZONE 'Africa/Porto-Novo' AS start)
+    SELECT count(*) FILTER (WHERE r.state = 'consumed' AND r.created_at >= m.start)::int AS consumed,
+           count(*) FILTER (WHERE r.state = 'reserved' AND r.created_at >= m.start AND o.status = 'pending_payment' AND o.expires_at > clock_timestamp())::int AS reserved,
+           coalesce(sum(r.discount_fcfa) FILTER (WHERE r.state = 'consumed' AND o.status <> 'cancelled' AND r.consumed_at >= m.start), 0)::int AS granted
+    FROM promo_redemptions r JOIN orders o ON o.id = r.order_id CROSS JOIN m`);
+  const x = r.rows[0];
+  return { uses: x.consumed + x.reserved, reserved: x.reserved, grantedFcfa: x.granted };
+}
 
 export async function listPromoCodes(client: Client, now: Date): Promise<PromoSummary[]> {
   const codes = await readCodes(client, sql`true`);
@@ -86,15 +108,24 @@ export async function listPromoCodes(client: Client, now: Date): Promise<PromoSu
   return codes.map((c) => ({ ...c, status: promoStatus(c, now), grantedFcfa: byId.get(c.id)?.granted ?? 0, productNames: byId.get(c.id)?.names ?? [], createdAt: new Date(byId.get(c.id)!.created_at).toISOString() }));
 }
 
-export type PromoUse = { orderId: string; reference: string; customer: string; pair: string; sizeX10: number; discountFcfa: number; state: "reserved" | "consumed" | "released" };
+export type PromoUse = {
+  orderId: string; reference: string; customer: string; pair: string; sizeX10: number; discountFcfa: number;
+  state: "reserved" | "consumed" | "released";
+  /** Commande annulée après paiement : utilisation consommée, remise hors total. */
+  cancelled: boolean;
+};
 
 /** Commandes concernées par un code, les plus récentes d'abord. */
 export async function listPromoUses(client: Client, codeId: string): Promise<PromoUse[]> {
-  const r = await (client as Db).execute<{ order_id: string; reference: string; first_name: string; last_name: string; name: string; size_x10: number; discount: number; state: PromoUse["state"] }>(sql`
-    SELECT o.id AS order_id, o.reference, o.first_name, o.last_name, oi.product_name AS name, oi.size_x10, r.discount_fcfa AS discount, r.state
+  const r = await (client as Db).execute<{ order_id: string; reference: string; first_name: string; last_name: string; name: string; size_x10: number; discount: number; state: PromoUse["state"]; cancelled: boolean }>(sql`
+    SELECT o.id AS order_id, o.reference, o.first_name, o.last_name, oi.product_name AS name, oi.size_x10, r.discount_fcfa AS discount,
+           -- Une réservation expirée est rendue dès son heure, même si « Interrompue » n'est pas encore enregistré (règle 4).
+           CASE WHEN r.state = 'reserved' AND NOT (o.status = 'pending_payment' AND o.expires_at > clock_timestamp())
+                THEN 'released' ELSE r.state::text END AS state,
+           (o.status = 'cancelled') AS cancelled
     FROM promo_redemptions r JOIN orders o ON o.id = r.order_id JOIN order_items oi ON oi.id = r.order_item_id
     WHERE r.code_id = ${codeId} ORDER BY r.created_at DESC LIMIT 200`);
-  return r.rows.map((x) => ({ orderId: x.order_id, reference: x.reference, customer: `${x.first_name} ${x.last_name.charAt(0).toUpperCase()}.`, pair: x.name, sizeX10: x.size_x10, discountFcfa: x.discount, state: x.state }));
+  return r.rows.map((x) => ({ orderId: x.order_id, reference: x.reference, customer: `${x.first_name} ${x.last_name.charAt(0).toUpperCase()}.`, pair: x.name, sizeX10: x.size_x10, discountFcfa: x.discount, state: x.state, cancelled: x.cancelled }));
 }
 
 export async function createPromoCode(tx: TxClient, actorId: string, v: PromoValues): Promise<{ ok: true; id: string } | { ok: false; reason: "taken" }> {

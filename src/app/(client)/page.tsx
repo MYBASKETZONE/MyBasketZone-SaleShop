@@ -1,12 +1,17 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { getDb } from "@/db/client";
+
 import { getCatalog, getReservedBySize } from "@/db/queries/catalog";
+import { listPublicCampaigns } from "@/db/queries/preorders";
 import { getShopInfo } from "@/db/queries/shop";
 import { cardBadge, facet, filterCatalog, parseCatalogQuery, thumbnailUrl } from "@/lib/rules/catalog";
 
 import { IconBox, IconChevron, IconClock, IconTruck, IconWhatsApp } from "./_components/icons";
 import { Star } from "./_components/logo";
+import { PreorderBanner } from "./_components/preorder-banner";
 import { ProductCard } from "./_components/product-card";
 import { TornEdge, TornPhoto, TornStrip } from "./_components/torn";
 
@@ -26,8 +31,12 @@ function SectionLabel({ children }: { children: string }) {
 }
 
 async function Home() {
-  const [catalog, reserved, shop] = await Promise.all([getCatalog(), getReservedBySize(), getShopInfo()]);
+  await connection(); // campagnes et quotas calculés à l'instant de la requête
   const now = new Date();
+  const [catalog, reserved, shop, campaigns] = await Promise.all([getCatalog(), getReservedBySize(), getShopInfo(), listPublicCampaigns(getDb(), now)]);
+  const open = campaigns.filter((c) => c.phase === "open");
+  const campaign = open[0]; // la fin la plus proche
+  const preorders = new Set(open.flatMap((c) => c.models.map((m) => m.productId)));
   const newest = filterCatalog(catalog.products, parseCatalogQuery({ tri: "nouveautes" }), reserved);
   const wall = newest.slice(0, 5);
   const categories = facet(catalog.products, (p) => p.category);
@@ -131,6 +140,14 @@ async function Home() {
           {categories.map((cat) => (
             <Link key={cat.value} href={`/catalogue?categorie=${encodeURIComponent(cat.value)}`} className="chip">{cat.value}</Link>
           ))}
+          {campaign && <Link href="/precommandes" className="chip hide-m">Précommandes</Link>}
+        </div>
+      )}
+
+      {/* Campagne de précommande en cours */}
+      {campaign && (
+        <div className="wrap" style={{ paddingTop: 44 }}>
+          <PreorderBanner campaign={campaign} />
         </div>
       )}
 
@@ -149,7 +166,7 @@ async function Home() {
           </div>
           <div className="home-grid">
             {wall.map((p, i) => (
-              <ProductCard key={p.id} product={p} badge={cardBadge(p, reserved, catalog.lowStockThreshold, now)} index={i} animate priority={i < 2} />
+              <ProductCard key={p.id} product={p} badge={cardBadge(p, reserved, catalog.lowStockThreshold, now, preorders.has(p.id))} index={i} animate priority={i < 2} />
             ))}
           </div>
         </section>

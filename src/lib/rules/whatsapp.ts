@@ -50,3 +50,16 @@ export function arrivalMessage(input: { firstName: string; reference: string; pa
 export function contactMessage(reference: string): string {
   return `Bonjour, je vous contacte au sujet de ma commande ${reference}`;
 }
+
+/**
+ * Message prérempli pour « Relancer » une commande remise au livreur depuis plus de 3 jours : rassurer le client et lui
+ * proposer d'organiser la livraison avec l'équipe (formulation proposée, à valider : decisions.md, points ouverts).
+ */
+export function lateHandoverMessage(firstName: string, reference: string): string {
+  return [
+    `Bonjour ${firstName} 👋`,
+    `C’est l’équipe Mybasketzone au sujet de votre commande ${reference}.`,
+    "Votre paire est bien en route : nous faisons le point avec le livreur. Restez joignable, ou dites-nous quand et où vous préférez la recevoir.",
+    "Merci pour votre patience 🙏",
+  ].join("\n");
+}
