@@ -1,0 +1,51 @@
+/* Saisies hors plateforme (maquette ATELIER : Saisies / Saisie). Mobile d'abord, deux colonnes dès 900 px. */
+.sal{display:flex;flex-direction:column;gap:16px}
+.sal-grid{display:flex;flex-direction:column;gap:20px;align-items:stretch}
+.sal-form{padding:16px;display:flex;flex-direction:column;gap:18px}
+.sal-fields{display:flex;flex-direction:column;gap:18px}
+.sal-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sal-sizes{display:flex;flex-wrap:wrap;gap:6px}
+.sal-two{display:grid;grid-template-columns:1fr;gap:14px}
+.sal-unit{position:absolute;right:12px;top:14px;font-size:12px;pointer-events:none}
+.sal-fee{display:grid;grid-template-columns:1fr 104px 44px;gap:6px;align-items:center}
+.sal-fee .input{height:44px}
+.sal-fee .sal-unit-d{display:none}
+.sal-add{align-self:flex-start}
+.sal-alert{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:14px;background:var(--signal-tint);border:1px solid var(--signal)}
+.sal-error{margin:0;padding:12px 14px;border-radius:12px;background:var(--danger-tint);color:var(--danger);font-size:13px}
+.sal-save{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:8px 0;background:linear-gradient(to top,var(--bg) 70%,transparent);margin:0 -16px;padding-left:16px;padding-right:16px}
+.sal-recent{display:flex;flex-direction:column;gap:8px}
+.sal-recent-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px}
+.sal .sec-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
+.sal .effect{display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--sunken);border:1px solid var(--line);font-size:14px;line-height:21px}
+.sal .effect svg{flex:none;margin-top:2px}
+.sal .sz2{height:44px;min-width:56px;padding:0 10px;border-radius:12px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-family:inherit}
+.sal .sz2 small{font-weight:500;font-size:10px;color:var(--ink-3)}
+.sal .sz2.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.sal .sz2.on small{color:inherit}
+.sal .sz2[disabled]{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.sal .sz2:focus-visible,.sal .seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sal-filters{display:flex;flex-wrap:wrap;gap:6px}
+.sal .pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font-weight:500;font-size:13px;cursor:pointer;font-family:inherit}
+.sal .pill.on{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.sal .pill .n{font-size:12px;opacity:.7}
+.sal .sal-corr{background:var(--sunken);color:var(--ink)}
+.sal-dialog{margin:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);padding:0;width:min(440px,calc(100% - 32px));box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.sal-dialog::backdrop{background:rgba(0,0,0,.45)}
+.sal-dialog-body{display:flex;flex-direction:column;gap:16px;padding:22px}
+.sal-dialog-actions{display:flex;justify-content:flex-end;gap:8px}
+.sal-void-m{height:44px;padding:0 12px}
+.sal .tbl .r{text-align:right}
+.sal .toast-wrap{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60}
+@media (max-width:899px){.sal-form{padding:0;background:none;border:0;box-shadow:none;border-radius:0}.sal .toast-wrap{bottom:108px;width:calc(100% - 32px)}.sal .toast{width:100%}}
+@media (min-width:900px){
+  .sal-grid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:20px;align-items:start}
+  .sal-form{padding:22px}
+  .sal-channels{display:inline-grid;grid-template-columns:repeat(3,auto)}
+  .sal-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sal-fee{grid-template-columns:1fr 150px 40px}
+  .sal-fee .input{height:40px}
+  .sal-fee .sal-unit-d{display:block;top:10px}
+  .sal-save{position:static;padding:0;margin:0;background:none}
+  .sal .only-m{display:none !important}
+}
