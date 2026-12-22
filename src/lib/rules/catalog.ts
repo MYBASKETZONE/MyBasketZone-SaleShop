@@ -74,7 +74,8 @@ export type CardBadge =
   | { kind: "soldout"; label: "Épuisée" }
   | { kind: "reserved"; label: "Réservée" }
   | { kind: "low"; label: string }
-  | { kind: "new"; label: "Nouveau" };
+  | { kind: "new"; label: "Nouveau" }
+  | { kind: "preorder"; label: "Précommande" };
 
 /**
  * Étiquette « papier » d'une carte produit (une seule, par ordre de priorité) :
@@ -86,15 +87,20 @@ export function cardBadge(
   reserved: ReservedBySize,
   lowThreshold: number,
   now: Date,
+  /** Le modèle est dans une campagne de précommande ouverte. */
+  preorder = false,
 ): CardBadge | null {
   const views = sizeViews(product, reserved, lowThreshold);
   const total = views.reduce((sum, v) => sum + v.available, 0);
+  const pre: CardBadge = { kind: "preorder", label: "Précommande" };
   if (total === 0 && views.length > 0) {
+    if (preorder) return pre; // plus en stock, mais réservable en précommande
     return views.some((v) => v.reserving)
       ? { kind: "reserved", label: "Réservée" }
       : { kind: "soldout", label: "Épuisée" };
   }
   if (total > 0 && total <= lowThreshold) return { kind: "low", label: `Plus que ${total}` };
+  if (preorder) return pre;
   const age = now.getTime() - new Date(product.createdAt).getTime();
   if (age >= 0 && age < NEW_PRODUCT_DAYS * DAY_MS) return { kind: "new", label: "Nouveau" };
   return null;

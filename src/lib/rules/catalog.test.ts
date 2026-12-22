@@ -75,6 +75,15 @@ describe("sizeRange", () => {
 
 describe("cardBadge", () => {
   const old = product({ id: "old" });
+  it("Précommande : passe avant Nouveau et Épuisée, après le stock bas", () => {
+    const pre = { kind: "preorder", label: "Précommande" };
+    const fresh = product({ id: "n", createdAt: "2026-11-25T00:00:00Z" });
+    expect(cardBadge(fresh, none, 2, NOW, true)).toEqual(pre);
+    const gone = product({ id: "g", sizes: [{ id: "s", sizeX10: 420, stock: 1, sold: 1 }] });
+    expect(cardBadge(gone, none, 2, NOW, true)).toEqual(pre);
+    const low = product({ id: "l", sizes: [{ id: "s", sizeX10: 420, stock: 2, sold: 0 }] });
+    expect(cardBadge(low, none, 2, NOW, true)).toEqual({ kind: "low", label: "Plus que 2" });
+  });
   it("Nouveau : moins de 14 jours", () => {
     const fresh = product({ id: "n", createdAt: "2026-11-25T00:00:00Z" });
     expect(cardBadge(fresh, none, 2, NOW)).toEqual({ kind: "new", label: "Nouveau" });

@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { type TxClient, withTransaction } from "@/db/client";
 import { handOverInTx, markArrivedInTx, markDeliveredInTx, orderFromSupplierInTx } from "@/db/queries/order-actions";
 import { getOrderDetail } from "@/db/queries/orders-admin";
-import { createCampaign, getCampaignDetail, getBuyList, getCampaignQuotas, listCampaigns, setCampaignStatus } from "@/db/queries/preorders";
+import { createCampaign, getCampaignDetail, getBuyList, getCampaignQuotas, getPreorderProductIds, listCampaigns, listPublicCampaigns, setCampaignStatus } from "@/db/queries/preorders";
 import { auditLog, brands, categories, customers, orderItems, orders, preorderCampaigns, products } from "@/db/schema";
 
 class Rollback extends Error {}
@@ -190,6 +190,32 @@ describe("campagnes de précommande", () => {
       expect(await setCampaignStatus(tx, actorId, r.id, "closed")).toEqual({ ok: true });
       expect(await setCampaignStatus(tx, actorId, r.id, "active")).toMatchObject({ ok: false });
       expect(await setCampaignStatus(tx, actorId, randomUUID(), "active")).toMatchObject({ ok: false, reason: "not_found" });
+    });
+  });
+
+  it("côté client : ni brouillon dans la liste, ni étiquette « Précommande » hors d'une campagne ouverte", async () => {
+    await inRollback(async (tx, actorId) => {
+      const day = 86_400_000;
+      const openModel = await seedProduct(tx, "Ouvert");
+      const laterModel = await seedProduct(tx, "Plus tard");
+      const draftModel = await seedProduct(tx, "Brouillon");
+      const make = async (productId: string, startsInDays: number, publish: boolean) => {
+        const r = await createCampaign(tx, actorId, draft(productId, { startsAt: new Date(Date.now() + startsInDays * day), endsAt: new Date(Date.now() + 30 * day), allowPromo: true }));
+        if (!r.ok) throw new Error(r.reason);
+        if (publish) await setCampaignStatus(tx, actorId, r.id, "active");
+        return r.id;
+      };
+      const open = await make(openModel, -1, true);
+      const later = await make(laterModel, 5, true);
+      const hidden = await make(draftModel, -1, false);
+
+      const listed = await listPublicCampaigns(tx, new Date());
+      const mine = listed.filter((c) => [open, later, hidden].includes(c.id));
+      expect(mine.map((c) => [c.id, c.phase]).sort()).toEqual([[open, "open"], [later, "upcoming"]].sort());
+      expect(mine.find((c) => c.id === open)).toMatchObject({ allowPromo: true });
+
+      const ids = await getPreorderProductIds(tx);
+      expect([openModel, laterModel, draftModel].map((id) => ids.has(id))).toEqual([true, false, false]);
     });
   });
 
